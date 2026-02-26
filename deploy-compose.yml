@@ -1,5 +1,5 @@
 # لصق هذا الملف في تبويب "محرر YAML" في لوحة الاستضافة
-# غيّر POSTGRES_PASSWORD و ODOO_PORT من لوحة المتغيرات إن وُجدت، أو استبدلها أدناه
+# كلمة سر PostgreSQL مضمّنة أدناه — احفظها في مكان آمن
 
 services:
   db:
@@ -8,7 +8,7 @@ services:
     environment:
       POSTGRES_DB: postgres
       POSTGRES_USER: odoo
-      POSTGRES_PASSWORD: odoo_prod_change_me
+      POSTGRES_PASSWORD: Samx0d00#Pr0d_2025
     volumes:
       - samxodoocu_postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -27,11 +27,11 @@ services:
       db:
         condition: service_healthy
     ports:
-      - "8069:8069"
+      - "8070:8069"
     environment:
       HOST: db
       USER: odoo
-      PASSWORD: odoo_prod_change_me
+      PASSWORD: Samx0d00#Pr0d_2025
     volumes:
       - samxodoocu_odoo_data:/var/lib/odoo
       - ./addons:/mnt/extra-addons

@@ -13,3 +13,7 @@ __pycache__/
 # لا ترفع نسخ احتياطية ضخمة
 backups/*.dump
 *.dump
+backup-*.zip
+
+# نظام
+.DS_Store
