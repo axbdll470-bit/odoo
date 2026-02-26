@@ -1,0 +1,31 @@
+# إدارة مشروع samxodoocu — ملف التكوين الرئيسي
+# عدّل هذا الملف ومكوّنات Docker عبر محرر YAML
+
+name: samxodoocu
+description: مشروع Odoo 19 مع إضافات مخصصة
+
+compose:
+  default: docker-compose.yml
+  local: docker-compose.local.yml
+  prod: docker-compose.prod.yml
+
+run:
+  local:
+    file: docker-compose.local.yml
+    command: docker compose -f docker-compose.local.yml up -d
+    url: http://localhost:8070
+    stop: docker compose -f docker-compose.local.yml down
+  prod:
+    file: docker-compose.prod.yml
+    command: docker compose -f docker-compose.prod.yml up -d
+    env_required: .env
+    env_template: .env.example
+    stop: docker compose -f docker-compose.prod.yml down
+  default:
+    file: docker-compose.yml
+    command: docker compose up -d
+    url: http://localhost:8069
+    stop: docker compose down
+
+paths:
+  addons: ./addons

@@ -1,0 +1,48 @@
+# لصق هذا الملف في تبويب "محرر YAML" في لوحة الاستضافة
+# غيّر POSTGRES_PASSWORD و ODOO_PORT من لوحة المتغيرات إن وُجدت، أو استبدلها أدناه
+
+services:
+  db:
+    image: postgres:16
+    container_name: samxodoocu-db
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo_prod_change_me
+    volumes:
+      - samxodoocu_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: always
+    networks:
+      - odoo_net
+
+  web:
+    image: odoo:19
+    container_name: samxodoocu-odoo
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8069:8069"
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: odoo_prod_change_me
+    volumes:
+      - samxodoocu_odoo_data:/var/lib/odoo
+      - ./addons:/mnt/extra-addons
+    restart: always
+    networks:
+      - odoo_net
+
+volumes:
+  samxodoocu_postgres_data:
+  samxodoocu_odoo_data:
+
+networks:
+  odoo_net:
+    driver: bridge
