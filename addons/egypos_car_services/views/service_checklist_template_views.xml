@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Service Checklist Template Form View -->
+    <record id="service_checklist_template_view_form" model="ir.ui.view">
+        <field name="name">service.checklist.template.form</field>
+        <field name="model">service.checklist.template</field>
+        <field name="arch" type="xml">
+            <form string="Checklist Template">
+                <header>
+                    <button name="action_duplicate" string="Duplicate" type="object" class="btn-secondary"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Template Name..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                        <group>
+                            <field name="description" placeholder="Template description..."/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Checklist Items">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="category_id"/>
+                                    <field name="description"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Service Checklist Template Tree View -->
+    <record id="service_checklist_template_view_tree" model="ir.ui.view">
+        <field name="name">service.checklist.template.tree</field>
+        <field name="model">service.checklist.template</field>
+        <field name="arch" type="xml">
+            <list string="Checklist Templates">
+                <field name="name"/>
+                <field name="description"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Service Checklist Template Action -->
+    <record id="action_service_checklist_template" model="ir.actions.act_window">
+        <field name="name">Service Checklist Templates</field>
+        <field name="res_model">service.checklist.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a checklist template!
+            </p>
+            <p>
+                Define reusable checklist templates for different service types.
+            </p>
+        </field>
+    </record>
+
+</odoo>

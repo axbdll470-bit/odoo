@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Main Menu -->
+    <menuitem id="menu_car_services_root"
+              name="Car Services"
+              sequence="10"
+              action="action_car_service_dashboard"
+              web_icon="egypos_car_services,static/description/icon.png"/>
+
+    <menuitem id="menu_workshop_dashboard"
+              name="Dashboard"
+              parent="menu_car_services_root"
+              action="action_car_service_dashboard"
+              sequence="1"/>
+
+    <!-- Customers Menu (Parent) -->
+    <menuitem id="menu_workshop_customers"
+              name="Customers"
+              parent="menu_car_services_root"
+              sequence="3"/>
+
+    <!-- Customers Submenu -->
+    <menuitem id="menu_workshop_customers_list"
+              name="Customers"
+              parent="menu_workshop_customers"
+              action="action_workshop_customer"
+              sequence="10"/>
+
+    <!-- Sales Orders Submenu -->
+    <menuitem id="menu_workshop_customer_sales_orders"
+              name="Sales Orders"
+              parent="menu_workshop_customers"
+              action="sale.action_orders"
+              sequence="15"/>
+
+    <!-- Customer Invoices Submenu -->
+    <menuitem id="menu_workshop_customer_invoices"
+              name="Invoices"
+              parent="menu_workshop_customers"
+              action="account.action_move_out_invoice"
+              sequence="20"/>
+
+    <!-- Customer Payments Submenu -->
+    <menuitem id="menu_workshop_customer_payments"
+              name="Payments"
+              parent="menu_workshop_customers"
+              action="account.action_account_payments"
+              sequence="30"/>
+
+    <!-- Vendors Menu (Parent) -->
+    <menuitem id="menu_workshop_vendors"
+              name="Vendors"
+              parent="menu_car_services_root"
+              sequence="4"/>
+
+    <!-- Vendor Contacts Action -->
+    <record id="action_workshop_vendors" model="ir.actions.act_window">
+        <field name="name">Vendors</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[("supplier_rank", ">", 0)]</field>
+        <field name="context">{'default_supplier_rank': 1, 'default_is_company': True, 'search_default_supplier': 1}</field>
+    </record>
+
+    <!-- Vendor List Submenu -->
+    <menuitem id="menu_workshop_vendor_list"
+              name="Vendors"
+              parent="menu_workshop_vendors"
+              action="action_workshop_vendors"
+              sequence="5"/>
+
+    <!-- Vendor Purchase Orders Submenu -->
+    <menuitem id="menu_workshop_vendor_purchase_orders"
+              name="Purchase Orders"
+              parent="menu_workshop_vendors"
+              action="purchase.purchase_rfq"
+              sequence="10"/>
+
+    <!-- Vendor Bills Submenu -->
+    <menuitem id="menu_workshop_vendor_bills"
+              name="Bills"
+              parent="menu_workshop_vendors"
+              action="account.action_move_in_invoice_type"
+              sequence="20"/>
+
+    <!-- Vendor Payments Submenu -->
+    <menuitem id="menu_workshop_vendor_payments"
+              name="Payments"
+              parent="menu_workshop_vendors"
+              action="account.action_account_payments_payable"
+              sequence="30"/>
+
+    <!-- Services Menu -->
+    <menuitem id="menu_car_services"
+              name="Services"
+              parent="menu_car_services_root"
+              sequence="2"/>
+
+    <menuitem id="menu_car_service_records"
+              name="Car Services"
+              parent="menu_car_services"
+              action="action_car_service"
+              sequence="10"/>
+
+    <menuitem id="menu_workshop_vehicle"
+              name="Vehicles"
+              parent="menu_car_services"
+              action="action_workshop_vehicle"
+              sequence="20"/>
+
+    <menuitem id="menu_vehicle_oil_dashboard"
+              name="Oil Dashboard"
+              parent="menu_car_services"
+              action="action_workshop_vehicle_oil_dashboard"
+              sequence="25"/>
+
+    <menuitem id="menu_vehicle_oil_guide"
+              name="Oil Guide"
+              parent="menu_car_services"
+              action="action_workshop_vehicle_oil_guide"
+              sequence="30"/>
+
+
+    <!-- Service Products Action (labor/services only) -->
+    <record id="action_car_services_catalog" model="ir.actions.act_window">
+        <field name="name">Service Catalog</field>
+        <field name="res_model">product.product</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain" eval="[('type', '=', 'service')]"/>
+        <field name="context" eval="{
+            'default_categ_id': ref('product_category_car_services'),
+            'default_type': 'service',
+            'default_sale_ok': True,
+            'default_sale_ok': True,
+            'search_default_filter_to_sell': 1,
+        }"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new service!
+            </p>
+            <p>
+                Add services like oil change, brake service, tire rotation, AC service, etc.
+                These services will be available when creating car service orders.
+            </p>
+        </field>
+    </record>
+
+    <!-- Parts/Products Action (consumables and storable products) -->
+    <record id="action_car_parts_catalog" model="ir.actions.act_window">
+        <field name="name">Parts Catalog</field>
+        <field name="res_model">product.product</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="view_id" ref="product_product_kanban_parts_view"/>
+        <field name="domain" eval="[('type', 'in', ['consu', 'combo'])]"/>
+        <field name="context" eval="{
+            'default_categ_id': ref('product_category_car_parts'),
+            'default_type': 'consu',
+            'default_is_storable': True,
+            'default_sale_ok': True,
+            'default_purchase_ok': True,
+            'search_default_filter_to_sell': 1,
+        }"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new part!
+            </p>
+            <p>
+                Add parts and consumables like oil, filters, brake pads, batteries, coolant, etc.
+                These parts will be available when creating car service orders.
+            </p>
+        </field>
+    </record>
+
+    <!-- Products/Catalog Menu -->
+    <menuitem id="menu_products_catalog"
+              name="Products"
+              parent="menu_car_services_root"
+              sequence="20"/>
+
+    <menuitem id="menu_service_catalog"
+              name="Service Catalog"
+              parent="menu_products_catalog"
+              action="action_car_services_catalog"
+              sequence="10"/>
+
+    <menuitem id="menu_parts_catalog"
+              name="Parts Catalog"
+              parent="menu_products_catalog"
+              action="action_car_parts_catalog"
+              sequence="20"/>
+
+    <!-- Product Categories -->
+    <record id="action_car_product_categories" model="ir.actions.act_window">
+        <field name="name">Product Categories</field>
+        <field name="res_model">product.category</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_product_categories"
+              name="Product Categories"
+              parent="menu_products_catalog"
+              action="action_car_product_categories"
+              sequence="30"/>
+
+    <!-- Inventory Menu -->
+    <menuitem id="menu_inventory_overview"
+              name="Inventory"
+              parent="menu_car_services_root"
+              sequence="30"/>
+
+    <menuitem id="menu_inventory_stock_report"
+              name="Stock"
+              parent="menu_inventory_overview"
+              action="stock.action_product_stock_view"
+              sequence="10"/>
+
+    <menuitem id="menu_inventory_physical"
+              name="Physical Inventory"
+              parent="menu_inventory_overview"
+              action="stock.action_view_inventory_tree"
+              sequence="20"/>
+
+    <!-- Employees Actions -->
+    <record id="action_workshop_employees" model="ir.actions.act_window">
+        <field name="name">Employees</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_workshop_departments" model="ir.actions.act_window">
+        <field name="name">Departments</field>
+        <field name="res_model">hr.department</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Employees Menu -->
+    <menuitem id="menu_workshop_employees"
+              name="Employees"
+              parent="menu_car_services_root"
+              sequence="40"/>
+
+    <menuitem id="menu_workshop_employee_list"
+              name="Employees"
+              parent="menu_workshop_employees"
+              action="action_workshop_employees"
+              sequence="10"/>
+
+    <menuitem id="menu_workshop_employee_departments"
+              name="Departments"
+              parent="menu_workshop_employees"
+              action="action_workshop_departments"
+              sequence="20"/>
+
+
+    <!-- Reporting Menu -->
+    <menuitem id="menu_car_service_reporting"
+              name="Reporting"
+              parent="menu_car_services_root"
+              sequence="50"/>
+
+    <!-- Configuration Menu -->
+    <menuitem id="menu_car_services_config"
+              name="Configuration"
+              parent="menu_car_services_root"
+              sequence="90"
+              groups="base.group_system"/>
+
+    <menuitem id="menu_vehicle_brands"
+              name="Vehicle Brands"
+              parent="menu_car_services_config"
+              action="action_workshop_vehicle_brand"
+              sequence="15"/>
+
+    <menuitem id="menu_vehicle_models"
+              name="Vehicle Models"
+              parent="menu_car_services_config"
+              action="action_workshop_vehicle_model"
+              sequence="16"/>
+
+    <menuitem id="menu_vehicle_fuel_types"
+              name="Fuel Types"
+              parent="menu_car_services_config"
+              action="action_workshop_vehicle_fuel_type"
+              sequence="17"/>
+
+    <menuitem id="menu_vehicle_transmission_types"
+              name="Transmission Types"
+              parent="menu_car_services_config"
+              action="action_workshop_vehicle_transmission"
+              sequence="18"/>
+
+    <menuitem id="menu_maintenance_rules"
+              name="Maintenance Rules"
+              parent="menu_car_services_config"
+              action="action_car_maintenance_rule"
+              sequence="20"/>
+
+    <menuitem id="menu_checklist_categories"
+              name="Checklist Categories"
+              parent="menu_car_services_config"
+              action="action_service_checklist_category"
+              sequence="25"/>
+
+    <menuitem id="menu_checklist_templates"
+              name="Checklist Templates"
+              parent="menu_car_services_config"
+              action="action_service_checklist_template"
+              sequence="30"/>
+
+    <menuitem id="menu_workshop_countries"
+              name="Countries"
+              parent="menu_car_services_config"
+              action="action_workshop_country_list_only"
+              sequence="35"/>
+
+</odoo>

@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="print_partner_label_server_action" model="ir.actions.server">
+        <field name="name">Custom Address Labels</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="state">code</field>
+        <field name="code">
+    if records:
+        action = records.action_print_custom_labels()
+        </field>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="binding_type">report</field>
+        <field name="group_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="action_product_label_template_list" model="ir.actions.act_window">
+        <field name="type">ir.actions.act_window</field>
+        <field name="path">label-templates</field>
+        <field name="name">Label Templates</field>
+        <field name="res_model">print.product.label.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'active_test': False}</field>
+        <field name="binding_model_id" ref="garazd_label_builder.model_print_product_label"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_erp_manager')])]"/>
+    </record>
+
+    <record id="action_server_label_apps_url" model="ir.actions.server">
+        <field name="name">Get Label Extensions</field>
+        <field name="model_id" ref="garazd_label_builder.model_print_product_label"/>
+        <field name="state">code</field>
+        <field name="code">action = model.open_extension_app_list()</field>
+        <field name="binding_model_id" ref="garazd_label_builder.model_print_product_label"/>
+        <field name="binding_view_types">form</field>
+    </record>
+
+    <record id="action_server_label_html_preview" model="ir.actions.server">
+        <field name="name">Preview HTML</field>
+        <field name="model_id" ref="garazd_product_label.model_print_product_label"/>
+        <field name="state">code</field>
+        <field name="code">action = record.with_context(print_mode='html').action_print()</field>
+        <field name="binding_model_id" ref="garazd_product_label.model_print_product_label"/>
+        <field name="binding_view_types">form</field>
+        <field name="group_ids" eval="[(4, ref('base.group_erp_manager'))]"/>
+    </record>
+
+    <menuitem id="label_templates_menu" name="Label Templates" parent="base.reporting_menuitem" action="action_product_label_template_list" sequence="10" groups="base.group_no_one"/>
+
+    <record id="print_product_label_view_form" model="ir.ui.view">
+        <field name="name">print.product.label.view.form.inherit.garazd_label_builder</field>
+        <field name="model">print.product.label</field>
+        <field name="inherit_id" ref="garazd_product_label.print_product_label_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Header -->
+            <xpath expr="//field[@name='label_type_id']" position="before">
+                <button name="action_pdf_preview" type="object" string="PDF Preview" icon="fa-file-pdf-o" class="border btn-light mr8"/>
+            </xpath>
+            <!-- Hide elements -->
+            <xpath expr="//button[@name='action_print'][2]" position="attributes">  <!-- Menu "Preview" (HTML) -->
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//group[@name='label_report']" position="attributes">  <!-- Base Label Templates group -->
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//label[@for='report_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//div[@name='label_builder_link']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='label_type_id']" position="attributes">
+                <attribute name="invisible">0</attribute>
+            </xpath>
+            <!-- Label Templates -->
+            <xpath expr="//group[@name='label_template']" position="inside">
+
+                <!-- Label templates with the "radio" widget (when the template count does not exceed the limit) -->
+                <field name="template_id"
+                       domain="[('id', 'in', allowed_template_ids)]"
+                       required="is_template_report and allowed_template_count &lt;= show_template_limit"
+                       invisible="allowed_template_count &gt; show_template_limit"
+                       options="{'no_open': True, 'no_create': True}"
+                       widget="radio"
+                />
+                <!-- Label templates without widgets (when the template count exceeds the limit) -->
+                <field name="template_id"
+                       domain="[('id', 'in', allowed_template_ids)]"
+                       required="is_template_report and allowed_template_count &gt; show_template_limit"
+                       invisible="allowed_template_count &lt;= show_template_limit"
+                       options="{'no_open': True, 'no_create': True}"
+                />
+            </xpath>
+            <xpath expr="//group[@name='label_template']" position="after">
+                <group col="2" colspan="2">
+                    <div class="o_row justify-content-end" colspan="2">
+                        <label for="label_template_preview" string="Template Preview" style="margin-right: auto;"/>
+                        <field name="label_template_preview" widget="boolean_toggle" style="margin-right: auto;"/>
+                        <button name="action_edit_template" string="Edit Label" type="object" icon="fa-edit" class="btn-sm btn-secondary" title="Open the label template to view or edit" context="{'print_wizard_id': id}" invisible="not template_id"/>
+                        <button name="%(action_new_label_add_wizard)d" string="New Label" type="action" icon="fa-plus" class="btn-sm btn-primary" title="Create a new label template"/>
+                    </div>
+                    <div class="o_row" colspan="2" nolabel="1">
+                        <div class="overflow-auto" style="max-width: 100%; max-height: 400px;">
+                            <div class="d-flex">
+                                <field name="template_preview_html" class="mx-auto" invisible="not label_template_preview"/>
+                            </div>
+                        </div>
+                    </div>
+                </group>
+            </xpath>
+
+            <xpath expr="//button[@name='action_print']" position="before">
+                <button name="action_print_direct" string="Print" help="Print product labels" type="object" icon="fa-print" class="btn-primary mr8"/>
+            </xpath>
+            <xpath expr="//button[@name='action_print']" position="attributes">
+                <attribute name="string">Download / Direct Print</attribute>
+                <attribute name="help">Download product labels or print them directly via IoT Box or third-party apps</attribute>
+                <attribute name="icon">fa-download</attribute>
+                <attribute name="class" separator=" " remove="btn-primary" add="btn-light border"/>
+            </xpath>
+
+            <xpath expr="//button[@name='action_restore_initial_qty']" position="after">
+                <span class="text-muted px-3 my-auto">|</span>
+                <span class="oe_form_field pr-2 my-auto">Skip:</span>
+                <field name="skip_place_count" class="mr-2 my-auto" style="width: 34px !important; text-align: center; padding: 0 3px;"/>
+                <button name="action_reset_skip" title="Reset the value of skipping empty places." type="object" class="btn-sm btn-light ms-1" icon="fa-remove"/>
+                <field name="pricelist_id" options="{'no_open': True, 'no_create': True}" placeholder="Select a pricelist..." class="my-auto" style="margin-left: auto;" widget="selection"/>
+                <span class="text-muted px-3 my-auto">|</span>
+                <field name="sale_pricelist_id" options="{'no_create': True, 'no_create': True}" placeholder="Select a promo pricelist..." class="my-auto" widget="selection"/>
+            </xpath>
+            <xpath expr="//list/field[@name='barcode']" position="after">
+                <field name="price" optional="show"/>
+                <field name="currency_id" optional="show"/>
+                <field name="promo_price" optional="hide"/>
+                <field name="promo_currency_id" string="Currency" optional="hide"/>
+            </xpath>
+            <xpath expr="//list/field[@name='partner_id']" position="attributes">
+                <attribute name="optional">show</attribute>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

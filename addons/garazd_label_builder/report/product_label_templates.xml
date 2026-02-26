@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <template id="product_label_from_template">
+        <div name="label_div">
+            <div name="transform_div">
+                <t t-foreach="label.wizard_id.template_id.get_actual_sections()" t-as="section">
+                    <div t-if="section.active" t-attf-style="{{section.get_html_style(label)}}" name="label_section">
+                        <!-- Get a section value -->
+                        <t t-set="value" t-value="section.get_value(label)"/>
+                        <!-- Special sections -->
+                        <t t-if="section.widget == 'barcode'" name="widget_barcode">
+                            <t t-set="barcode_size" t-value="section.get_barcode_size()"/>
+                            <t t-if="section.barcode_symbology not in ['ECC200DataMatrix', 'pdf417']" name="bar_code">
+                                <t t-set="barcode_div_size" t-value="'width: 90%; height: 100%;'"/>
+                                <!-- Barcode parameters: addons/web/controllers/report.py(#59 - report_barcode()), odoo/addons/base/models/ir_actions_report.py(#675 - barcode()) -->
+                                <div t-out="str(value)" style="padding: 0; height: 100%;" t-options="{'widget': 'barcode', 'width': barcode_size['width'], 'height': barcode_size['height'], 'quiet': 0, 'symbology': section.barcode_symbology, 'img_style': barcode_div_size, 'humanreadable': int(section.barcode_is_humanreadable)}"/>
+                            </t>
+                        </t>
+                        <t t-elif="section.widget == 'qr_code'" name="widget_qrcode">
+                            <img t-attf-src="{{ section.get_barcode_image('QR', value) }}" t-attf-style="display: block; height: 100%; width: {{ section.height - section.padding_top - section.padding_bottom }}mm;"/>
+                        </t>
+                        <t t-elif="section.widget == 'image'" name="widget_image">
+                            <div t-attf-style="width:100%;height:100%;background-image:url({{ section.get_image_url(label, as_data_uri=True) }});background-size:contain;background-repeat:no-repeat;background-position:center;"/>
+                        </t>
+                        <t t-elif="section.type == 'image'" name="static_image">
+                            <div t-attf-style="width:100%;height:100%;background-image:url({{ section.get_image_url(label, as_data_uri=True) }});background-size:contain;background-repeat:no-repeat;background-position:center;"/>
+                        </t>
+                        <div t-else="" t-out="value"/>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </template>
+
+    <template id="report_product_label_from_template" inherit_id="garazd_product_label.report_product_label_from_template">
+        <xpath expr="//t[@t-call='web.basic_layout']" position="inside">
+            <style>body {margin: 0 !important; padding: 0 !important;}</style>
+            <t t-set="index" t-value="0"/>
+            <t t-set="cols" t-value="data.get('cols', 1)"/>
+            <t t-set="rows" t-value="data.get('rows', 1)"/>
+            <t t-set="labels_per_sheet" t-value="cols * rows"/>
+            <t t-set="skip" t-value="data.get('skip_places', 0)"/>
+            <t t-foreach="docs" t-as="label">
+                <t t-set="qty" t-value="1"/>
+                <t t-if="label.qty" t-set="qty" t-value="label.qty"/>
+                <t t-if="labels_per_sheet" t-foreach="range(not index and (qty + skip) or qty)" t-as="label_index">
+                    <div t-if="index % labels_per_sheet == 0" style="page-break-before: always;"/>
+                    <!-- Horizontal gap between labels -->
+                    <t t-if="index and index % cols == 0 and index % labels_per_sheet != 0" t-set="horizontal_gap" t-value="'height: 1px; margin-bottom: %.2fmm;' % data.get('row_gap', 0)"/>
+                    <t t-else="" t-set="horizontal_gap" t-value="''"/>
+                    <!-- New line -->
+                    <div t-if="index % cols == 0" t-att-style="'clear:both;' + horizontal_gap"/>
+                    <!-- Vertical gap between labels -->
+                    <t t-if="index % cols != 0" t-set="vertical_gap" t-value="'margin-left: %.2fmm;' % data.get('col_gap', 0)"/>
+                    <t t-else="" t-set="vertical_gap" t-value="''"/>
+                    <!-- Label <div> block -->
+                    <div t-att-style="data.get('label_style', '') + vertical_gap + label._get_label_related_styles()" name="label_block">
+                        <t t-if="index &gt;= skip" t-call="garazd_label_builder.product_label_from_template"/>
+                    </div>
+                    <t t-set="index" t-value="index + 1"/>
+                </t>
+            </t>
+        </xpath>
+    </template>
+
+</odoo>

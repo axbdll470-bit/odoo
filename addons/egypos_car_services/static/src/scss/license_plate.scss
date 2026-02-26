@@ -1,0 +1,1332 @@
+.o_vehicle_header_grid {
+    display: grid;
+    grid-template-columns: 2fr minmax(160px, 210px) minmax(120px, 150px);
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.o_vehicle_header_grid__image,
+.o_vehicle_header_grid__plate,
+.o_vehicle_header_grid__info {
+    min-width: 0;
+}
+
+.o_vehicle_header_grid__image .o_field_image img,
+.o_vehicle_header_grid__image .o_field_image .o_image_64 {
+    max-width: 140px;
+    max-height: 140px;
+}
+
+.o_vehicle_header_grid__plate {
+    max-width: 210px;
+}
+
+.o_vehicle_header_grid__plate img {
+    width: 100% !important;
+    height: auto !important;
+}
+
+// Responsive tweaks so the plate preview stays legible on narrow screens
+@media (max-width: 1200px) {
+    .o_vehicle_header_grid {
+        grid-template-columns: minmax(0, 1.2fr) minmax(160px, 210px) minmax(120px, 150px);
+        column-gap: 12px;
+    }
+}
+
+@media (max-width: 992px) {
+    .o_vehicle_header_grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: auto;
+    }
+
+    .o_vehicle_header_grid__plate,
+    .o_vehicle_header_grid__image {
+        justify-self: center;
+        max-width: 100%;
+    }
+
+    .o_vehicle_header_grid__plate .o_field_widget,
+    .o_vehicle_header_grid__plate .o_field_image,
+    .o_vehicle_header_grid__plate .o_field_image img {
+        width: 100% !important;
+        max-width: 420px;
+    }
+}
+
+@media (max-width: 768px) {
+    .o_vehicle_header_grid {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .o_vehicle_header_grid__plate,
+    .o_vehicle_header_grid__image,
+    .o_vehicle_header_grid__info {
+        width: 100%;
+    }
+
+    .o_vehicle_header_grid__plate {
+        order: -1; // surface the generated plate before the rest of the header data
+        align-self: center;
+        max-width: 360px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .o_vehicle_header_grid__plate .o_field_widget,
+    .o_vehicle_header_grid__plate .o_field_image,
+    .o_vehicle_header_grid__plate .o_field_image img {
+        width: 100% !important;
+        max-width: 360px;
+        display: block;
+    }
+
+    .o_license_plate_preview {
+        padding: 8px;
+    }
+}
+
+@media (max-width: 576px) {
+    .o_vehicle_header_grid {
+        gap: 10px;
+    }
+
+    .o_vehicle_header_grid__plate {
+        max-width: 320px;
+    }
+
+    .o_vehicle_header_grid__plate .o_field_widget,
+    .o_vehicle_header_grid__plate .o_field_image,
+    .o_vehicle_header_grid__plate .o_field_image img {
+        max-width: 320px;
+    }
+
+    .o_license_plate_preview {
+        padding: 6px;
+        border-radius: 6px;
+    }
+}
+
+.o_license_plate_preview {
+    border: 1px solid var(--o-color-5);
+    border-radius: 8px;
+    padding: 4px;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.o_vehicle_plate_thumb {
+    margin: 6px 0;
+    padding: 4px;
+    border: 1px solid var(--o-color-4);
+    border-radius: 6px;
+    background-color: #fff;
+}
+
+.o_vehicle_plate_thumb img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+// Colored radio chips for plate colors in the vehicle form header
+
+.o_form_view .o_plate_color_row {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.45rem;
+    min-width: 0;
+    width: 100%;
+}
+
+.o_form_view .o_plate_color_row .o_field_widget {
+    min-width: 0;
+}
+
+.o_form_view .o_plate_color_row .o_plate_color_field {
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+.o_form_view .o_plate_color_field {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+    overflow-x: auto;
+    padding-bottom: 0.1rem;
+    white-space: nowrap;
+    max-width: 100%;
+}
+
+.o_form_view .o_plate_color_field .o_radio_item {
+    position: relative;
+    margin: 0;
+    display: flex;
+    flex: 0 0 auto;
+}
+
+.o_form_view .o_plate_color_field input[type='radio'] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.o_form_view .o_plate_color_field label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.15rem 0.45rem;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease,
+                background-color 0.2s ease;
+    width: auto;
+    justify-content: center;
+    flex: 0 0 auto;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 1px 1px rgba(0, 0, 0, 0.05);
+}
+
+.o_form_view .o_plate_color_field label::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 0, 0, 0.35);
+}
+
+.o_form_view .o_plate_color_field input:checked + label {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 4px 8px rgba(0, 0, 0, 0.15);
+    transform: translateY(-1px);
+    border-color: rgba(0, 0, 0, 0.35);
+}
+
+.o_form_view .o_plate_color_field input[data-value='white'] + label {
+    background-image: linear-gradient(135deg, #ffffff, #e9ecef);
+    color: #1f1f1f;
+}
+
+.o_form_view .o_plate_color_field input[data-value='white'] + label::before {
+    background-color: #ffffff;
+    border-color: #1f1f1f;
+}
+
+.o_form_view .o_plate_color_field input[data-value='yellow'] + label {
+    background-image: linear-gradient(135deg, #fff9da, #ffe08a);
+    color: #7a5200;
+}
+
+.o_form_view .o_plate_color_field input[data-value='yellow'] + label::before {
+    background-color: #ffd700;
+    border-color: #b38f00;
+}
+
+.o_form_view .o_plate_color_field input[data-value='blue'] + label {
+    background-image: linear-gradient(135deg, #f0f6ff, #b3d4ff);
+    color: #0f3c75;
+}
+
+.o_form_view .o_plate_color_field input[data-value='blue'] + label::before {
+    background-color: #0066cc;
+    border-color: #004a91;
+}
+
+.o_form_view .o_plate_color_field input[data-value='green'] + label {
+    background-image: linear-gradient(135deg, #e8f9ef, #9fdfb8);
+    color: #0d4026;
+}
+
+.o_form_view .o_plate_color_field input[data-value='green'] + label::before {
+    background-color: #28a745;
+    border-color: #1c7230;
+}
+
+.o_form_view .o_plate_color_field input[data-value='silver'] + label {
+    background-image: linear-gradient(135deg, #f6f7f9, #ced4da);
+    color: #2c2c2c;
+}
+
+.o_form_view .o_plate_color_field input[data-value='silver'] + label::before {
+    background-color: #c0c0c0;
+    border-color: #7e7e7e;
+}
+
+// Enhanced Vehicle Kanban View Styling
+
+.o_vehicle_kanban_view {
+    .o_kanban_record {
+        margin: 8px;
+        width: 380px !important;
+        min-width: 380px;
+    }
+}
+
+// Main Kanban Card
+.o_vehicle_kanban_card {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: 16px;
+    padding: 0;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.1);
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    min-height: 320px;
+    position: relative;
+
+    &:hover {
+        transform: translateY(-4px) scale(1.02);
+        box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15), 0 8px 16px rgba(15, 23, 42, 0.1);
+        border-color: var(--o-main-color-muted);
+    }
+
+    &.o_vehicle_service_due {
+        border-left: 4px solid #dc3545;
+        
+        &:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #dc3545, #ff6b6b);
+        }
+    }
+}
+
+// Header Section
+.o_vehicle_kanban_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 16px 20px 12px;
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+    gap: 12px;
+}
+
+.o_vehicle_kanban_header_left {
+    flex: 1;
+    min-width: 0;
+}
+
+.o_vehicle_kanban_header_right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+// Plate Section
+.o_vehicle_plate_section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.o_vehicle_plate_chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    padding: 8px 14px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    min-width: 0;
+
+    .o_vehicle_icon {
+        font-size: 16px;
+        color: var(--o-main-color);
+    }
+
+    .o_plate_info {
+        min-width: 0;
+    }
+
+    .o_plate_number {
+        font-weight: 700;
+        font-size: 14px;
+        color: #0f172a;
+        line-height: 1.2;
+    }
+
+    .o_plate_number_en {
+        font-size: 11px;
+        color: #64748b;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    // Plate color variations
+    &.o_plate_white {
+        border-color: #e5e7eb;
+        background: linear-gradient(135deg, #ffffff, #f9fafb);
+    }
+
+    &.o_plate_yellow {
+        border-color: #fbbf24;
+        background: linear-gradient(135deg, #fffbeb, #fef3c7);
+        
+        .o_vehicle_icon { color: #d97706; }
+        .o_plate_number { color: #92400e; }
+    }
+
+    &.o_plate_blue {
+        border-color: #3b82f6;
+        background: linear-gradient(135deg, #eff6ff, #dbeafe);
+        
+        .o_vehicle_icon { color: #2563eb; }
+        .o_plate_number { color: #1e40af; }
+    }
+
+    &.o_plate_green {
+        border-color: #10b981;
+        background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+        
+        .o_vehicle_icon { color: #059669; }
+        .o_plate_number { color: #047857; }
+    }
+
+    &.o_plate_silver {
+        border-color: #9ca3af;
+        background: linear-gradient(135deg, #f9fafb, #f3f4f6);
+        
+        .o_vehicle_icon { color: #6b7280; }
+        .o_plate_number { color: #374151; }
+    }
+}
+
+// Badges
+.o_vehicle_badges {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: flex-end;
+}
+
+.o_vehicle_badge {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+
+    i {
+        font-size: 10px;
+    }
+}
+
+.o_service_due_badge {
+    background: linear-gradient(135deg, #fef2f2, #fee2e2);
+    color: #dc2626;
+    border: 1px solid rgba(220, 38, 38, 0.2);
+}
+
+.o_inactive_badge {
+    background: linear-gradient(135deg, #f9fafb, #f3f4f6);
+    color: #6b7280;
+    border: 1px solid rgba(107, 114, 128, 0.2);
+}
+
+// Action Buttons and Dropdown
+.o_vehicle_actions {
+    display: flex;
+    gap: 4px;
+    margin-top: 4px;
+
+    .o_kanban_manage_toggle {
+        padding: 4px 8px;
+        border-radius: 6px;
+        font-size: 11px;
+        min-width: 28px;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(15, 23, 42, 0.2);
+        background: white;
+        color: #64748b;
+
+        i {
+            font-size: 10px;
+        }
+
+        &:hover {
+            background: #f8fafc;
+            border-color: var(--o-main-color);
+            color: var(--o-main-color);
+        }
+    }
+
+    .dropdown-menu {
+        min-width: 180px;
+        border-radius: 8px;
+        border: 1px solid rgba(15, 23, 42, 0.1);
+        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+        padding: 6px 0;
+
+        .dropdown-item {
+            padding: 8px 16px;
+            font-size: 12px;
+            color: #374151;
+            
+            &:hover {
+                background: #f8fafc;
+                color: var(--o-main-color);
+            }
+
+            i {
+                width: 14px;
+                text-align: center;
+            }
+        }
+
+        .dropdown-divider {
+            margin: 6px 0;
+            border-color: rgba(15, 23, 42, 0.08);
+        }
+    }
+}
+
+// Quick Action Buttons in Footer
+.o_quick_actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+    
+    .btn {
+        font-size: 11px;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        
+        i {
+            font-size: 10px;
+        }
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        border: none;
+        color: white;
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+        position: relative;
+        overflow: hidden;
+        
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.5);
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            
+            &::before {
+                left: 100%;
+            }
+        }
+        
+        &:active {
+            transform: translateY(0);
+            box-shadow: 0 4px 8px rgba(16, 185, 129, 0.3);
+        }
+    }
+
+    .btn-outline-secondary {
+        border: 2px solid #e5e7eb;
+        color: #6b7280;
+        background: white;
+        
+        &:hover {
+            background: #f9fafb;
+            border-color: #d1d5db;
+            color: #374151;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+    }
+}
+
+// Enhanced visibility for service creation
+.o_vehicle_kanban_card {
+    &:hover .o_quick_actions .btn-primary {
+        animation: pulse-glow 2s infinite;
+    }
+    
+    // Special styling for service due vehicles
+    &.o_vehicle_service_due .o_quick_actions .btn-primary {
+        background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+        box-shadow: 0 4px 12px rgba(220, 38, 38, 0.5);
+        animation: urgent-pulse 1.5s infinite;
+        
+        &:hover {
+            background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.6);
+        }
+    }
+}
+
+@keyframes pulse-glow {
+    0% {
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+    }
+    50% {
+        box-shadow: 0 6px 16px rgba(16, 185, 129, 0.6);
+    }
+    100% {
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+    }
+}
+
+@keyframes urgent-pulse {
+    0% {
+        box-shadow: 0 4px 12px rgba(220, 38, 38, 0.5);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 6px 20px rgba(220, 38, 38, 0.7);
+        transform: scale(1.02);
+    }
+    100% {
+        box-shadow: 0 4px 12px rgba(220, 38, 38, 0.5);
+        transform: scale(1);
+    }
+}
+
+// Main Content
+.o_vehicle_kanban_content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px 20px;
+}
+
+// Plate Section (only plate image)
+.o_vehicle_plate_section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.o_vehicle_plate_preview {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    padding: 12px 16px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    max-width: 100%;
+    display: flex;
+    justify-content: center;
+
+    .o_vehicle_plate_image img,
+    .o_vehicle_plate_image .o_image {
+        width: 100% !important;
+        height: auto !important;
+        max-width: 280px;
+        border-radius: 6px;
+    }
+}
+
+// Info Section
+.o_vehicle_info_section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.o_vehicle_primary_info {
+    .o_vehicle_model {
+        font-size: 16px;
+        font-weight: 700;
+        color: #0f172a;
+        margin: 0 0 4px 0;
+        line-height: 1.3;
+    }
+
+    .o_vehicle_year {
+        font-weight: 500;
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .o_vehicle_color {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        color: #64748b;
+        margin-top: 2px;
+
+        i {
+            font-size: 10px;
+        }
+    }
+}
+
+.o_vehicle_owner_info,
+.o_vehicle_specs {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    .o_owner_line,
+    .o_contact_line,
+    .o_spec_item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        color: #374151;
+        min-width: 0;
+
+        .o_icon {
+            font-size: 11px;
+            color: #64748b;
+            width: 12px;
+            text-align: center;
+        }
+
+        .o_field_widget {
+            min-width: 0;
+            flex: 1;
+        }
+    }
+}
+
+// Footer Section
+.o_vehicle_kanban_footer {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    padding: 16px 20px;
+    border-top: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.o_vehicle_metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.o_metric_item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+
+    .o_metric_icon {
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--o-main-color-lighten);
+        border-radius: 6px;
+
+        i {
+            font-size: 11px;
+            color: var(--o-main-color);
+        }
+    }
+
+    .o_metric_content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .o_metric_value {
+        font-size: 13px;
+        font-weight: 700;
+        color: #0f172a;
+        line-height: 1.2;
+    }
+
+    .o_metric_label {
+        font-size: 9px;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-weight: 500;
+    }
+}
+
+// Service Progress
+.o_service_progress {
+    margin-top: 8px;
+
+    .o_progress_bar {
+        height: 6px;
+        background: #e5e7eb;
+        border-radius: 3px;
+        overflow: hidden;
+        margin-bottom: 4px;
+
+        .o_progress_fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+    }
+
+    .o_progress_label {
+        font-size: 10px;
+        color: #6b7280;
+        font-weight: 500;
+        text-align: center;
+    }
+}
+
+// Responsive adjustments
+@media (max-width: 1200px) {
+    .o_vehicle_kanban_view .o_kanban_record {
+        width: 360px !important;
+        min-width: 360px;
+    }
+}
+
+@media (max-width: 992px) {
+    .o_vehicle_kanban_view .o_kanban_record {
+        width: 340px !important;
+        min-width: 340px;
+    }
+
+    .o_vehicle_plate_preview {
+        .o_vehicle_plate_image img,
+        .o_vehicle_plate_image .o_image {
+            max-width: 260px;
+        }
+    }
+
+    .o_vehicle_metrics {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+}
+
+@media (max-width: 768px) {
+    .o_vehicle_kanban_view .o_kanban_record {
+        width: 100% !important;
+        min-width: 300px;
+        max-width: 400px;
+        margin: 6px auto;
+    }
+
+    .o_vehicle_kanban_header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+
+        .o_vehicle_kanban_header_right {
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+        }
+    }
+
+    .o_vehicle_plate_preview {
+        .o_vehicle_plate_image img,
+        .o_vehicle_plate_image .o_image {
+            max-width: 240px;
+        }
+    }
+
+    .o_vehicle_metrics {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+    }
+
+    .o_metric_item {
+        padding: 6px;
+        
+        .o_metric_icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        .o_metric_content {
+            .o_metric_value {
+                font-size: 12px;
+            }
+            
+            .o_metric_label {
+                font-size: 8px;
+            }
+        }
+    }
+
+    .o_quick_actions {
+        justify-content: center;
+        gap: 8px;
+        
+        .btn {
+            flex: 0 1 auto;
+            min-width: 0;
+            font-size: 11px;
+            padding: 6px 12px;
+        }
+    }
+}
+
+@media (max-width: 576px) {
+    .o_vehicle_kanban_view .o_kanban_record {
+        min-width: 280px;
+    }
+
+    .o_vehicle_plate_chip {
+        .o_plate_info {
+            .o_plate_number {
+                font-size: 13px;
+            }
+            
+            .o_plate_number_en {
+                font-size: 10px;
+            }
+        }
+    }
+
+    .o_vehicle_primary_info {
+        .o_vehicle_model {
+            font-size: 14px;
+        }
+    }
+
+    .o_vehicle_owner_info,
+    .o_vehicle_specs {
+        .o_owner_line,
+        .o_contact_line,
+        .o_spec_item {
+            font-size: 11px;
+        }
+    }
+
+    .o_vehicle_plate_preview {
+        .o_vehicle_plate_image img,
+        .o_vehicle_plate_image .o_image {
+            max-width: 200px;
+        }
+    }
+
+    .o_vehicle_metrics {
+        grid-template-columns: 1fr;
+    }
+}
+
+// Car Service Kanban View Styling (reduced by 15% from original 418px)
+.o_car_service_kanban_view {
+    .o_kanban_record {
+        margin: 8.8px;  // 110% of 8px
+        width: 355px !important;  // Reduced by 15% from 418px
+        min-width: 355px;
+    }
+}
+
+// Main Car Service Kanban Card (110% scale - bigger than original)
+.o_car_service_kanban_card {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: 17.6px;  // 110% of 16px
+    padding: 0;
+    box-shadow: 0 4.4px 22px rgba(15, 23, 42, 0.08), 0 1.1px 3.3px rgba(15, 23, 42, 0.1);  // 110% of original
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    min-height: 352px;  // 110% of 320px
+    position: relative;
+
+    &:hover {
+        transform: translateY(-4.4px) scale(1.02);  // 110% of -4px
+        box-shadow: 0 22px 44px rgba(15, 23, 42, 0.15), 0 8.8px 17.6px rgba(15, 23, 42, 0.1);  // 110% scale
+        border-color: var(--o-main-color-muted);
+    }
+
+    &.o_service_unbilled {
+        border-left: 4.4px solid #f59e0b;  // 110% of 4px
+        
+        &:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3.3px;  // 110% of 3px
+            background: linear-gradient(90deg, #f59e0b, #fbbf24);
+        }
+    }
+}
+
+// Car Service Header Section (110% scale - bigger than original)
+.o_service_header_section {
+    padding: 17.6px 22px 13.2px;  // 110% of 16px 20px 12px
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+
+    .o_service_name {
+        font-size: 15.4px;  // 110% of 14px - BIGGER!
+        font-weight: 700;
+        color: #0f172a;
+        margin: 0 0 4.4px 0;  // 110% of 4px
+        line-height: 1.2;
+    }
+
+    .o_service_vehicle {
+        font-size: 13.2px;  // 110% of 12px - BIGGER!
+        color: #64748b;
+        font-weight: 500;
+        
+        .o_license_plate {
+            font-weight: 600;
+            color: #374151;
+        }
+    }
+}
+
+// Car Service Info Section (110% scale - bigger than original)
+.o_car_service_kanban_content {
+    display: flex;
+    flex-direction: column;
+    gap: 4.4px;  // 110% of 4px
+    padding: 17.6px 22px;  // 110% of 16px 20px
+}
+
+.o_service_info_section {
+    margin: 6.6px 0;  // 110% of 6px
+
+    .o_service_vehicle_info {
+        margin-bottom: 4.4px;  // 110% of 4px
+
+        .o_brand_model {
+            font-size: 12.1px;  // 110% of 11px - BIGGER!
+            font-weight: 500;
+            color: #0f172a;
+        }
+    }
+
+    .o_service_customer_info {
+        display: flex;
+        flex-direction: column;
+        gap: 2.2px;  // 110% of 2px
+
+        .o_customer_line,
+        .o_phone_line,
+        .o_technician_line {
+            display: flex;
+            align-items: center;
+            font-size: 11px;  // 110% of 10px - BIGGER!
+            color: #374151;
+
+            .o_icon {
+                font-size: 9.9px;  // 110% of 9px - BIGGER!
+                margin-right: 4.4px;  // 110% of 4px
+                color: #64748b;
+            }
+        }
+
+        .o_customer_line,
+        .o_phone_line {
+            margin-bottom: 2.2px;  // 110% of 2px
+        }
+    }
+}
+
+// Service Details (110% scale - bigger than original)
+.o_service_details {
+    margin: 6.6px 0;  // 110% of 6px
+
+    .o_visit_reason,
+    .o_diagnosed_issue {
+        font-size: 11px;  // 110% of 10px - BIGGER!
+        padding: 4.4px;  // 110% of 4px
+        border-radius: 3.3px;  // 110% of 3px
+        line-height: 1.3;
+        
+        i {
+            font-size: 8.8px;  // 110% of 8px - BIGGER!
+            margin-right: 3.3px;  // 110% of 3px
+        }
+    }
+
+    .o_visit_reason {
+        background: #f8f9fa;
+        border: 1px solid #e9ecef;
+        margin-bottom: 4.4px;  // 110% of 4px
+
+        i {
+            color: #6c757d;
+        }
+    }
+
+    .o_diagnosed_issue {
+        background: #e3f2fd;
+        border: 1px solid #bbdefb;
+
+        i {
+            color: #1976d2;
+        }
+    }
+}
+
+// Car Service Footer (110% scale - bigger than original)
+.o_service_kanban_footer {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    padding: 17.6px 22px;  // 110% of 16px 20px
+    border-top: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.o_service_metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4.4px;  // 110% of 4px
+    margin-bottom: 6.6px;  // 110% of 6px
+
+    .o_metric_item {
+        padding: 4.4px;  // 110% of 4px
+        background: white;
+        border-radius: 3.3px;  // 110% of 3px
+        border: 1px solid rgba(15, 23, 42, 0.06);
+        box-shadow: 0 1.1px 3.3px rgba(15, 23, 42, 0.05);  // 110% of original
+
+        &.o_metric_unbilled {
+            border: 1px solid #ffc107;
+            background: #fff8e1;
+
+            .o_metric_icon i {
+                color: #f57c00 !important;
+            }
+
+            .o_metric_value {
+                color: #f57c00 !important;
+            }
+
+            .o_metric_label {
+                color: #f57c00 !important;
+            }
+        }
+
+        .o_metric_flex {
+            display: flex;
+            align-items: center;
+        }
+
+        .o_metric_icon {
+            width: 26.4px;  // 110% of 24px
+            height: 26.4px;  // 110% of 24px
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--o-main-color-lighten);
+            border-radius: 6.6px;  // 110% of 6px
+            margin-right: 4.4px;  // 110% of 4px
+
+            i {
+                font-size: 12.1px;  // 110% of 11px - BIGGER!
+                color: var(--o-main-color);
+            }
+        }
+
+        .o_metric_content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .o_metric_value {
+            font-size: 10.9px;  // Increased by 1px (was 9.9px) - BIGGER & CLEARER!
+            font-weight: 800;  // Made bolder (was 700) - BOLDER!
+            color: #0f172a;
+            line-height: 1.2;
+        }
+
+        .o_metric_label {
+            font-size: 9.8px;  // Increased by 1px (was 8.8px) - BIGGER & CLEARER!
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.33px;  // 110% of 0.3px
+            font-weight: 600;  // Made bolder (was 500) - BOLDER!
+            line-height: 1;
+        }
+    }
+}
+
+// Car Service Quick Actions (110% scale - bigger than original)
+.o_car_service_kanban_card .o_quick_actions {
+    display: flex;
+    gap: 3.3px;  // 110% of 3px
+    flex-wrap: wrap;
+    
+    .btn {
+        font-size: 9.9px;  // 110% of 9px - BIGGER!
+        padding: 2.2px 5.5px;  // 110% of 2px 5px
+        border-radius: 4.4px;  // 110% of 4px
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.22px;  // 110% of 0.2px
+        transition: all 0.3s ease;
+        box-shadow: 0 1.1px 2.2px rgba(0, 0, 0, 0.1);  // 110% of original
+        
+        i {
+            font-size: 7.7px;  // 110% of 7px - BIGGER!
+            margin-right: 2.2px;  // 110% of 2px
+        }
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        border: none;
+        color: white;
+        
+        &:hover {
+            transform: translateY(-1.1px);  // 110% of -1px
+            box-shadow: 0 4.4px 13.2px rgba(16, 185, 129, 0.5);  // 110% scale
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        }
+    }
+
+    .btn-success {
+        background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+        border: none;
+        color: white;
+        
+        &:hover {
+            transform: translateY(-1.1px);  // 110% of -1px
+            box-shadow: 0 4.4px 13.2px rgba(6, 182, 212, 0.5);  // 110% scale
+        }
+    }
+
+    .btn-warning {
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        border: none;
+        color: white;
+        
+        &:hover {
+            transform: translateY(-1.1px);  // 110% of -1px
+            box-shadow: 0 4.4px 13.2px rgba(245, 158, 11, 0.5);  // 110% scale
+        }
+    }
+
+    .btn-outline-secondary {
+        border: 1px solid #e5e7eb;
+        color: #6b7280;
+        background: white;
+        
+        &:hover {
+            background: #f9fafb;
+            border-color: #d1d5db;
+            color: #374151;
+            transform: translateY(-1.1px);  // 110% of -1px
+            box-shadow: 0 2.2px 4.4px rgba(0, 0, 0, 0.15);  // 110% scale
+        }
+    }
+}
+
+// Responsive adjustments for car service kanban (reduced by 15%)
+@media (max-width: 1200px) {
+    .o_car_service_kanban_view .o_kanban_record {
+        width: 337px !important;  // Reduced by 15% from 396px
+        min-width: 337px;
+    }
+}
+
+@media (max-width: 992px) {
+    .o_car_service_kanban_view .o_kanban_record {
+        width: 318px !important;  // Reduced by 15% from 374px
+        min-width: 318px;
+    }
+
+    .o_service_metrics {
+        gap: 2.2px;  // 110% of 2px
+    }
+}
+
+@media (max-width: 768px) {
+    .o_car_service_kanban_view .o_kanban_record {
+        width: 100% !important;
+        min-width: 330px;  // 110% of 300px
+        max-width: 440px;  // 110% of 400px
+        margin: 4.4px auto;  // 110% of 4px
+    }
+
+    .o_service_metrics {
+        grid-template-columns: 1fr 1fr;
+        gap: 2.2px;  // 110% of 2px
+    }
+
+    .o_car_service_kanban_card .o_quick_actions {
+        justify-content: center;
+        gap: 2.2px;  // 110% of 2px
+        
+        .btn {
+            flex: 0 1 auto;
+            min-width: 0;
+        }
+    }
+}
+
+@media (max-width: 576px) {
+    .o_car_service_kanban_view .o_kanban_record {
+        min-width: 308px;  // 110% of 280px
+    }
+
+    .o_service_metrics {
+        grid-template-columns: 1fr;
+        gap: 2.2px;  // 110% of 2px
+    }
+
+    .o_service_header_section {
+        .o_service_name {
+            font-size: 14.3px;  // Slightly larger for mobile readability
+        }
+
+        .o_service_vehicle {
+            font-size: 12.1px;  // Slightly larger for mobile readability
+        }
+    }
+
+    .o_service_info_section {
+        .o_service_vehicle_info .o_brand_model {
+            font-size: 11px;  // Slightly larger for mobile readability
+        }
+
+        .o_service_customer_info {
+            .o_customer_line,
+            .o_technician_line {
+                font-size: 9.9px;  // Slightly larger for mobile readability
+            }
+        }
+    }
+
+    .o_car_service_kanban_card .o_quick_actions .btn {
+        font-size: 8.8px;  // Slightly larger for mobile readability
+        padding: 2.5px 6px;  // Slightly larger for mobile readability
+    }
+}

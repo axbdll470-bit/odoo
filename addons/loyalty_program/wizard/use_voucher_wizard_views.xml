@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_use_voucher_wizard_form" model="ir.ui.view">
+        <field name="name">loyalty.use.voucher.wizard.form</field>
+        <field name="model">loyalty.use.voucher.wizard</field>
+        <field name="arch" type="xml">
+            <form string="استخدام الكوبون">
+                <group>
+                    <field name="voucher_id"/>
+                    <field name="partner_id" options="{'no_create': False}"/>
+                </group>
+                <footer>
+                    <button name="action_use" string="تطبيق (منح النقاط للعميل)" type="object" class="btn-primary"/>
+                    <button string="إلغاء" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_use_voucher_wizard" model="ir.actions.act_window">
+        <field name="name">استخدام الكوبون</field>
+        <field name="res_model">loyalty.use.voucher.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_loyalty_voucher"/>
+    </record>
+</odoo>

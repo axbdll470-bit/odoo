@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Default Fuel Types -->
+    <record id="workshop_vehicle_fuel_type_gasoline" model="workshop.vehicle.fuel.type">
+        <field name="name">Gasoline</field>
+        <field name="code">gasoline</field>
+    </record>
+    <record id="workshop_vehicle_fuel_type_diesel" model="workshop.vehicle.fuel.type">
+        <field name="name">Diesel</field>
+        <field name="code">diesel</field>
+    </record>
+    <record id="workshop_vehicle_fuel_type_hybrid" model="workshop.vehicle.fuel.type">
+        <field name="name">Hybrid</field>
+        <field name="code">hybrid</field>
+    </record>
+    <record id="workshop_vehicle_fuel_type_electric" model="workshop.vehicle.fuel.type">
+        <field name="name">Electric</field>
+        <field name="code">electric</field>
+    </record>
+    <record id="workshop_vehicle_fuel_type_lpg" model="workshop.vehicle.fuel.type">
+        <field name="name">LPG</field>
+        <field name="code">lpg</field>
+    </record>
+    <record id="workshop_vehicle_fuel_type_cng" model="workshop.vehicle.fuel.type">
+        <field name="name">CNG</field>
+        <field name="code">cng</field>
+    </record>
+
+    <!-- Default Transmission Types -->
+    <record id="workshop_vehicle_transmission_manual" model="workshop.vehicle.transmission">
+        <field name="name">Manual</field>
+        <field name="code">manual</field>
+    </record>
+    <record id="workshop_vehicle_transmission_automatic" model="workshop.vehicle.transmission">
+        <field name="name">Automatic</field>
+        <field name="code">automatic</field>
+    </record>
+    <record id="workshop_vehicle_transmission_semi_automatic" model="workshop.vehicle.transmission">
+        <field name="name">Semi-Automatic</field>
+        <field name="code">semi_automatic</field>
+    </record>
+    <record id="workshop_vehicle_transmission_cvt" model="workshop.vehicle.transmission">
+        <field name="name">CVT</field>
+        <field name="code">cvt</field>
+    </record>
+</odoo>

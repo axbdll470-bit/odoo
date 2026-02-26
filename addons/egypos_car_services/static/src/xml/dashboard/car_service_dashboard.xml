@@ -1,0 +1,595 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="egypos_car_services.CarServiceDashboard">
+        <div class="o_car_service_dashboard">
+            <!-- Header -->
+            <div class="o_dashboard_header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center">
+                        <div class="icon-box me-3">
+                            <i class="fa fa-pie-chart"/>
+                        </div>
+                        <div>
+                            <h2 class="mb-0">Analytics Center</h2>
+                            <small class="text-muted">Real-time performance monitoring</small>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2 align-items-center">
+                        <button class="btn btn-icon" t-on-click="resetLayout" title="Reset Layout">
+                            <i class="fa fa-refresh"/>
+                        </button>
+                        <div class="date-range">
+                            <input type="date" t-model="state.dateFrom" t-on-change="() => this.onDateChange()"/>
+                            <span class="separator">to</span>
+                            <input type="date" t-model="state.dateTo" t-on-change="() => this.onDateChange()"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <t t-if="state.loading">
+                <div class="text-center p-5">
+                    <i class="fa fa-spinner fa-spin fa-3x text-muted"/>
+                    <p class="text-muted mt-3">Loading dashboard data...</p>
+                </div>
+            </t>
+
+            <!-- Dashboard Content -->
+            <t t-else="">
+                <div class="o_dashboard_content p-3">
+                    <div class="row g-3">
+                        <t t-foreach="state.layout" t-as="item" t-key="item.id">
+                            <div 
+                                t-att-class="item.col" 
+                                draggable="true" 
+                                t-on-dragstart="(ev) => this.onDragStart(ev, item.id)"
+                                t-on-dragover="this.onDragOver"
+                                t-on-drop="(ev) => this.onDrop(ev, item.id)"
+                                class="cursor-move"
+                            >
+                                <!-- Total Services -->
+                                <t t-if="item.id === 'total_services'">
+                                    <div t-attf-class="card border-0 shadow-sm {{ isExpanded(item.id) ? 'h-100' : '' }}">
+                                        <div class="card-header bg-white border-0 cursor-pointer">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div class="d-flex align-items-center gap-2 flex-grow-1" t-on-click="() => this.toggleCard(item.id)">
+                                                    <h5 class="mb-0">Total Services</h5>
+                                                    <i t-attf-class="fa {{ isExpanded(item.id) ? 'fa-chevron-up' : 'fa-chevron-down' }}"/>
+                                                </div>
+                                                <div class="dropdown">
+                                                    <button class="btn btn-link text-muted p-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                                        <i class="fa fa-ellipsis-v"/>
+                                                    </button>
+                                                    <ul class="dropdown-menu dropdown-menu-end">
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-md-3')">Small (25%)</a></li>
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-md-4')">Medium (33%)</a></li>
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-md-6')">Large (50%)</a></li>
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-12')">Full Width (100%)</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card-body" t-if="isExpanded(item.id)">
+                                            <div class="d-flex justify-content-between align-items-start">
+                                                <div>
+                                                    <h3 class="mb-0" t-esc="state.data.kpis.total_services.value"/>
+                                                    <small t-attf-class="{{getGrowthClass(state.data.kpis.total_services.growth)}}">
+                                                        <i t-attf-class="fa {{getGrowthIcon(state.data.kpis.total_services.growth)}} me-1"/>
+                                                        <t t-esc="formatPercentage(state.data.kpis.total_services.growth)"/>
+                                                    </small>
+                                                </div>
+                                                <div class="bg-primary bg-opacity-10 p-3 rounded">
+                                                    <i class="fa fa-wrench fa-2x text-primary"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="resize-handle" t-on-mousedown="(ev) => this.onResizeStart(ev, item.id)"/>
+                                    </div>
+                                </t>
+
+                                <!-- Total Revenue -->
+                                <t t-if="item.id === 'total_revenue'">
+                                    <div t-attf-class="card border-0 shadow-sm {{ isExpanded(item.id) ? 'h-100' : '' }}">
+                                        <div class="card-header bg-white border-0 cursor-pointer">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div class="d-flex align-items-center gap-2 flex-grow-1" t-on-click="() => this.toggleCard(item.id)">
+                                                    <h5 class="mb-0">Total Revenue</h5>
+                                                    <i t-attf-class="fa {{ isExpanded(item.id) ? 'fa-chevron-up' : 'fa-chevron-down' }}"/>
+                                                </div>
+                                                <div class="dropdown">
+                                                    <button class="btn btn-link text-muted p-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                                        <i class="fa fa-ellipsis-v"/>
+                                                    </button>
+                                                    <ul class="dropdown-menu dropdown-menu-end">
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-md-3')">Small (25%)</a></li>
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-md-4')">Medium (33%)</a></li>
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-md-6')">Large (50%)</a></li>
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-12')">Full Width (100%)</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card-body" t-if="isExpanded(item.id)">
+                                            <div class="d-flex justify-content-between align-items-start">
+                                                <div>
+                                                    <h3 class="mb-0" t-esc="formatCurrency(state.data.kpis.total_revenue.value)"/>
+                                                    <small t-attf-class="{{getGrowthClass(state.data.kpis.total_revenue.growth)}}">
+                                                        <i t-attf-class="fa {{getGrowthIcon(state.data.kpis.total_revenue.growth)}} me-1"/>
+                                                        <t t-esc="formatPercentage(state.data.kpis.total_revenue.growth)"/>
+                                                    </small>
+                                                </div>
+                                                <div class="bg-success bg-opacity-10 p-3 rounded">
+                                                    <i class="fa fa-money fa-2x text-success"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="resize-handle" t-on-mousedown="(ev) => this.onResizeStart(ev, item.id)"/>
+                                    </div>
+                                </t>
+
+                                <!-- Avg Service Value -->
+                                <t t-if="item.id === 'avg_service_value'">
+                                    <div t-attf-class="card border-0 shadow-sm {{ isExpanded(item.id) ? 'h-100' : '' }}">
+                                        <div class="card-header bg-white border-0 cursor-pointer">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div class="d-flex align-items-center gap-2 flex-grow-1" t-on-click="() => this.toggleCard(item.id)">
+                                                    <h5 class="mb-0">Avg Service Value</h5>
+                                                    <i t-attf-class="fa {{ isExpanded(item.id) ? 'fa-chevron-up' : 'fa-chevron-down' }}"/>
+                                                </div>
+                                                <div class="dropdown">
+                                                    <button class="btn btn-link text-muted p-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                                        <i class="fa fa-ellipsis-v"/>
+                                                    </button>
+                                                    <ul class="dropdown-menu dropdown-menu-end">
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-md-3')">Small (25%)</a></li>
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-md-4')">Medium (33%)</a></li>
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-md-6')">Large (50%)</a></li>
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-12')">Full Width (100%)</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card-body" t-if="isExpanded(item.id)">
+                                            <div class="d-flex justify-content-between align-items-start">
+                                                <div>
+                                                    <h3 class="mb-0" t-esc="formatCurrency(state.data.kpis.avg_service_value.value)"/>
+                                                    <small t-attf-class="{{getGrowthClass(state.data.kpis.avg_service_value.growth)}}">
+                                                        <i t-attf-class="fa {{getGrowthIcon(state.data.kpis.avg_service_value.growth)}} me-1"/>
+                                                        <t t-esc="formatPercentage(state.data.kpis.avg_service_value.growth)"/>
+                                                    </small>
+                                                </div>
+                                                <div class="bg-info bg-opacity-10 p-3 rounded">
+                                                    <i class="fa fa-calculator fa-2x text-info"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="resize-handle" t-on-mousedown="(ev) => this.onResizeStart(ev, item.id)"/>
+                                    </div>
+                                </t>
+
+                                <!-- Unique Customers -->
+                                <t t-if="item.id === 'unique_customers'">
+                                    <div t-attf-class="card border-0 shadow-sm {{ isExpanded(item.id) ? 'h-100' : '' }}">
+                                        <div class="card-header bg-white border-0 cursor-pointer">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div class="d-flex align-items-center gap-2 flex-grow-1" t-on-click="() => this.toggleCard(item.id)">
+                                                    <h5 class="mb-0">Customers</h5>
+                                                    <i t-attf-class="fa {{ isExpanded(item.id) ? 'fa-chevron-up' : 'fa-chevron-down' }}"/>
+                                                </div>
+                                                <div class="dropdown">
+                                                    <button class="btn btn-link text-muted p-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                                        <i class="fa fa-ellipsis-v"/>
+                                                    </button>
+                                                    <ul class="dropdown-menu dropdown-menu-end">
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-md-3')">Small (25%)</a></li>
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-md-4')">Medium (33%)</a></li>
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-md-6')">Large (50%)</a></li>
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-12')">Full Width (100%)</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card-body" t-if="isExpanded(item.id)">
+                                            <div class="d-flex justify-content-between align-items-start">
+                                                <div>
+                                                    <h3 class="mb-0" t-esc="state.data.kpis.unique_customers.value"/>
+                                                    <small t-attf-class="{{getGrowthClass(state.data.kpis.unique_customers.growth)}}">
+                                                        <i t-attf-class="fa {{getGrowthIcon(state.data.kpis.unique_customers.growth)}} me-1"/>
+                                                        <t t-esc="formatPercentage(state.data.kpis.unique_customers.growth)"/>
+                                                    </small>
+                                                </div>
+                                                <div class="bg-warning bg-opacity-10 p-3 rounded">
+                                                    <i class="fa fa-users fa-2x text-warning"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="resize-handle" t-on-mousedown="(ev) => this.onResizeStart(ev, item.id)"/>
+                                    </div>
+                                </t>
+
+                                <!-- Completed Services -->
+                                <t t-if="item.id === 'completed_services'">
+                                    <div t-attf-class="card border-0 shadow-sm {{ isExpanded(item.id) ? 'h-100' : '' }}">
+                                        <div class="card-header bg-white border-0 cursor-pointer">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div class="d-flex align-items-center gap-2 flex-grow-1" t-on-click="() => this.toggleCard(item.id)">
+                                                    <h5 class="mb-0">Completed Services</h5>
+                                                    <i t-attf-class="fa {{ isExpanded(item.id) ? 'fa-chevron-up' : 'fa-chevron-down' }}"/>
+                                                </div>
+                                                <div class="dropdown">
+                                                    <button class="btn btn-link text-muted p-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                                        <i class="fa fa-ellipsis-v"/>
+                                                    </button>
+                                                    <ul class="dropdown-menu dropdown-menu-end">
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-md-3')">Small (25%)</a></li>
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-md-4')">Medium (33%)</a></li>
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-md-6')">Large (50%)</a></li>
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-12')">Full Width (100%)</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card-body" t-if="isExpanded(item.id)">
+                                            <h3 class="mb-0" t-esc="state.data.kpis.completed_services.value"/>
+                                            <small t-attf-class="{{getGrowthClass(state.data.kpis.completed_services.growth)}}">
+                                                <i t-attf-class="fa {{getGrowthIcon(state.data.kpis.completed_services.growth)}} me-1"/>
+                                                <t t-esc="formatPercentage(state.data.kpis.completed_services.growth)"/>
+                                            </small>
+                                        </div>
+                                        <div class="resize-handle" t-on-mousedown="(ev) => this.onResizeStart(ev, item.id)"/>
+                                    </div>
+                                </t>
+
+                                <!-- In Progress Services -->
+                                <t t-if="item.id === 'in_progress_services'">
+                                    <div t-attf-class="card border-0 shadow-sm {{ isExpanded(item.id) ? 'h-100' : '' }}">
+                                        <div class="card-header bg-white border-0 cursor-pointer">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div class="d-flex align-items-center gap-2 flex-grow-1" t-on-click="() => this.toggleCard(item.id)">
+                                                    <h5 class="mb-0">In Progress</h5>
+                                                    <i t-attf-class="fa {{ isExpanded(item.id) ? 'fa-chevron-up' : 'fa-chevron-down' }}"/>
+                                                </div>
+                                                <div class="dropdown">
+                                                    <button class="btn btn-link text-muted p-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                                        <i class="fa fa-ellipsis-v"/>
+                                                    </button>
+                                                    <ul class="dropdown-menu dropdown-menu-end">
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-md-3')">Small (25%)</a></li>
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-md-4')">Medium (33%)</a></li>
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-md-6')">Large (50%)</a></li>
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-12')">Full Width (100%)</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card-body" t-if="isExpanded(item.id)">
+                                            <h3 class="mb-0 text-primary" t-esc="state.data.kpis.in_progress_services.value"/>
+                                        </div>
+                                        <div class="resize-handle" t-on-mousedown="(ev) => this.onResizeStart(ev, item.id)"/>
+                                    </div>
+                                </t>
+
+                                <!-- Revenue Breakdown -->
+                                <t t-if="item.id === 'revenue_breakdown'">
+                                    <div t-attf-class="card border-0 shadow-sm {{ isExpanded(item.id) ? 'h-100' : '' }}">
+                                        <div class="card-header bg-white border-0 cursor-pointer">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div class="d-flex align-items-center gap-2 flex-grow-1" t-on-click="() => this.toggleCard(item.id)">
+                                                    <h5 class="mb-0">Revenue Breakdown</h5>
+                                                    <i t-attf-class="fa {{ isExpanded(item.id) ? 'fa-chevron-up' : 'fa-chevron-down' }}"/>
+                                                </div>
+                                                <div class="dropdown">
+                                                    <button class="btn btn-link text-muted p-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                                        <i class="fa fa-ellipsis-v"/>
+                                                    </button>
+                                                    <ul class="dropdown-menu dropdown-menu-end">
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-md-3')">Small (25%)</a></li>
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-md-4')">Medium (33%)</a></li>
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-md-6')">Large (50%)</a></li>
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-12')">Full Width (100%)</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card-body" t-if="isExpanded(item.id)">
+                                            <div class="small">
+                                                <div class="d-flex justify-content-between mb-1">
+                                                    <span>Labor:</span>
+                                                    <strong t-esc="formatCurrency(state.data.kpis.revenue_breakdown.labor)"/>
+                                                </div>
+                                                <div class="d-flex justify-content-between mb-1">
+                                                    <span>Parts:</span>
+                                                    <strong t-esc="formatCurrency(state.data.kpis.revenue_breakdown.parts)"/>
+                                                </div>
+                                                <div class="d-flex justify-content-between">
+                                                    <span>Service:</span>
+                                                    <strong t-esc="formatCurrency(state.data.kpis.revenue_breakdown.service)"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="resize-handle" t-on-mousedown="(ev) => this.onResizeStart(ev, item.id)"/>
+                                    </div>
+                                </t>
+
+
+
+                                <!-- Service Type Breakdown -->
+                                <t t-if="item.id === 'service_type_breakdown'">
+                                    <div t-attf-class="card border-0 shadow-sm {{ isExpanded(item.id) ? 'h-100' : '' }}">
+                                        <div class="card-header bg-white border-0 cursor-pointer">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div class="d-flex align-items-center gap-2 flex-grow-1" t-on-click="() => this.toggleCard(item.id)">
+                                                    <h5 class="mb-0">Service Type Distribution</h5>
+                                                    <i t-attf-class="fa {{ isExpanded(item.id) ? 'fa-chevron-up' : 'fa-chevron-down' }}"/>
+                                                </div>
+                                                <div class="dropdown">
+                                                    <button class="btn btn-link text-muted p-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                                        <i class="fa fa-ellipsis-v"/>
+                                                    </button>
+                                                    <ul class="dropdown-menu dropdown-menu-end">
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-md-3')">Small (25%)</a></li>
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-md-4')">Medium (33%)</a></li>
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-md-6')">Large (50%)</a></li>
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-12')">Full Width (100%)</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card-body" t-if="isExpanded(item.id)">
+                                            <t t-foreach="state.data.service_type_breakdown" t-as="type" t-key="(type.type || 'type') + '-' + idx" t-foreach-index="idx">
+                                                <div class="mb-3">
+                                                    <div class="d-flex justify-content-between mb-1">
+                                                        <span t-esc="type.name"/>
+                                                        <strong t-esc="formatCurrency(type.amount)"/>
+                                                    </div>
+                                                    <div class="progress" style="height: 8px;">
+                                                        <div 
+                                                            class="progress-bar"
+                                                            t-attf-class="bg-{{ type.type === 'labor' ? 'primary' : type.type === 'parts' ? 'success' : 'info' }}"
+                                                            t-attf-style="width: {{ type.percentage }}%"
+                                                        />
+                                                    </div>
+                                                    <small class="text-muted">
+                                                        <t t-esc="type.percentage.toFixed(1)"/>%
+                                                    </small>
+                                                </div>
+                                            </t>
+                                        </div>
+                                        <div class="resize-handle" t-on-mousedown="(ev) => this.onResizeStart(ev, item.id)"/>
+                                    </div>
+                                </t>
+
+                                <!-- Top Products -->
+                                <t t-if="item.id === 'top_products'">
+                                    <div t-attf-class="card border-0 shadow-sm {{ isExpanded(item.id) ? 'h-100' : '' }}">
+                                        <div class="card-header bg-white border-0 cursor-pointer">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div class="d-flex align-items-center gap-2 flex-grow-1" t-on-click="() => this.toggleCard(item.id)">
+                                                    <h5 class="mb-0">Top 10 Products/Services</h5>
+                                                    <i t-attf-class="fa {{ isExpanded(item.id) ? 'fa-chevron-up' : 'fa-chevron-down' }}"/>
+                                                </div>
+                                                <div class="dropdown">
+                                                    <button class="btn btn-link text-muted p-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                                        <i class="fa fa-ellipsis-v"/>
+                                                    </button>
+                                                    <ul class="dropdown-menu dropdown-menu-end">
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-md-3')">Small (25%)</a></li>
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-md-4')">Medium (33%)</a></li>
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-md-6')">Large (50%)</a></li>
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-12')">Full Width (100%)</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card-body" t-if="isExpanded(item.id)">
+                                            <div class="table-responsive">
+                                                <table class="table table-sm table-hover">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>#</th>
+                                                            <th>Product</th>
+                                                            <th class="text-end">Qty</th>
+                                                            <th class="text-end">Revenue</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <t t-foreach="state.data.top_products" t-as="product" t-key="(product.id || 'product') + '-' + idx" t-foreach-index="idx">
+                                                            <tr 
+                                                                class="cursor-pointer"
+                                                                t-on-click="() => this.viewProduct(product.id)"
+                                                            >
+                                                                <td t-esc="product_index + 1"/>
+                                                                <td>
+                                                                    <t t-esc="product.name"/>
+                                                                    <t t-if="product.service_line_type">
+                                                                        <span 
+                                                                            class="badge badge-sm ms-1"
+                                                                            t-attf-class="bg-{{ product.service_line_type === 'labor' ? 'primary' : product.service_line_type === 'parts' ? 'success' : 'info' }}"
+                                                                            t-esc="product.service_line_type"
+                                                                        />
+                                                                    </t>
+                                                                </td>
+                                                                <td class="text-end" t-esc="product.quantity"/>
+                                                                <td class="text-end" t-esc="formatCurrency(product.revenue)"/>
+                                                            </tr>
+                                                        </t>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <div class="resize-handle" t-on-mousedown="(ev) => this.onResizeStart(ev, item.id)"/>
+                                    </div>
+                                </t>
+
+                                <!-- Top Customers -->
+                                <t t-if="item.id === 'top_customers'">
+                                    <div t-attf-class="card border-0 shadow-sm {{ isExpanded(item.id) ? 'h-100' : '' }}">
+                                        <div class="card-header bg-white border-0 cursor-pointer">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div class="d-flex align-items-center gap-2 flex-grow-1" t-on-click="() => this.toggleCard(item.id)">
+                                                    <h5 class="mb-0">Top 10 Customers</h5>
+                                                    <i t-attf-class="fa {{ isExpanded(item.id) ? 'fa-chevron-up' : 'fa-chevron-down' }}"/>
+                                                </div>
+                                                <div class="dropdown">
+                                                    <button class="btn btn-link text-muted p-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                                        <i class="fa fa-ellipsis-v"/>
+                                                    </button>
+                                                    <ul class="dropdown-menu dropdown-menu-end">
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-md-3')">Small (25%)</a></li>
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-md-4')">Medium (33%)</a></li>
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-md-6')">Large (50%)</a></li>
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-12')">Full Width (100%)</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card-body" t-if="isExpanded(item.id)">
+                                            <div class="table-responsive">
+                                                <table class="table table-sm table-hover">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>#</th>
+                                                            <th>Customer</th>
+                                                            <th class="text-end">Services</th>
+                                                            <th class="text-end">Revenue</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <t t-foreach="state.data.top_customers" t-as="customer" t-key="(customer.id || 'customer') + '-' + idx" t-foreach-index="idx">
+                                                            <tr 
+                                                                class="cursor-pointer"
+                                                                t-on-click="() => this.viewCustomer(customer.id)"
+                                                            >
+                                                                <td t-esc="customer_index + 1"/>
+                                                                <td t-esc="customer.name"/>
+                                                                <td class="text-end" t-esc="customer.service_count"/>
+                                                                <td class="text-end" t-esc="formatCurrency(customer.total_revenue)"/>
+                                                            </tr>
+                                                        </t>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <div class="resize-handle" t-on-mousedown="(ev) => this.onResizeStart(ev, item.id)"/>
+                                    </div>
+                                </t>
+
+                                <!-- Technician Performance -->
+                                <t t-if="item.id === 'technician_performance'">
+                                    <div t-attf-class="card border-0 shadow-sm {{ isExpanded(item.id) ? 'h-100' : '' }}">
+                                        <div class="card-header bg-white border-0 cursor-pointer">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div class="d-flex align-items-center gap-2 flex-grow-1" t-on-click="() => this.toggleCard(item.id)">
+                                                    <h5 class="mb-0">Technician Performance</h5>
+                                                    <i t-attf-class="fa {{ isExpanded(item.id) ? 'fa-chevron-up' : 'fa-chevron-down' }}"/>
+                                                </div>
+                                                <div class="dropdown">
+                                                    <button class="btn btn-link text-muted p-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                                        <i class="fa fa-ellipsis-v"/>
+                                                    </button>
+                                                    <ul class="dropdown-menu dropdown-menu-end">
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-md-3')">Small (25%)</a></li>
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-md-4')">Medium (33%)</a></li>
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-md-6')">Large (50%)</a></li>
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-12')">Full Width (100%)</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card-body" t-if="isExpanded(item.id)">
+                                            <div class="table-responsive">
+                                                <table class="table table-sm">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Technician</th>
+                                                            <th class="text-end">Services</th>
+                                                            <th class="text-end">Revenue</th>
+                                                            <th class="text-end">Avg Value</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <t t-foreach="state.data.technician_performance" t-as="tech" t-key="(tech.id || 'tech') + '-' + idx" t-foreach-index="idx">
+                                                            <tr>
+                                                                <td t-esc="tech.name"/>
+                                                                <td class="text-end" t-esc="tech.service_count"/>
+                                                                <td class="text-end" t-esc="formatCurrency(tech.total_revenue)"/>
+                                                                <td class="text-end" t-esc="formatCurrency(tech.avg_service_value)"/>
+                                                            </tr>
+                                                        </t>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <div class="resize-handle" t-on-mousedown="(ev) => this.onResizeStart(ev, item.id)"/>
+                                    </div>
+                                </t>
+
+                                <!-- Recent Services -->
+                                <t t-if="item.id === 'recent_services'">
+                                    <div t-attf-class="card border-0 shadow-sm {{ isExpanded(item.id) ? 'h-100' : '' }}">
+                                        <div class="card-header bg-white border-0 cursor-pointer">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div class="d-flex align-items-center gap-2 flex-grow-1" t-on-click="() => this.toggleCard(item.id)">
+                                                    <h5 class="mb-0">Recent Services</h5>
+                                                    <i t-attf-class="fa {{ isExpanded(item.id) ? 'fa-chevron-up' : 'fa-chevron-down' }}"/>
+                                                </div>
+                                                <div class="dropdown">
+                                                    <button class="btn btn-link text-muted p-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                                        <i class="fa fa-ellipsis-v"/>
+                                                    </button>
+                                                    <ul class="dropdown-menu dropdown-menu-end">
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-md-3')">Small (25%)</a></li>
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-md-4')">Medium (33%)</a></li>
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-md-6')">Large (50%)</a></li>
+                                                        <li><a class="dropdown-item" href="#" t-on-click.prevent="() => this.resizeCard(item.id, 'col-12')">Full Width (100%)</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card-body" t-if="isExpanded(item.id)">
+                                            <div class="list-group list-group-flush">
+                                                <t t-foreach="state.data.recent_services" t-as="service" t-key="(service.id || 'service') + '-' + idx" t-foreach-index="idx">
+                                                    <div 
+                                                        class="list-group-item list-group-item-action cursor-pointer px-0"
+                                                        t-on-click="() => this.viewService(service.id)"
+                                                    >
+                                                        <div class="d-flex justify-content-between align-items-start">
+                                                            <div>
+                                                                <h6 class="mb-1" t-esc="service.name"/>
+                                                                <p class="mb-1 small text-muted">
+                                                                    <i class="fa fa-user me-1"/>
+                                                                    <t t-esc="service.partner_name"/>
+                                                                    <span class="mx-2">•</span>
+                                                                    <i class="fa fa-car me-1"/>
+                                                                    <t t-esc="service.vehicle"/>
+                                                                </p>
+                                                                <p class="mb-0 small text-muted">
+                                                                    <t t-esc="service.service_date"/>
+                                                                </p>
+                                                            </div>
+                                                            <div class="text-end">
+                                                                <strong t-esc="formatCurrency(service.total_cost)"/>
+                                                                <br/>
+                                                                <span 
+                                                                    class="badge badge-sm"
+                                                                    t-attf-class="bg-{{ service.state === 'done' ? 'success' : service.state === 'in_progress' ? 'primary' : 'secondary' }}"
+                                                                    t-esc="service.state"
+                                                                />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </t>
+                                            </div>
+                                        </div>
+                                        <div class="resize-handle" t-on-mousedown="(ev) => this.onResizeStart(ev, item.id)"/>
+                                    </div>
+                                </t>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

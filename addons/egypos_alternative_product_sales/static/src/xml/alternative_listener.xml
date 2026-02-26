@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="egypos_alternative_product_sales.AlternativeListenerField">
+        <div class="d-flex align-items-center justify-content-center">
+             <t t-if="props.record.data.product_id">
+                 <button class="btn btn-sm btn-link text-primary" 
+                         t-on-click="onButtonClick" 
+                         t-att-title="selectAlternativeLabel" 
+                         t-att-aria-label="selectAlternativeLabel">
+                     <i class="fa fa-plus-circle fa-lg"/>
+                 </button>
+             </t>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="egypos_car_services.VehicleOilDashboard">
+        <div class="o_vehicle_oil_dashboard">
+            <div class="o_oil_header">
+                <div class="o_oil_title_wrap">
+                    <div class="o_oil_icon">
+                        <i class="fa fa-tint"/>
+                    </div>
+                    <div>
+                        <h2>Vehicle Oil Guide Dashboard</h2>
+                        <p>Quick lookup for oil type and quantities by model and engine</p>
+                    </div>
+                </div>
+                <div class="o_oil_filters">
+                    <select class="form-select" t-model="state.brandId" t-on-change="onBrandChange">
+                        <option value="">All Brands</option>
+                        <t t-foreach="state.data.filters.brands" t-as="brand" t-key="brand.id">
+                            <option t-att-value="brand.id"><t t-esc="brand.name"/></option>
+                        </t>
+                    </select>
+                    <select class="form-select" t-model="state.oilType" t-on-change="onOilTypeChange">
+                        <option value="">All Oil Types</option>
+                        <t t-foreach="state.data.filters.oil_types" t-as="oilType" t-key="oilType">
+                            <option t-att-value="oilType"><t t-esc="oilType"/></option>
+                        </t>
+                    </select>
+                    <button class="btn btn-outline-secondary" t-on-click="resetFilters">Reset</button>
+                    <button class="btn btn-primary" t-on-click="openGuideList">Open List</button>
+                </div>
+            </div>
+
+            <t t-if="state.loading">
+                <div class="o_oil_loading">
+                    <i class="fa fa-spinner fa-spin"/>
+                    <span>Loading dashboard data...</span>
+                </div>
+            </t>
+
+            <t t-else="">
+                <div class="o_oil_kpis">
+                    <div class="o_kpi_card">
+                        <div class="o_kpi_label">Guide Lines</div>
+                        <div class="o_kpi_value" t-esc="state.data.kpis.total_entries"/>
+                    </div>
+                    <div class="o_kpi_card">
+                        <div class="o_kpi_label">Brands</div>
+                        <div class="o_kpi_value" t-esc="state.data.kpis.total_brands"/>
+                    </div>
+                    <div class="o_kpi_card">
+                        <div class="o_kpi_label">Models</div>
+                        <div class="o_kpi_value" t-esc="state.data.kpis.total_models"/>
+                    </div>
+                    <div class="o_kpi_card">
+                        <div class="o_kpi_label">Avg Engine Qty</div>
+                        <div class="o_kpi_value" t-esc="formatLiters(state.data.kpis.avg_engine_oil_qty)"/>
+                    </div>
+                    <div class="o_kpi_card">
+                        <div class="o_kpi_label">Avg With Filter</div>
+                        <div class="o_kpi_value" t-esc="formatLiters(state.data.kpis.avg_with_filter_qty)"/>
+                    </div>
+                </div>
+
+                <div class="o_oil_panels">
+                    <div class="o_panel o_oil_types_panel">
+                        <div class="o_panel_title">Most Used Oil Types</div>
+                        <div class="o_type_badges">
+                            <t t-foreach="state.data.oil_type_stats" t-as="item" t-key="item.name">
+                                <span class="o_type_badge">
+                                    <strong t-esc="item.name"/> <small t-esc="'(' + item.count + ')'"/>
+                                </span>
+                            </t>
+                        </div>
+                    </div>
+                    <div class="o_panel o_table_panel">
+                        <div class="o_panel_title">
+                            Matching Vehicles
+                            <small t-esc="' (' + state.data.total_rows + ')'"/>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Brand</th>
+                                        <th>Model</th>
+                                        <th>Year</th>
+                                        <th>Engine</th>
+                                        <th>Oil Type</th>
+                                        <th>Engine Qty</th>
+                                        <th>With Filter</th>
+                                        <th/>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="state.data.rows" t-as="row" t-key="row.id">
+                                        <tr>
+                                            <td t-esc="row.brand_name"/>
+                                            <td t-esc="row.model_name"/>
+                                            <td t-esc="row.year_from + '-' + row.year_to"/>
+                                            <td t-esc="row.engine_type"/>
+                                            <td><span class="o_oil_chip" t-esc="row.recommended_oil_type"/></td>
+                                            <td t-esc="formatLiters(row.engine_oil_qty)"/>
+                                            <td t-esc="formatLiters(row.oil_qty_with_filter)"/>
+                                            <td>
+                                                <button class="btn btn-sm btn-link" t-on-click="() => this.openGuideLine(row.id)">View</button>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                    <tr t-if="!state.data.rows.length">
+                                        <td colspan="8" class="text-center text-muted py-4">No data for selected filters.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

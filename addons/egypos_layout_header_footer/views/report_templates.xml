@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="external_layout_header_image_inject" inherit_id="web.external_layout">
+        <xpath expr="//t[@t-if='company.external_report_layout_id']" position="before">
+            <t t-set="hide_original_header" t-value="company.use_report_header_image and company.report_header_image"/>
+            <t t-set="show_header_zatca_qr" t-value="company.show_zatca_qr_header"/>
+            <t t-set="zatca_qr_value" t-value="o and o._fields.get('l10n_sa_qr_code_str') and o.l10n_sa_qr_code_str"/>
+            <t t-if="hide_original_header">
+                <div t-attf-class="header o_company_#{company.id}_layout">
+                    <div class="d-flex align-items-center" style="direction: ltr;">
+                        <div t-if="show_header_zatca_qr"
+                             class="me-2"
+                             style="width: 150px; min-width: 150px; padding-top: 24px;">
+                            <img t-if="zatca_qr_value"
+                                 t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('QR', quote_plus(zatca_qr_value), 140, 140)"
+                                 alt="ZATCA QR"
+                                 style="width: 140px; height: 140px; display: block;"/>
+                        </div>
+                        <div class="flex-grow-1">
+                            <img t-att-src="image_data_uri(company.report_header_image)"
+                                 alt="Header Image"
+                                 style="width: 100%; height: auto; display: block;"/>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="l10n_sa_report_invoice_hide_qr_when_header" inherit_id="l10n_sa.l10n_sa_report_invoice_document">
+        <xpath expr="//div[@id='l10n_sa_qr_code']" position="attributes">
+            <attribute name="t-if">not (o and o.company_id and o.company_id.show_zatca_qr_header and o._fields.get('l10n_sa_qr_code_str') and o.l10n_sa_qr_code_str)</attribute>
+        </xpath>
+    </template>
+
+    <template id="external_layout_standard_hide_header" inherit_id="web.external_layout_standard">
+        <xpath expr="//div[contains(@t-attf-class, 'header') and contains(@t-attf-class, 'o_company_')]" position="attributes">
+            <attribute name="t-if">not hide_original_header</attribute>
+        </xpath>
+    </template>
+
+    <template id="external_layout_striped_hide_header" inherit_id="web.external_layout_striped">
+        <xpath expr="//div[contains(@t-attf-class, 'header') and contains(@t-attf-class, 'o_company_')]" position="attributes">
+            <attribute name="t-if">not hide_original_header</attribute>
+        </xpath>
+    </template>
+
+    <template id="external_layout_boxed_hide_header" inherit_id="web.external_layout_boxed">
+        <xpath expr="//div[contains(@t-attf-class, 'header') and contains(@t-attf-class, 'o_company_')]" position="attributes">
+            <attribute name="t-if">not hide_original_header</attribute>
+        </xpath>
+    </template>
+
+    <template id="external_layout_bold_hide_header" inherit_id="web.external_layout_bold">
+        <xpath expr="//div[contains(@t-attf-class, 'header') and contains(@t-attf-class, 'o_company_')]" position="attributes">
+            <attribute name="t-if">not hide_original_header</attribute>
+        </xpath>
+    </template>
+
+    <template id="external_layout_folder_hide_header" inherit_id="web.external_layout_folder">
+        <xpath expr="//div[contains(@t-attf-class, 'header') and contains(@t-attf-class, 'o_company_')]" position="attributes">
+            <attribute name="t-if">not hide_original_header</attribute>
+        </xpath>
+    </template>
+
+    <template id="external_layout_wave_hide_header" inherit_id="web.external_layout_wave">
+        <xpath expr="//div[contains(@t-attf-class, 'header') and contains(@t-attf-class, 'o_company_')]" position="attributes">
+            <attribute name="t-if">not hide_original_header</attribute>
+        </xpath>
+    </template>
+
+    <template id="external_layout_bubble_hide_header" inherit_id="web.external_layout_bubble">
+        <xpath expr="//div[contains(@t-attf-class, 'header') and contains(@t-attf-class, 'o_company_')]" position="attributes">
+            <attribute name="t-if">not hide_original_header</attribute>
+        </xpath>
+    </template>
+
+    <template id="external_layout_standard_footer_image" inherit_id="web.external_layout_standard">
+        <xpath expr="//div[@t-field='company.report_footer']" position="replace">
+            <t t-if="company.use_report_footer_image and company.report_footer_image">
+                <div class="flex-grow-1 text-center me-2">
+                    <img t-att-src="image_data_uri(company.report_footer_image)"
+                         alt="Footer Image"
+                         style="width: 100%; height: auto; display: block;"/>
+                </div>
+            </t>
+            <t t-else="">
+                <div class="flex-grow-1 text-start me-2" t-field="company.report_footer"/>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="external_layout_striped_footer_image" inherit_id="web.external_layout_striped">
+        <xpath expr="//div[@t-field='company.report_footer']" position="replace">
+            <t t-if="company.use_report_footer_image and company.report_footer_image">
+                <div class="text-center">
+                    <img t-att-src="image_data_uri(company.report_footer_image)"
+                         alt="Footer Image"
+                         style="width: 100%; height: auto; display: block;"/>
+                </div>
+            </t>
+            <t t-else="">
+                <div t-field="company.report_footer"/>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="external_layout_boxed_footer_image" inherit_id="web.external_layout_boxed">
+        <xpath expr="//span[@t-field='company.report_footer']" position="replace">
+            <t t-if="company.use_report_footer_image and company.report_footer_image">
+                <span class="d-block text-center">
+                    <img t-att-src="image_data_uri(company.report_footer_image)"
+                         alt="Footer Image"
+                         style="width: 100%; height: auto; display: block;"/>
+                </span>
+            </t>
+            <t t-else="">
+                <span t-field="company.report_footer"/>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="external_layout_bold_footer_image" inherit_id="web.external_layout_bold">
+        <xpath expr="//span[@t-field='company.report_footer']" position="replace">
+            <t t-if="company.use_report_footer_image and company.report_footer_image">
+                <span class="d-block text-center">
+                    <img t-att-src="image_data_uri(company.report_footer_image)"
+                         alt="Footer Image"
+                         style="width: 100%; height: auto; display: block;"/>
+                </span>
+            </t>
+            <t t-else="">
+                <span t-field="company.report_footer"/>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="external_layout_folder_footer_image" inherit_id="web.external_layout_folder">
+        <xpath expr="//div[@t-field='company.report_footer']" position="replace">
+            <t t-if="company.use_report_footer_image and company.report_footer_image">
+                <div class="flex-grow-1 me-2 text-center">
+                    <img t-att-src="image_data_uri(company.report_footer_image)"
+                         alt="Footer Image"
+                         style="width: 100%; height: auto; display: block;"/>
+                </div>
+            </t>
+            <t t-else="">
+                <div class="flex-grow-1 me-2 text-start" t-field="company.report_footer"/>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="external_layout_wave_footer_image" inherit_id="web.external_layout_wave">
+        <xpath expr="//div[@t-field='company.report_footer']" position="replace">
+            <t t-if="company.use_report_footer_image and company.report_footer_image">
+                <div class="text-center">
+                    <img t-att-src="image_data_uri(company.report_footer_image)"
+                         alt="Footer Image"
+                         style="width: 100%; height: auto; display: block;"/>
+                </div>
+            </t>
+            <t t-else="">
+                <div t-field="company.report_footer"/>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="external_layout_bubble_footer_image" inherit_id="web.external_layout_bubble">
+        <xpath expr="//div[@t-field='company.report_footer']" position="replace">
+            <t t-if="company.use_report_footer_image and company.report_footer_image">
+                <div class="border-top pt-2 text-center">
+                    <img t-att-src="image_data_uri(company.report_footer_image)"
+                         alt="Footer Image"
+                         style="width: 100%; height: auto; display: block;"/>
+                </div>
+            </t>
+            <t t-else="">
+                <div class="border-top pt-2" t-field="company.report_footer"/>
+            </t>
+        </xpath>
+    </template>
+</odoo>

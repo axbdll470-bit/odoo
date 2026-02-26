@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="product_tag_bestseller" model="product.tag">
+        <field name="name">Bestseller</field>
+    </record>
+    <record id="product_tag_organic" model="product.tag">
+        <field name="name">Organic materials</field>
+    </record>
+    <record id="product.product_delivery_02" model="product.product">
+        <field name="product_tag_ids" eval="[Command.link(ref('product_tag_bestseller')), Command.link(ref('product_tag_organic'))]"/>
+    </record>
+
+</odoo>

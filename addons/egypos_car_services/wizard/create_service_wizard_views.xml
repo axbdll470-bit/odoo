@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Create Service Wizard Form View -->
+    <record id="create_service_wizard_view_form" model="ir.ui.view">
+        <field name="name">create.service.wizard.form</field>
+        <field name="model">create.service.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Create Service">
+                <group>
+                    <group>
+                        <field name="vehicle_selection_id" placeholder="Choose a vehicle..." 
+                               options="{'no_create': True, 'no_open': True}"/>
+                        <field name="partner_id" readonly="1"/>
+                        <field name="vehicle_id" readonly="1" invisible="1"/>
+                    </group>
+                    <group>
+                        <field name="service_date" readonly="1"/>
+                        <field name="odometer_reading"/>
+                        <field name="visit_reason"/>
+                        <field name="technician_id" options="{'no_create': True, 'no_open': True}"/>
+                    </group>
+                </group>
+                <group>
+                    <field name="apply_maintenance_rule" widget="boolean_toggle"/>
+                    <field name="maintenance_rule_id" invisible="not apply_maintenance_rule"
+                           options="{'no_create': True}"/>
+                </group>
+                <div class="alert alert-info" role="alert">
+                    <p><i class="fa fa-info-circle"/> Service products and items can be added after creation.</p>
+                </div>
+                <footer>
+                    <button string="Create Service" name="action_create_service" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

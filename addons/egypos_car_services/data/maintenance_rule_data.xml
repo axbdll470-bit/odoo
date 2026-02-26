@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Maintenance Rules -->
+        <record id="maintenance_rule_10000km" model="car.maintenance.rule">
+            <field name="name">10,000 KM Service</field>
+            <field name="km_interval">10000</field>
+            <field name="checklist_template_id" ref="checklist_template_general"/>
+            <field name="notify_days_before">7</field>
+            <field name="description">Regular maintenance service at 10,000 km intervals - includes oil change, tire rotation, and multi-point inspection</field>
+            <field name="product_ids" eval="[(6, 0, [
+                ref('product_oil_change'),
+                ref('product_engine_oil_5w30'),
+                ref('product_oil_filter'),
+                ref('product_air_filter'),
+                ref('product_tire_rotation'),
+            ])]"/>
+        </record>
+
+        <record id="maintenance_rule_5000km_oil" model="car.maintenance.rule">
+            <field name="name">5,000 KM Oil Change</field>
+            <field name="km_interval">5000</field>
+            <field name="checklist_template_id" ref="checklist_template_oil_change"/>
+            <field name="notify_days_before">7</field>
+            <field name="description">Regular oil change every 5,000 km - basic service</field>
+            <field name="product_ids" eval="[(6, 0, [
+                ref('product_oil_change'),
+                ref('product_engine_oil_5w30'),
+                ref('product_oil_filter'),
+            ])]"/>
+        </record>
+
+        <record id="maintenance_rule_20000km" model="car.maintenance.rule">
+            <field name="name">20,000 KM Major Service</field>
+            <field name="km_interval">20000</field>
+            <field name="checklist_template_id" ref="checklist_template_major_service"/>
+            <field name="notify_days_before">14</field>
+            <field name="description">Major service at 20,000 km intervals - comprehensive inspection and maintenance</field>
+            <field name="product_ids" eval="[(6, 0, [
+                ref('product_oil_change'),
+                ref('product_engine_oil_5w30'),
+                ref('product_oil_filter'),
+                ref('product_air_filter'),
+                ref('product_cabin_filter'),
+                ref('product_tire_rotation'),
+                ref('product_brake_inspection'),
+                ref('product_brake_fluid'),
+                ref('product_battery_check'),
+            ])]"/>
+        </record>
+
+        <!-- Cron Job for Maintenance Checks -->
+        <record id="ir_cron_check_maintenance" model="ir.cron">
+            <field name="name">Car Services: Check Due Maintenance</field>
+            <field name="model_id" ref="model_car_maintenance_rule"/>
+            <field name="state">code</field>
+            <field name="code">model.check_due_maintenance()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active" eval="True"/>
+        </record>
+
+    </data>
+</odoo>

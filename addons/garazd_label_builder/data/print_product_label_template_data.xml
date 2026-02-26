@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="label_template_custom_57x38" model="print.product.label.template">
+        <field name="sequence">101</field>
+        <field name="name">Label 57x38 mm</field>
+        <field name="paperformat_id" ref="paperformat_label_custom_57x38"/>
+        <field name="orientation">Portrait</field>
+        <field name="cols">1</field>
+        <field name="rows">1</field>
+        <field name="width">57</field>
+        <field name="height">38</field>
+    </record>
+
+    <record id="label_template_custom_52x30" model="print.product.label.template">
+        <field name="sequence">102</field>
+        <field name="name">Label 52x30 mm</field>
+        <field name="paperformat_id" ref="paperformat_label_custom_52x30"/>
+        <field name="orientation">Portrait</field>
+        <field name="cols">1</field>
+        <field name="rows">1</field>
+        <field name="width">52</field>
+        <field name="height">30</field>
+    </record>
+
+    <record id="label_template_letter_101x34_partner" model="print.product.label.template">
+        <field name="type_id" ref="garazd_label_builder.type_res_partner"/>
+        <field name="sequence">103</field>
+        <field name="name">Label 101x34 mm / 4" x 1-1/3" (Letter: 14 pcs, 2x7)</field>
+        <field name="paperformat_id" ref="paperformat_label_letter_101x34"/>
+        <field name="orientation">Portrait</field>
+        <field name="cols">2</field>
+        <field name="rows">7</field>
+        <field name="col_gap">3</field>
+        <field name="row_gap">0</field>
+        <field name="width">101</field>
+        <field name="height">33.78</field>
+        <field name="padding_top">0</field>
+        <field name="padding_left">0</field>
+        <field name="padding_right">0</field>
+        <field name="description">Avery 5162</field>
+    </record>
+
+</odoo>

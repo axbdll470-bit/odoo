@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="print_product_label_section_view_form" model="ir.ui.view">
+        <field name="name">print.product.label.section.view.form</field>
+        <field name="model">print.product.label.section</field>
+        <field name="arch" type="xml">
+            <form>
+                <widget name="web_ribbon" text="Archived" bg_color="bg-danger" invisible="active"/>
+                <div class="row row-gap-3 pb-3 mb-3 border-bottom">
+                    <div class="col-md-6">
+                        <div class="oe_title">
+                            <h1>
+                                <div class="d-flex">
+                                    <field name="display_name" class="text-break"/>
+                                </div>
+                            </h1>
+                        </div>
+                        <div name="options">
+                            <div class="d-inline-block">
+                                <button name="action_pdf_preview" type="object" string="PDF Preview" icon="fa-file-pdf-o" class="border btn btn-sm btn-light me-4"/>
+                                <label for="preview" class="mr8"/>
+                                <field name="preview" widget="boolean_toggle"/>
+                                <label for="preview_overlay" string="Highlight" invisible="not preview" class="ms-2"/>
+                                <field name="preview_overlay" widget="boolean_toggle" invisible="not preview"/>
+                                <label for="zoom_to_fit" invisible="not preview" class="mx-2"/>
+                                <field name="zoom_to_fit" widget="boolean_toggle" invisible="not preview"/>
+                                <button name="action_move_up" type="object" title="Move Section Up" icon="fa-chevron-up" class="btn btn-sm btn-light"/>
+                                <button name="action_move_down" type="object" title="Move Section Down" icon="fa-chevron-down" class="btn btn-sm btn-light"/>
+                            </div>
+                        </div>
+                        <group name="header_group">
+                            <group string="Data" name="section_data">
+                                <field name="type" />
+                                <field name="value" invisible="type != 'text'"/>
+                                <field name="image" invisible="type != 'image'" required="type == 'image'"/>
+                                <field name="field_id" invisible="type != 'field'" required="type == 'field'" options="{'no_open': True, 'no_create': True, 'hide_model': True}" widget="selection"/>
+
+                                <label for="relation_field_id" invisible="type != 'field' or type == 'field' and field_ttype not in ['many2one', 'many2many', 'one2many']" required="type == 'field' and field_ttype in ['many2one', 'many2many', 'one2many']"/>
+                                <div class="o_row" invisible="type != 'field' or type == 'field' and field_ttype not in ['many2one', 'many2many', 'one2many']" required="type == 'field' and field_ttype in ['many2one', 'many2many', 'one2many']" name="section_relation_fields">
+                                    <field name="relation_field_id" domain="relation_field_domain" options="{'no_open': True, 'no_create': True, 'hide_model': True}"/>
+                                    <span class="text-muted" invisible="type != 'field' or type == 'field' and relation_field_ttype != 'many2one'"><i class="fa fa-angle-right" title="Relation"/></span>
+                                </div>
+                                <!-- Special type options -->
+                                <field name="special_type" invisible="type != 'special'"/>
+                                <!-- Options for section types (extended in pro version)-->
+                                <field name="currency_position" invisible="type not in ['price', 'promo_price']"/>
+                            </group>
+                            <group string="Design" name="section_design">
+                                <field name="height"/>
+                                <field name="position"/>
+                                <label for="width" invisible="position == 'none'"/>
+                                <div class="o_row" invisible="position == 'none'">
+                                    <field name="width" required="position != 'none'"/>
+                                    <field name="width_measure" />
+                                </div>
+                                <field name="widget"/>
+                                <field name="barcode_symbology" string="Barcode" widget="selection" invisible="widget != 'barcode'"/>
+                                <field name="barcode_is_humanreadable" string="Human-readable" invisible="widget != 'barcode' or barcode_symbology in ['ECC200DataMatrix', 'pdf417']" widget="boolean_toggle"/>
+                            </group>
+                        </group>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="overflow-auto" style="max-width: 100%; max-height: 400px;">
+                            <div class="d-flex">
+                                <field name="template_preview_html" class="mx-auto ms-md-auto me-md-1" invisible="not preview"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <notebook>
+                    <page string="Text" name="text_setting">
+                        <group>
+                            <group>
+                                <field name="align" widget="radio" options="{'horizontal': true}"/>
+                                <field name="font_weight" widget="radio" options="{'horizontal': true}"/>
+                                <label for="font_size"/>
+                                <div class="o_row">
+                                    <field name="font_size" />
+                                    <field name="font_size_measure" />
+                                </div>
+                                <field name="line_height"/>
+                                <field name="letter_spacing"/>
+                                <field name="text_color" string="Color" widget="color"/>
+                            </group>
+                            <group>
+                                <field name="text_decoration"/>
+                                <field name="language_id" options="{'no_open': True, 'no_create': True}"/>
+                            </group>
+                        </group>
+                    </page>
+                    <page string="Paddings" name="padding">
+                        <group col="4" colspan="2">
+                            <group col="2" colspan="2">
+                                <label for="padding_top" string="Top"/>
+                                <div>
+                                    <field name="padding_top" class="oe_inline"/> mm
+                                </div>
+                                <label for="padding_bottom" string="Bottom"/>
+                                <div>
+                                    <field name="padding_bottom" class="oe_inline"/> mm
+                                </div>
+                            </group>
+                            <group col="2" colspan="2">
+                                <label for="padding_left" string="Left"/>
+                                <div>
+                                    <field name="padding_left" class="oe_inline"/> mm
+                                </div>
+                                <label for="padding_right" string="Right"/>
+                                <div>
+                                    <field name="padding_right" class="oe_inline"/> mm
+                                </div>
+                            </group>
+                        </group>
+                    </page>
+                    <page string="Margins" name="margin">
+                        <group col="4" colspan="2">
+                            <group col="2" colspan="2">
+                                <label for="margin_top" string="Top"/>
+                                <div>
+                                    <field name="margin_top" class="oe_inline"/> mm
+                                </div>
+                                <label for="margin_bottom" string="Bottom"/>
+                                <div>
+                                    <field name="margin_bottom" class="oe_inline"/> mm
+                                </div>
+                            </group>
+                            <group col="2" colspan="2">
+                                <label for="margin_left" string="Left"/>
+                                <div>
+                                    <field name="margin_left" class="oe_inline"/> mm
+                                </div>
+                                <label for="margin_right" string="Right"/>
+                                <div>
+                                    <field name="margin_right" class="oe_inline"/> mm
+                                </div>
+                            </group>
+                        </group>
+                    </page>
+                    <page string="Borders" name="border">
+                        <group col="4" colspan="2">
+                            <group col="2" colspan="2">
+                                <field name="with_border_top" string="Top" widget="boolean_toggle"/>
+                                <field name="with_border_bottom" string="Bottom" widget="boolean_toggle"/>
+                            </group>
+                            <group col="2" colspan="2">
+                                <field name="with_border_left" string="Left" widget="boolean_toggle"/>
+                                <field name="with_border_right" string="Right" widget="boolean_toggle"/>
+                            </group>
+                            <group col="2" colspan="2" invisible="not with_border_top and not with_border_left and not with_border_right and not with_border_bottom">
+                                <field name="border_width" string="Width, px"/>
+                            </group>
+                        </group>
+                    </page>
+                    <page string="Background" name="background">
+                        <group>
+                            <group>
+                                <field name="with_background" widget="boolean_toggle"/>
+                                <field name="background_color" widget="color" invisible="not with_background"/>
+                            </group>
+                        </group>
+                    </page>
+                    <page string="Value Processing" name="post_processing">
+                        <group class="o_label_nowrap">
+                            <group>
+                                <field name="value_prefix"/>
+                                <field name="value_suffix"/>
+                                <field name="value_is_uppercase" widget="boolean_toggle"/>
+                                <field name="value_is_capitalized" widget="boolean_toggle"/>
+                            </group>
+                            <group>
+                                <field name="value_format" invisible="type not in ['field', 'price', 'promo_price', 'special'] or widget != False"/>
+                                <field name="value_use_local_format" widget="boolean_toggle" invisible="type not in ['field', 'price', 'promo_price', 'special'] or widget != False"/>
+                            </group>
+                            <group string="URL values">
+                                <field name="make_url_absolute" widget="boolean_toggle" invisible="type not in ['text', 'field']"/>
+                            </group>
+                        </group>
+                    </page>
+                </notebook>
+            </form>
+        </field>
+    </record>
+
+    <record id="print_product_label_section_view_tree" model="ir.ui.view">
+        <field name="name">print.product.label.section.view.list</field>
+        <field name="model">print.product.label.section</field>
+        <field name="arch" type="xml">
+            <list decoration-info="type=='text' and not widget"
+                  decoration-danger="type=='promo_price'"
+                  decoration-success="widget in ['barcode', 'qr_code']"
+                  decoration-warning="widget=='image'"
+                  decoration-muted="not active">
+                <field name="sequence" widget="handle"/>
+                <field name="display_name"/>
+                <field name="position" optional="show"/>
+                <field name="type" optional="hide"/>
+                <field name="field_id" optional="hide"/>
+                <field name="relation_field_id" optional="hide"/>
+                <field name="widget" optional="hide"/>
+                <field name="value_format" optional="hide"/>
+                <field name="align" optional="show"/>
+                <field name="font_size" optional="show"/>
+                <field name="font_size_measure" optional="hide"/>
+                <field name="line_height" optional="show"/>
+                <field name="font_weight" optional="show"/>
+                <field name="height" sum="Total Label Height" optional="show"/>
+                <field name="language_id" optional="hide"/>
+                <field name="active" widget="boolean_toggle" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+</odoo>

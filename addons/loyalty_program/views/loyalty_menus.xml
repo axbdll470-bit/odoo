@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- الإجراءات (نفسها كما كانت) -->
+    <record id="action_loyalty_program" model="ir.actions.act_window">
+        <field name="name">برنامج الولاء</field>
+        <field name="res_model">loyalty.program</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">إنشاء برنامج ولاء جديد</p>
+            <p>حدّد اسم البرنامج وكم نقطة يُمنح العميل لكل وحدة عملة (مثلاً 1 نقطة لكل 1 ريال).</p>
+        </field>
+    </record>
+    <record id="action_loyalty_reward" model="ir.actions.act_window">
+        <field name="name">المكافآت والعروض</field>
+        <field name="res_model">loyalty.reward</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">إضافة مكافأة أو عرض</p>
+            <p>مثال: خصم 10% مقابل 100 نقطة، أو خدمة مجانية مقابل 500 نقطة.</p>
+        </field>
+    </record>
+    <record id="action_loyalty_transaction" model="ir.actions.act_window">
+        <field name="name">حركات النقاط</field>
+        <field name="res_model">loyalty.point.transaction</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p>جميع حركات النقاط: مكاسب من المبيعات أو الخدمات، واستبدالات، وتعديلات.</p>
+        </field>
+    </record>
+    <record id="action_loyalty_redemption" model="ir.actions.act_window">
+        <field name="name">عمليات الاستبدال</field>
+        <field name="res_model">loyalty.redemption</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'default_state': 'draft'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">تسجيل استبدال نقاط</p>
+            <p>أنشئ سجل استبدال واختر العميل والمكافأة، ثم اضغط تنفيذ الاستبدال لخصم النقاط.</p>
+        </field>
+    </record>
+    <record id="action_loyalty_tier" model="ir.actions.act_window">
+        <field name="name">مستويات الولاء</field>
+        <field name="res_model">loyalty.tier</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_loyalty_promotion" model="ir.actions.act_window">
+        <field name="name">الحملات الترويجية</field>
+        <field name="res_model">loyalty.promotion</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_loyalty_voucher" model="ir.actions.act_window">
+        <field name="name">كوبونات وبطاقات الهدايا</field>
+        <field name="res_model">loyalty.voucher</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_loyalty_dashboard" model="ir.actions.act_window">
+        <field name="name">لوحة التحكم</field>
+        <field name="res_model">loyalty.dashboard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <!-- القائمة الجذرية للتطبيق (نفس أسلوب Car Services: action + web_icon + sequence منخفض) -->
+    <menuitem id="menu_loyalty_root"
+              name="برنامج الولاء"
+              sequence="10"
+              action="action_loyalty_program"
+              web_icon="loyalty_program,static/description/icon.svg"/>
+
+    <!-- أول عنصر فرعي = نفس إجراء الجذر (الشاشة الرئيسية عند فتح التطبيق) -->
+    <menuitem id="menu_loyalty_program"
+              name="برنامج الولاء"
+              parent="menu_loyalty_root"
+              action="action_loyalty_program"
+              sequence="1"/>
+
+    <menuitem id="menu_loyalty_rewards"
+              name="المكافآت والعروض"
+              parent="menu_loyalty_root"
+              action="action_loyalty_reward"
+              sequence="2"/>
+
+    <menuitem id="menu_loyalty_transactions"
+              name="حركات النقاط"
+              parent="menu_loyalty_root"
+              action="action_loyalty_transaction"
+              sequence="3"/>
+
+    <menuitem id="menu_loyalty_redemptions"
+              name="عمليات الاستبدال"
+              parent="menu_loyalty_root"
+              action="action_loyalty_redemption"
+              sequence="4"/>
+    <menuitem id="menu_loyalty_tiers" name="مستويات الولاء" parent="menu_loyalty_root" action="action_loyalty_tier" sequence="5"/>
+    <menuitem id="menu_loyalty_promotions" name="الحملات الترويجية" parent="menu_loyalty_root" action="action_loyalty_promotion" sequence="6"/>
+    <menuitem id="menu_loyalty_vouchers" name="كوبونات وبطاقات الهدايا" parent="menu_loyalty_root" action="action_loyalty_voucher" sequence="7"/>
+    <menuitem id="menu_loyalty_dashboard" name="لوحة التحكم" parent="menu_loyalty_root" action="action_loyalty_dashboard" sequence="0"/>
+
+    <!-- دخول من تطبيق المبيعات (مثل العمولات) -->
+    <menuitem id="menu_loyalty_under_sale"
+              name="برنامج الولاء"
+              parent="sale.sale_menu_root"
+              action="action_loyalty_program"
+              sequence="38"/>
+
+    <!-- دخول من تحت الطلبات -->
+    <menuitem id="menu_loyalty_under_orders"
+              name="برنامج الولاء"
+              parent="sale.sale_order_menu"
+              action="action_loyalty_program"
+              sequence="45"/>
+
+</odoo>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="type_res_partner" model="print.label.type" forcecreate="True">
+        <field name="name">Partner</field>
+        <field name="code">res.partner</field>
+    </record>
+</odoo>

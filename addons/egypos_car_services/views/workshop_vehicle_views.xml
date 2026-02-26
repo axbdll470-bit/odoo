@@ -1,0 +1,476 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Workshop Vehicle Form View -->
+    <record id="workshop_vehicle_view_form" model="ir.ui.view">
+        <field name="name">workshop.vehicle.form</field>
+        <field name="model">workshop.vehicle</field>
+        <field name="arch" type="xml">
+            <form string="Vehicle">
+                <header>
+                    <button name="action_create_service" string="Create Service" type="object"
+                            class="btn-primary" invisible="not owner_id"/>
+                    <button name="action_view_services" string="View Services" type="object"
+                            class="btn-secondary" invisible="service_count == 0"/>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}"
+                           statusbar_visible="active,inactive,sold"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Service Due" bg_color="text-bg-danger"
+                            invisible="not service_due"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_services" type="object" class="oe_stat_button"
+                                icon="fa-wrench">
+                            <field name="service_count" widget="statinfo" string="Services"/>
+                        </button>
+                    </div>
+                    <div class="o_vehicle_header_grid">
+                        <div class="oe_title o_vehicle_header_grid__info">
+                            <h1>
+                                <field name="plate_number" placeholder="Plate Number..." class="text-break"/>
+                            </h1>
+                            <div class="o_row">
+                                <field name="plate_type" class="oe_inline"/>
+                            </div>
+                            <div class="o_row"
+                                 invisible="plate_type not in ['foreign']">
+                                <label for="plate_country_id" string="Plate Country"/>
+                                <field name="plate_country_id" class="oe_inline"
+                                       required="plate_type in ['foreign']"
+                                       domain="[('egypos_active', '=', True)]"/>
+                            </div>
+                            <div class="o_row" invisible="plate_type != 'saudi'">
+                                <label for="plate_number_english" string="English:"/>
+                                <field name="plate_number_english" readonly="1" class="oe_inline"/>
+                            </div>
+                            <group invisible="plate_type != 'saudi'">
+                                <field name="plate_color" widget="plate_color_widget" nolabel="1"
+                                       modifiers="{'required': [('plate_type', '=', 'saudi')]}"/>
+                            </group>
+                        </div>
+                        <div class="o_vehicle_header_grid__plate"
+                             modifiers="{'invisible': ['|', ('plate_type', '!=', 'saudi'), ('plate_image', '=', False)]}">
+                            <field name="plate_image" widget="image" readonly="1"
+                                   class="oe_inline o_license_plate_preview"
+                                   options="{'preview_image': 'plate_image'}"/>
+                        </div>
+                        <div class="o_vehicle_header_grid__image">
+                            <field name="image_1920" widget="image" class="oe_avatar"
+                                   options="{'preview_image': 'image_128'}"/>
+                        </div>
+                    </div>
+                    <group>
+                        <group string="Vehicle Information">
+                            <field name="brand_id"/>
+                            <field name="model_id" domain="[('brand_id', '=', brand_id)]"/>
+                            <field name="year"/>
+                            <field name="color" widget="color_circle_widget"/>
+                            <field name="fuel_type_id" options="{'no_create': True, 'no_edit': True}"/>
+                            <field name="Filter_Number"/>
+                            <field name="oil_liter"/>
+                            <field name="cylinder"/>
+                            <field name="transmission_type_id" options="{'no_create': True, 'no_edit': True}"/>
+                            <field name="chassis_number"/>
+                        </group>
+                        <group string="Owner Information">
+                            <field name="owner_id" options="{'no_quick_create': True}"
+                                   context="{'show_phone_in_name_search': True}"/>
+                            <field name="owner_phone" widget="phone"/>
+                            <field name="owner_email" widget="email"/>
+                            <field name="purchase_date"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Service Information">
+                            <group>
+                                <group string="Odometer &amp; Maintenance">
+                                    <field name="odometer"/>
+                                    <field name="next_oil_change_visit_km"/>
+                                    <field name="odometer_unit"/>
+                                    <field name="last_service_odometer"/>
+                                    <field name="next_service_odometer"/>
+                                    <field name="service_due" invisible="1"/>
+                                    <field name="last_service_date"/>
+                                </group>
+                                <group string="Service Statistics">
+                                    <field name="service_count"/>
+                                    <field name="currency_id" invisible="1"/>
+                                </group>
+                            </group>
+                            <field name="service_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="service_date"/>
+                                    <field name="odometer_reading"/>
+                                    <field name="technician_id"/>
+                                    <field name="total_cost" widget="monetary"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Documents">
+                            <group>
+                                <group string="Registration">
+                                    <field name="registration_document" filename="registration_filename"/>
+                                    <field name="registration_filename" invisible="1"/>
+                                </group>
+                                <group string="Insurance">
+                                    <field name="insurance_document" filename="insurance_filename"/>
+                                    <field name="insurance_filename" invisible="1"/>
+                                    <field name="insurance_expiry"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Notes">
+                            <group>
+                                <field name="notes" placeholder="Internal notes (visible only to workshop staff)..."/>
+                            </group>
+                            <group>
+                                <field name="customer_notes" placeholder="Customer notes (visible to customer)..."/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <!-- Workshop Vehicle List View -->
+    <record id="workshop_vehicle_view_list" model="ir.ui.view">
+        <field name="name">workshop.vehicle.list</field>
+        <field name="model">workshop.vehicle</field>
+        <field name="arch" type="xml">
+            <list string="Vehicles" decoration-danger="service_due" decoration-muted="state == 'inactive'">
+                <field name="plate_number"/>
+                <field name="plate_type" optional="show"/>
+                <field name="plate_country_id" optional="hide"/>
+                <field name="plate_number_english" optional="show"/>
+                <field name="plate_color" optional="show" widget="badge"
+                       decoration-info="plate_color == 'blue'"
+                       decoration-warning="plate_color == 'yellow'"
+                       decoration-success="plate_color == 'green'"
+                       decoration-muted="plate_color == 'silver'"/>
+                <field name="brand_id"/>
+                <field name="model_id"/>
+                <field name="fuel_type_id" optional="show"/>
+                <field name="transmission_type_id" optional="show"/>
+                <field name="year" optional="show"/>
+                <field name="owner_id" context="{'show_phone_in_name_search': True}"/>
+                <field name="odometer" optional="show"/>
+                <field name="last_service_date"/>
+                <field name="service_due" widget="boolean_toggle"/>
+                <field name="service_count"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'active'"
+                       decoration-muted="state == 'inactive'"
+                       decoration-info="state == 'sold'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Workshop Vehicle Kanban View -->
+    <record id="workshop_vehicle_view_kanban" model="ir.ui.view">
+        <field name="name">workshop.vehicle.kanban</field>
+        <field name="model">workshop.vehicle</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_dashboard o_vehicle_kanban_view" sample="1"
+                    default_group_by="state" group_create="false"
+                    quick_create="false" records_draggable="false"
+                    style="--kanban-record-width: 99%;">
+
+                <!-- Fields needed for the kanban view -->
+                <field name="id"/>
+                <field name="plate_number"/>
+                <field name="plate_number_english"/>
+                <field name="plate_color"/>
+                <field name="plate_image"/>
+                <field name="brand_id"/>
+                <field name="model_id"/>
+                <field name="year"/>
+                <field name="color"/>
+                <field name="color_hex"/>
+                <field name="owner_id"/>
+                <field name="owner_phone"/>
+                <field name="owner_email"/>
+                <field name="odometer"/>
+                <field name="odometer_unit"/>
+                <field name="service_due"/>
+                <field name="service_count"/>
+                <field name="last_service_date"/>
+                <field name="next_service_odometer"/>
+                <field name="state"/>
+                <field name="fuel_type_id"/>
+                <field name="transmission_type_id"/>
+                <field name="currency_id"/>
+
+                <!-- Kanban templates -->
+                <templates>
+                    <t t-name="card" class="o_kanban_record">
+                        <div class="oe_kanban_global_click o_vehicle_kanban_card"
+                             t-att-class="record.service_due.raw_value ? 'o_vehicle_service_due' : ''"
+                             style="width: 99%; max-width: 99%; margin: 0 auto; box-sizing: border-box;">
+
+
+                            <!-- Main Content Area -->
+                            <div class="o_vehicle_kanban_content">
+                                <!-- Plate Preview (only if available) -->
+                                <div t-if="record.plate_image.raw_value" class="o_vehicle_plate_section">
+                                    <div class="o_vehicle_plate_preview">
+                                        <field name="plate_image" widget="image" class="o_vehicle_plate_image"
+                                               options="{'preview_image': 'plate_image', 'size': [277, 89]}"/>
+                                    </div>
+                                </div>
+
+                                <!-- Vehicle Information -->
+                                <div class="o_vehicle_info_section">
+                                    <!-- Vehicle Details -->
+                                    <div class="o_vehicle_primary_info">
+                                        <h4 class="o_vehicle_model">
+                                            <field name="model_id"/>
+                                            <span t-if="record.year.raw_value" class="o_vehicle_year">(<field
+                                                    name="year"/>)
+                                            </span>
+                                        </h4>
+                                        <t t-set="display_color"
+                                           t-value="record.color_hex.raw_value or record.color.raw_value"/>
+                                        <div class="o_vehicle_color" t-if="record.color.raw_value">
+                                            <i class="fa fa-circle"
+                                               t-att-style="'color: ' + ((display_color) or '#ccc') + '; font-size: 200%;'"
+                                               t-att-title="'Vehicle color: %s' % (record.color.raw_value or 'Not set')"/>
+                                            <span>
+                                                <field name="color"/>
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Owner Information -->
+                                    <div class="o_vehicle_owner_info">
+                                        <div class="o_owner_line">
+                                            <i class="fa fa-user o_icon" title="Owner"/>
+                                            <field name="owner_id"/>
+                                        </div>
+                                        <div class="o_contact_line" t-if="record.owner_phone.raw_value">
+                                            <i class="fa fa-phone o_icon" title="Phone"/>
+                                            <span class="o_force_ltr">
+                                                <field name="owner_phone"/>
+                                            </span>
+                                        </div>
+                                        <div class="o_contact_line" t-if="record.owner_email.raw_value">
+                                            <i class="fa fa-envelope o_icon" title="Email"/>
+                                            <field name="owner_email" widget="email"/>
+                                        </div>
+                                    </div>
+
+                                    <!-- Technical Specs -->
+                                    <div class="o_vehicle_specs">
+                                        <div class="o_spec_item" t-if="record.fuel_type_id.raw_value">
+                                            <i class="fa fa-tint o_icon" title="Fuel type"/>
+                                            <field name="fuel_type_id"/>
+                                        </div>
+                                        <div class="o_spec_item" t-if="record.transmission_type_id.raw_value">
+                                            <i class="fa fa-cogs o_icon" title="Transmission"/>
+                                            <field name="transmission_type_id"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Footer - Compact Metrics and Actions -->
+                            <div class="o_vehicle_kanban_footer" style="padding: 8px;">
+                                <!-- Compact 2x2 Grid Metrics -->
+                                <div class="o_vehicle_metrics"
+                                     style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px;">
+                                    <div class="o_metric_item"
+                                         style="padding: 6px; border: 1px solid #e0e0e0; border-radius: 4px; background: #f8f9fa;">
+                                        <div style="display: flex; align-items: center;">
+                                            <div class="o_metric_icon" style="margin-right: 6px;">
+                                                <i class="fa fa-tachometer" title="Odometer"
+                                                   style="font-size: 12px; color: #6c757d;"/>
+                                            </div>
+                                            <div class="o_metric_content">
+                                                <div class="o_metric_value"
+                                                     style="font-size: 11px; font-weight: bold; line-height: 1.2;">
+                                                    <field name="odometer"/>
+                                                    <field name="odometer_unit"/>
+                                                </div>
+                                                <div class="o_metric_label"
+                                                     style="font-size: 9px; color: #6c757d; line-height: 1;">Odometer
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="o_metric_item"
+                                         style="padding: 6px; border: 1px solid #e0e0e0; border-radius: 4px; background: #f8f9fa;">
+                                        <div style="display: flex; align-items: center;">
+                                            <div class="o_metric_icon" style="margin-right: 6px;">
+                                                <i class="fa fa-wrench" title="Service count"
+                                                   style="font-size: 12px; color: #6c757d;"/>
+                                            </div>
+                                            <div class="o_metric_content">
+                                                <div class="o_metric_value"
+                                                     style="font-size: 11px; font-weight: bold; line-height: 1.2;">
+                                                    <field name="service_count"/>
+                                                </div>
+                                                <div class="o_metric_label"
+                                                     style="font-size: 9px; color: #6c757d; line-height: 1;">Services
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="o_metric_item" t-if="record.last_service_ago.raw_value"
+                                         style="padding: 6px; border: 1px solid #e0e0e0; border-radius: 4px; background: #f8f9fa;">
+                                        <div style="display: flex; align-items: center;">
+                                            <div class="o_metric_icon" style="margin-right: 6px;">
+                                                <i class="fa fa-calendar" title="Last service"
+                                                   style="font-size: 12px; color: #6c757d;"/>
+                                            </div>
+                                            <div class="o_metric_content">
+                                                <div class="o_metric_value"
+                                                     style="font-size: 11px; font-weight: bold; line-height: 1.2;">
+                                                    <field name="last_service_ago"/>
+                                                </div>
+                                                <div class="o_metric_label"
+                                                     style="font-size: 9px; color: #6c757d; line-height: 1;">Last
+                                                    Service
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="o_metric_item"
+                                         t-if="record.next_service_odometer.raw_value and record.odometer.raw_value"
+                                         style="padding: 6px; border: 1px solid #e0e0e0; border-radius: 4px; background: #f8f9fa;">
+                                        <div style="display: flex; align-items: center;">
+                                            <div class="o_metric_icon" style="margin-right: 6px;">
+                                                <i class="fa fa-clock-o" title="Next service"
+                                                   style="font-size: 12px; color: #6c757d;"/>
+                                            </div>
+                                            <div class="o_metric_content">
+                                                <div class="o_metric_value"
+                                                     style="font-size: 11px; font-weight: bold; line-height: 1.2;">
+                                                    <t t-esc="record.next_service_odometer.raw_value - record.odometer.raw_value"/>
+                                                    km
+                                                </div>
+                                                <div class="o_metric_label"
+                                                     style="font-size: 9px; color: #6c757d; line-height: 1;">Next
+                                                    Service
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Compact Progress Bar -->
+                                <div class="o_service_progress"
+                                     t-if="record.next_service_odometer.raw_value and record.odometer.raw_value"
+                                     style="margin-bottom: 8px;">
+                                    <t t-set="progress_percent"
+                                       t-value="Math.min(100, Math.max(0, (record.odometer.raw_value / record.next_service_odometer.raw_value) * 100))"/>
+                                    <div class="o_progress_bar"
+                                         style="height: 4px; background-color: #e9ecef; border-radius: 2px; overflow: hidden;">
+                                        <div class="o_progress_fill"
+                                             t-att-style="'width: ' + progress_percent + '%; height: 100%; background-color: ' + (progress_percent > 90 ? '#dc3545' : progress_percent > 75 ? '#ffc107' : '#28a745')"/>
+                                    </div>
+                                    <div class="o_progress_label"
+                                         style="font-size: 8px; color: #6c757d; text-align: center; margin-top: 2px;">
+                                        <t t-esc="Math.round(progress_percent)"/>% Complete
+                                    </div>
+                                </div>
+
+                                <!-- Compact Action Buttons -->
+                                <div class="o_quick_actions" style="display: flex; gap: 4px;">
+                                    <button class="btn btn-xs btn-primary"
+                                            name="action_create_service" type="object"
+                                            title="Create New Service"
+                                            t-if="record.owner_id.raw_value"
+                                            style="font-size: 10px; padding: 3px 6px;">
+                                        <i class="fa fa-plus" style="font-size: 9px; margin-right: 3px;"/>New
+                                    </button>
+                                    <button class="btn btn-xs btn-outline-secondary"
+                                            name="action_view_services" type="object"
+                                            title="View Service History"
+                                            style="font-size: 10px; padding: 3px 6px;">
+                                        <i class="fa fa-history" style="font-size: 9px; margin-right: 3px;"/>History
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Workshop Vehicle Search View -->
+    <record id="workshop_vehicle_view_search" model="ir.ui.view">
+        <field name="name">workshop.vehicle.search</field>
+        <field name="model">workshop.vehicle</field>
+        <field name="arch" type="xml">
+            <search string="Search Vehicles">
+                <field name="plate_number"/>
+                <field name="plate_type"/>
+                <field name="plate_country_id"/>
+                <field name="chassis_number"/>
+                <field name="brand_id"/>
+                <field name="model_id"/>
+                <field name="owner_id"
+                       filter_domain="['|', ('owner_id.name', 'ilike', self), ('owner_id.phone', 'ilike', self)]"/>
+                <filter string="Service Due" name="service_due" domain="[('service_due','=',True)]"/>
+                <filter string="Active" name="active" domain="[('state','=','active')]"/>
+                <filter string="Inactive" name="inactive" domain="[('state','=','inactive')]"/>
+                <filter string="Sold" name="sold" domain="[('state','=','sold')]"/>
+                <separator/>
+                <filter string="Saudi Plates" name="saudi_plate" domain="[('plate_type','=','saudi')]"/>
+                <filter string="Non-Saudi Plates" name="foreign_plate" domain="[('plate_type','=','foreign')]"/>
+                <separator/>
+                <filter string="Gasoline" name="gasoline" domain="[('fuel_type_id.code','=','gasoline')]"/>
+                <filter string="Diesel" name="diesel" domain="[('fuel_type_id.code','=','diesel')]"/>
+                <filter string="Electric" name="electric" domain="[('fuel_type_id.code','=','electric')]"/>
+                <separator/>
+                <filter string="White Plate" name="white_plate" domain="[('plate_color','=','white')]"/>
+                <filter string="Yellow Plate" name="yellow_plate" domain="[('plate_color','=','yellow')]"/>
+                <filter string="Blue Plate" name="blue_plate" domain="[('plate_color','=','blue')]"/>
+                <filter string="Green Plate" name="green_plate" domain="[('plate_color','=','green')]"/>
+                <filter string="Silver Plate" name="silver_plate" domain="[('plate_color','=','silver')]"/>
+                <separator/>
+                <group>
+                    <filter string="Brand" name="group_brand" context="{'group_by':'brand_id'}"/>
+                    <filter string="Model" name="group_model" context="{'group_by':'model_id'}"/>
+                    <filter string="Owner" name="group_owner" context="{'group_by':'owner_id'}"/>
+                    <filter string="Fuel Type" name="group_fuel" context="{'group_by':'fuel_type_id'}"/>
+                    <filter string="Plate Color" name="group_plate_color" context="{'group_by':'plate_color'}"/>
+                    <filter string="Plate Type" name="group_plate_type" context="{'group_by':'plate_type'}"/>
+                    <filter string="Plate Country" name="group_plate_country" context="{'group_by':'plate_country_id'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by':'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Workshop Vehicle Action -->
+    <record id="action_workshop_vehicle" model="ir.actions.act_window">
+        <field name="name">Vehicles</field>
+        <field name="res_model">workshop.vehicle</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="context">{'search_default_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Register your first vehicle!
+            </p>
+            <p>
+                Track vehicles, owners, service history, and maintenance schedules.
+            </p>
+        </field>
+    </record>
+
+</odoo>

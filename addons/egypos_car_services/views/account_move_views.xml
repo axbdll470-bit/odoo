@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Extend Account Move (Invoice) Form View -->
+    <record id="account_move_view_form_inherit" model="ir.ui.view">
+        <field name="name">account.move.form.inherit</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Add custom Print button for car service invoices -->
+            <xpath expr="//header" position="inside">
+                <button name="action_print_car_service_invoice"
+                        string="Print"
+                        type="object"
+                        class="oe_highlight"
+                        invisible="not service_id or state != 'posted' or move_type != 'out_invoice'"
+                        help="Print Car Service Invoice"/>
+            </xpath>
+            
+            <!-- Hide the original Print buttons for car service invoices -->
+            <xpath expr="//button[@name='action_print_pdf' and @class='oe_highlight']" position="attributes">
+                <attribute name="invisible">service_id or state != 'posted' or is_being_sent or invoice_pdf_report_id or move_type == 'entry'</attribute>
+            </xpath>
+            
+            <xpath expr="//button[@name='action_print_pdf' and not(@class='oe_highlight')]" position="attributes">
+                <attribute name="invisible">service_id or state != 'posted' or (not is_being_sent and not invoice_pdf_report_id)</attribute>
+            </xpath>
+
+            <!-- Add service and vehicle info in Other Info tab -->
+            <xpath expr="//page[@name='other_info']" position="inside">
+                <group string="Car Service Information" invisible="not service_id">
+                    <field name="service_id" readonly="1"/>
+                    <field name="vehicle_id" readonly="1"/>
+                </group>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

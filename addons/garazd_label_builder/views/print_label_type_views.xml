@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="print_label_type_view_list" model="ir.ui.view">
+        <field name="name">print.label.type.list</field>
+        <field name="model">print.label.type</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="not active" editable="top">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code" optional="hide"/>
+                <field name="active" widget="boolean_toggle" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_print_label_type_list" model="ir.actions.act_window">
+        <field name="type">ir.actions.act_window</field>
+        <field name="name">Label Types</field>
+        <field name="res_model">print.label.type</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False}</field>
+        <field name="binding_model_id" ref="garazd_label_builder.model_print_product_label"/>
+        <field name="binding_view_types">form</field>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_system')])]"/>
+    </record>
+
+</odoo>

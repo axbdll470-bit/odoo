@@ -1,0 +1,82 @@
+// ============================================
+// Car Service — تحسين واجهة خدمة السيارات (Backend)
+// ============================================
+
+.o_form_view .sheet.o_car_service_form_sheet {
+    // ترويسة البطاقة — مساحة أوضح للاسم والمركبة
+    .o_car_service_header {
+        margin-bottom: 1rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid var(--border, #e9ecef);
+    }
+
+    // تجميع معلومات المركبة والعميل في منطقة واحدة واضحة
+    .o_group.o_car_service_vehicle_group {
+        .o_td_label {
+            width: 38%;
+        }
+    }
+
+    // تبويب بنود الخدمة — تمييز منطقة الإجماليات
+    .oe_subtotal_footer.o_car_service_totals {
+        margin-top: 1rem;
+        padding: 1rem 1.25rem;
+        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+
+        .o_td_label {
+            font-weight: 700;
+            color: #334155;
+        }
+    }
+
+    // أزرار الإضافة السريعة (عمالة / قطع / خدمة) — أوضح
+    .o_list_view .o_list_table .o_group .o_list_buttons {
+        .btn-link {
+            font-weight: 600;
+            padding: 0.35rem 0.6rem;
+            border-radius: 8px;
+            transition: background 0.15s ease;
+        }
+    }
+}
+
+// قائمة الخدمات — تباعد ووضوح
+.o_list_view.o_car_service_list {
+    .o_list_table thead th {
+        font-weight: 600;
+        color: #475569;
+    }
+    .o_data_row.o_data_row_highlight {
+        background-color: #f0fdf4 !important; // تمييز بسيط للصف عند التحديد
+    }
+}
+
+// كانبان الخدمات — تحسين قراءة البطاقة
+.o_kanban_view.o_kanban_small_column {
+    .o_car_service_kanban_card {
+        transition: box-shadow 0.2s ease, transform 0.2s ease;
+
+        &:hover {
+            box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.2);
+        }
+        &.o_service_unbilled {
+            border-right: 3px solid #f59e0b;
+        }
+    }
+    .o_service_kanban_footer .o_service_metrics {
+        gap: 0.5rem;
+    }
+    .o_metric_label {
+        font-size: 0.7rem;
+        color: #64748b;
+    }
+}
+
+// دعم RTL للواجهة العربية
+.o_web_client.o_rtl {
+    .o_car_service_form .oe_subtotal_footer.oe_right {
+        text-align: left;
+    }
+}

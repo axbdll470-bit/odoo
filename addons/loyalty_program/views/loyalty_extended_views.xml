@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- مستويات الولاء -->
+    <record id="view_loyalty_tier_list" model="ir.ui.view">
+        <field name="name">loyalty.tier.list</field>
+        <field name="model">loyalty.tier</field>
+        <field name="arch" type="xml">
+            <list string="مستويات الولاء">
+                <field name="sequence"/>
+                <field name="name"/>
+                <field name="program_id"/>
+                <field name="min_points"/>
+                <field name="points_multiplier"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+    <!-- حملات ترويجية -->
+    <record id="view_loyalty_promotion_list" model="ir.ui.view">
+        <field name="name">loyalty.promotion.list</field>
+        <field name="model">loyalty.promotion</field>
+        <field name="arch" type="xml">
+            <list string="الحملات الترويجية">
+                <field name="name"/>
+                <field name="program_id"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="points_multiplier"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+    <!-- كوبونات / بطاقات هدايا -->
+    <record id="view_loyalty_voucher_list" model="ir.ui.view">
+        <field name="name">loyalty.voucher.list</field>
+        <field name="model">loyalty.voucher</field>
+        <field name="arch" type="xml">
+            <list string="كوبونات وبطاقات الهدايا" decoration-muted="state in ('used', 'expired')">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="program_id"/>
+                <field name="state"/>
+                <field name="voucher_type"/>
+                <field name="points_amount"/>
+                <field name="reward_id" optional="show"/>
+                <field name="valid_from" optional="show"/>
+                <field name="valid_until" optional="show"/>
+                <field name="partner_id" optional="show"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_loyalty_voucher_form" model="ir.ui.view">
+        <field name="name">loyalty.voucher.form</field>
+        <field name="model">loyalty.voucher</field>
+        <field name="arch" type="xml">
+            <form string="كوبون ولاء">
+                <header>
+                    <button name="action_validate" string="تفعيل الكود" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_open_use_wizard" string="استخدام الكوبون" type="object" class="btn-primary" invisible="state != 'valid'"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="program_id"/>
+                            <field name="state"/>
+                            <field name="voucher_type"/>
+                            <field name="points_amount" invisible="voucher_type != 'points'"/>
+                            <field name="reward_id" invisible="voucher_type != 'reward'"/>
+                        </group>
+                        <group>
+                            <field name="valid_from"/>
+                            <field name="valid_until"/>
+                            <field name="partner_id" readonly="1"/>
+                            <field name="use_date" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="استخدام الكوبون" invisible="state != 'valid'">
+                        <div class="alert alert-info mb-0" role="alert">
+                            <p class="mb-2">الكوبون صالح للاستخدام. اختر العميل ثم اضغط الزر أدناه لاستخدام الكوبون ومنح النقاط للعميل.</p>
+                            <button name="action_open_use_wizard" string="استخدام الكوبون (منح النقاط لعميل)" type="object" class="btn-primary btn-lg"/>
+                        </div>
+                    </group>
+                    <field name="note" placeholder="ملاحظات..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!-- لوحة التحكم -->
+    <record id="view_loyalty_dashboard_form" model="ir.ui.view">
+        <field name="name">loyalty.dashboard.form</field>
+        <field name="model">loyalty.dashboard</field>
+        <field name="arch" type="xml">
+            <form string="لوحة تحكم الولاء" create="false" edit="false" delete="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="program_id"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                    </group>
+                    <group string="إحصائيات الفترة">
+                        <group>
+                            <field name="total_points_earned" readonly="1"/>
+                            <field name="total_points_redeemed" readonly="1"/>
+                            <field name="total_transactions" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="total_redemptions" readonly="1"/>
+                            <field name="active_customers_count" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

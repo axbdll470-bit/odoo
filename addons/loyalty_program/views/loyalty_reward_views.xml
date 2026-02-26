@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_loyalty_reward_tree" model="ir.ui.view">
+        <field name="name">loyalty.reward.tree</field>
+        <field name="model">loyalty.reward</field>
+        <field name="arch" type="xml">
+            <list string="مكافآت الولاء" decoration-muted="active == False">
+                <field name="name"/>
+                <field name="program_id"/>
+                <field name="reward_type"/>
+                <field name="points_required"/>
+                <field name="discount_percent" optional="show"/>
+                <field name="service_product_id" optional="show"/>
+                <field name="product_id" optional="show"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_loyalty_reward_form" model="ir.ui.view">
+        <field name="name">loyalty.reward.form</field>
+        <field name="model">loyalty.reward</field>
+        <field name="arch" type="xml">
+            <form string="مكافأة الولاء">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="program_id"/>
+                            <field name="points_required"/>
+                            <field name="reward_type"/>
+                            <field name="discount_percent" invisible="reward_type != 'discount_percent'"/>
+                            <field name="service_product_id" invisible="reward_type != 'free_service'"/>
+                            <field name="product_id" invisible="reward_type != 'free_product'"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="description" placeholder="وصف المكافأة للعميل..."/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

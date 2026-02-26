@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <!-- Module Category -->
+        <record id="module_category_car_services" model="ir.module.category">
+            <field name="name">Car Services</field>
+            <field name="description">Manage access rights for car services and vehicle management</field>
+            <field name="sequence">10</field>
+        </record>
+
+        <!-- Privilege for Car Services -->
+        <record model="res.groups.privilege" id="res_groups_privilege_car_services">
+            <field name="name">Car Services</field>
+            <field name="category_id" ref="module_category_car_services"/>
+            <field name="sequence">1</field>
+        </record>
+
+        <!-- Security Groups -->
+        <record id="group_car_services_user" model="res.groups">
+            <field name="name">User</field>
+            <field name="sequence">10</field>
+            <field name="privilege_id" ref="res_groups_privilege_car_services"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">User can view all car services and manage their own records.</field>
+        </record>
+
+        <record id="group_car_services_manager" model="res.groups">
+            <field name="name">Manager</field>
+            <field name="sequence">20</field>
+            <field name="privilege_id" ref="res_groups_privilege_car_services"/>
+            <field name="implied_ids" eval="[(4, ref('group_car_services_user'))]"/>
+            <field name="user_ids" eval="[(4, ref('base.user_admin'))]"/>
+            <field name="comment">Manager has full access to all car services and configuration.</field>
+        </record>
+
+        <!-- Record Rules -->
+
+        <!-- Car Service: User can see all, edit own -->
+        <record id="car_service_user_rule" model="ir.rule">
+            <field name="name">Car Service: User: see all</field>
+            <field name="model_id" ref="model_car_service"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_car_services_user'))]"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="0"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="0"/>
+        </record>
+
+        <!-- Car Service: Manager can do everything -->
+        <record id="car_service_manager_rule" model="ir.rule">
+            <field name="name">Car Service: Manager: all access</field>
+            <field name="model_id" ref="model_car_service"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_car_services_manager'))]"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Fuel Type Views -->
+    <record id="view_workshop_vehicle_fuel_type_tree" model="ir.ui.view">
+        <field name="name">workshop.vehicle.fuel.type.tree</field>
+        <field name="model">workshop.vehicle.fuel.type</field>
+        <field name="arch" type="xml">
+            <list string="Fuel Types" editable="bottom">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_workshop_vehicle_fuel_type_form" model="ir.ui.view">
+        <field name="name">workshop.vehicle.fuel.type.form</field>
+        <field name="model">workshop.vehicle.fuel.type</field>
+        <field name="arch" type="xml">
+            <form string="Fuel Type">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                        <field name="active"/>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_workshop_vehicle_fuel_type" model="ir.actions.act_window">
+        <field name="name">Fuel Types</field>
+        <field name="res_model">workshop.vehicle.fuel.type</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'default_active': True}</field>
+    </record>
+
+    <!-- Transmission Type Views -->
+    <record id="view_workshop_vehicle_transmission_tree" model="ir.ui.view">
+        <field name="name">workshop.vehicle.transmission.tree</field>
+        <field name="model">workshop.vehicle.transmission</field>
+        <field name="arch" type="xml">
+            <list string="Transmission Types" editable="bottom">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_workshop_vehicle_transmission_form" model="ir.ui.view">
+        <field name="name">workshop.vehicle.transmission.form</field>
+        <field name="model">workshop.vehicle.transmission</field>
+        <field name="arch" type="xml">
+            <form string="Transmission Type">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                        <field name="active"/>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_workshop_vehicle_transmission" model="ir.actions.act_window">
+        <field name="name">Transmission Types</field>
+        <field name="res_model">workshop.vehicle.transmission</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'default_active': True}</field>
+    </record>
+
+</odoo>

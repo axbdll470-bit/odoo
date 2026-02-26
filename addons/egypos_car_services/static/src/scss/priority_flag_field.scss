@@ -1,0 +1,193 @@
+/* Priority Flag Field Widget Styles */
+
+.o_priority_flag_wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+
+    .o_priority_flag_btn {
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 4px 8px;
+        border-radius: 4px;
+        transition: background-color 0.15s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 32px;
+        min-height: 32px;
+
+        &.o--clickable:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+
+        &:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+        }
+
+        &:disabled {
+            cursor: default;
+            opacity: 0.7;
+        }
+    }
+
+    .o_priority_flag_icon {
+        font-size: 18px;
+        transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .o_priority_flag_btn.o--clickable:hover .o_priority_flag_icon {
+        transform: scale(1.1);
+    }
+
+    /* Dropdown Menu - styled like the image */
+    .o_priority_flag_dropdown {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1050;
+        min-width: 140px;
+        padding: 6px 0;
+        margin-top: 4px;
+        background-color: #1e1e1e;
+        border-radius: 8px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        animation: priority-dropdown-fade 0.15s ease-out;
+
+        &::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-bottom: 6px solid #1e1e1e;
+        }
+    }
+
+    .o_priority_flag_option {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        padding: 8px 12px;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        transition: background-color 0.12s ease;
+        text-align: left;
+        gap: 10px;
+
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        &.o--selected {
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .o_priority_option_icon {
+            font-size: 14px;
+            width: 18px;
+            text-align: center;
+        }
+
+        .o_priority_option_label {
+            flex: 1;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 400;
+        }
+
+        .o_priority_check {
+            color: #3498db;
+            font-size: 12px;
+            margin-left: auto;
+        }
+    }
+}
+
+/* Animation for dropdown */
+@keyframes priority-dropdown-fade {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+/* Light theme variant for form views */
+.o_form_view {
+    .o_priority_flag_dropdown {
+        background-color: #ffffff;
+        border: 1px solid #dee2e6;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+        &::before {
+            border-bottom-color: #ffffff;
+            top: -7px;
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 7px solid transparent;
+            border-right: 7px solid transparent;
+            border-bottom: 7px solid #dee2e6;
+            z-index: -1;
+        }
+    }
+
+    .o_priority_flag_option {
+        &:hover {
+            background-color: #f8f9fa;
+        }
+
+        &.o--selected {
+            background-color: #e9ecef;
+        }
+
+        .o_priority_option_label {
+            color: #212529;
+        }
+    }
+}
+
+/* List/Tree view specific styles */
+.o_list_view {
+    .o_priority_flag_wrapper {
+        .o_priority_flag_btn {
+            padding: 2px 4px;
+            min-width: 24px;
+            min-height: 24px;
+        }
+
+        .o_priority_flag_icon {
+            font-size: 14px;
+        }
+    }
+}
+
+/* Kanban view specific styles */
+.o_kanban_view {
+    .o_priority_flag_wrapper {
+        .o_priority_flag_btn {
+            padding: 2px 4px;
+            min-width: 24px;
+            min-height: 24px;
+        }
+
+        .o_priority_flag_icon {
+            font-size: 16px;
+        }
+    }
+}

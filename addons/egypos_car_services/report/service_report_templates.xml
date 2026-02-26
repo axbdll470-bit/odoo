@@ -1,0 +1,600 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Report Action -->
+    <record id="action_report_car_service" model="ir.actions.report">
+        <field name="name">Service Report</field>
+        <field name="model">car.service</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">egypos_car_services.report_car_service_document</field>
+        <field name="report_file">egypos_car_services.report_car_service_document</field>
+        <field name="binding_model_id" ref="model_car_service"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Report Template Wrapper (language per customer) -->
+    <template id="report_car_service_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="partner_lang" t-value="o.partner_id.lang or o.partner_id.commercial_partner_id.lang or o.env.user.lang"/>
+                <t t-set="report_lang" t-value="'ar_001' if (partner_lang or '').split('_')[0] == 'ar' else partner_lang"/>
+                <t t-call="egypos_car_services.report_car_service_document_inner" t-lang="report_lang">
+                    <t t-set="o" t-value="o"/>
+                    <t t-set="report_lang" t-value="report_lang"/>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- Report Template Content -->
+    <template id="report_car_service_document_inner">
+        <t t-set="is_rtl" t-value="(report_lang or '').split('_')[0] in ['ar', 'fa', 'he', 'ur']"/>
+        <t t-set="L" t-value="{
+            'service_report': 'تقرير الخدمة' if is_rtl else 'Service Report',
+            'vehicle_information': 'معلومات المركبة' if is_rtl else 'Vehicle Information',
+            'plate_number': 'رقم اللوحة' if is_rtl else 'Plate Number',
+            'vin': 'رقم الهيكل' if is_rtl else 'VIN',
+            'brand_model': 'العلامة / الموديل' if is_rtl else 'Brand / Model',
+            'color': 'اللون' if is_rtl else 'Color',
+            'year': 'السنة' if is_rtl else 'Year',
+            'odometer': 'عداد المسافة' if is_rtl else 'Odometer',
+            'service_reference': 'مرجع الخدمة' if is_rtl else 'Service Reference',
+            'service_date': 'تاريخ الخدمة' if is_rtl else 'Service Date',
+            'technician': 'الفني' if is_rtl else 'Technician',
+            'customer_complaint': 'شكوى العميل' if is_rtl else 'Customer Complaint',
+            'diagnosis': 'التشخيص' if is_rtl else 'Diagnosis',
+            'car_owner': 'مالك السيارة' if is_rtl else 'Car Owner',
+            'service_details': 'تفاصيل الخدمة' if is_rtl else 'Service Details',
+            'date': 'التاريخ' if is_rtl else 'Date',
+            'visit_reason': 'سبب الزيارة' if is_rtl else 'Visit Reason',
+            'status': 'الحالة' if is_rtl else 'Status',
+            'service_description': 'وصف الخدمة' if is_rtl else 'Service Description',
+            'service_checklist': 'قائمة فحص الخدمة' if is_rtl else 'Service Checklist',
+            'item': 'البند' if is_rtl else 'Item',
+            'checked': 'تم الفحص' if is_rtl else 'Checked',
+            'result': 'النتيجة' if is_rtl else 'Result',
+            'notes': 'ملاحظات' if is_rtl else 'Notes',
+            'ok': 'سليم' if is_rtl else 'OK',
+            'needs_attention': 'يحتاج اهتمام' if is_rtl else 'Needs Attention',
+            'critical': 'حرج' if is_rtl else 'Critical',
+            'replaced': 'تم الاستبدال' if is_rtl else 'Replaced',
+            'service_items': 'عناصر الخدمة' if is_rtl else 'Service Items',
+            'type': 'النوع' if is_rtl else 'Type',
+            'product': 'المنتج' if is_rtl else 'Product',
+            'description': 'الوصف' if is_rtl else 'Description',
+            'quantity': 'الكمية' if is_rtl else 'Quantity',
+            'labor': 'عمالة' if is_rtl else 'Labor',
+            'parts': 'قطع غيار' if is_rtl else 'Parts',
+            'service': 'خدمة' if is_rtl else 'Service',
+            'notes_for_customer': 'ملاحظات للعميل' if is_rtl else 'Notes for Customer'
+        }"/>
+        <t t-set="o" t-value="o.with_context(lang=report_lang)"/>
+        <t t-call="web.external_layout">
+                    <div t-attf-class="page #{'o_report_rtl' if is_rtl else 'o_report_ltr'}"
+                         t-att-dir="'rtl' if is_rtl else 'ltr'">
+                        <style>
+                            /* Prevent page breaks inside table rows */
+                            table tr {
+                                page-break-inside: avoid !important;
+                                page-break-after: auto !important;
+                            }
+                            /* Base typography */
+                            .page {
+                                font-family: "DejaVu Sans", "Noto Sans", sans-serif;
+                                font-size: 12px;
+                                color: #111827;
+                            }
+                            .page.o_report_ltr {
+                                direction: ltr;
+                                text-align: left;
+                            }
+                            .page.o_report_rtl {
+                                direction: rtl;
+                                text-align: right;
+                            }
+                            .text-muted {
+                                color: #6b7280 !important;
+                            }
+                            /* Table headers repeat on each page */
+                            table thead {
+                                display: table-header-group !important;
+                            }
+                            table tbody {
+                                page-break-inside: auto !important;
+                            }
+                            /* Keep sections together */
+                            .section-wrapper {
+                                page-break-inside: avoid !important;
+                                margin-bottom: 15px;
+                            }
+                            h4 {
+                                page-break-after: avoid !important;
+                                margin-top: 0 !important;
+                            }
+                            /* Prevent orphaned headers */
+                            table thead tr {
+                                page-break-after: avoid !important;
+                            }
+                            /* Keep cost summary with service items */
+                            .cost-summary {
+                                page-break-inside: avoid !important;
+                                page-break-before: avoid !important;
+                            }
+                            /* Keep service items and summary together when possible */
+                            .service-items-section {
+                                page-break-inside: auto !important;
+                            }
+                            /* Prevent table from breaking right after header */
+                            .service-items-table-wrapper {
+                                page-break-inside: avoid !important;
+                            }
+                            /* For very long tables, at least keep header with first 3 rows */
+                            table tbody tr:nth-child(-n+3) {
+                                page-break-before: avoid !important;
+                            }
+                            /* Info boxes should stay together */
+                            .info-box {
+                                page-break-inside: avoid !important;
+                            }
+                            /* Prevent breaking after section header */
+                            h2 {
+                                page-break-after: avoid !important;
+                            }
+                            .vehicle-card {
+                                border: 1px solid #e6e6e6;
+                                border-radius: 8px;
+                                overflow: hidden;
+                                background: #ffffff;
+                                box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+                            }
+                            .vehicle-card-header {
+                                background: <t t-esc="o.company_id.primary_color or '#007bff'"/>;
+                                color: #ffffff;
+                                padding: 10px 14px;
+                                font-weight: bold;
+                                letter-spacing: 0.3px;
+                            }
+                            .vehicle-card-body {
+                                padding: 12px 14px;
+                            }
+                            .vehicle-card-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                font-size: 0.95em;
+                            }
+                            .vehicle-card-table th {
+                                width: 28%;
+                                text-align: left;
+                                padding: 6px 8px;
+                                color: #6c757d;
+                                font-weight: 600;
+                                vertical-align: top;
+                            }
+                            .page.o_report_rtl .vehicle-card-table th {
+                                text-align: right;
+                            }
+                            .vehicle-card-table td {
+                                padding: 6px 8px;
+                                vertical-align: top;
+                            }
+                            .vehicle-meta {
+                                border-top: 1px dashed #e6e6e6;
+                                margin-top: 10px;
+                                padding-top: 8px;
+                                font-size: 0.95em;
+                            }
+                            .report-title {
+                                font-size: 22px;
+                                font-weight: 700;
+                                letter-spacing: 0.2px;
+                                margin-bottom: 6px;
+                                color: #1f2937;
+                            }
+                            .report-ref {
+                                margin-left: 6px;
+                                font-weight: 700;
+                            }
+                            .page.o_report_rtl .report-ref {
+                                margin-right: 6px;
+                                margin-left: 0;
+                            }
+                            .status-pill {
+                                display: inline-block;
+                                margin-left: 8px;
+                                padding: 2px 10px;
+                                border-radius: 999px;
+                                font-size: 0.85em;
+                                border: 1px solid transparent;
+                            }
+                            .page.o_report_rtl .status-pill {
+                                margin-right: 8px;
+                                margin-left: 0;
+                            }
+                            .status-draft {
+                                background: #fff3cd;
+                                color: #856404;
+                                border-color: #ffeeba;
+                            }
+                            .status-in_progress {
+                                background: #e3f2fd;
+                                color: #0d47a1;
+                                border-color: #bbdefb;
+                            }
+                            .status-done {
+                                background: #e6f4ea;
+                                color: #1b5e20;
+                                border-color: #c8e6c9;
+                            }
+                            .status-cancel {
+                                background: #fdecea;
+                                color: #b71c1c;
+                                border-color: #f5c6cb;
+                            }
+                            .report-card {
+                                border: 1px solid #e6e6e6;
+                                border-radius: 8px;
+                                background: #ffffff;
+                                padding: 12px 14px;
+                                margin-bottom: 12px;
+                                box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+                            }
+                            .card-title {
+                                font-weight: 700;
+                                font-size: 1.05em;
+                                color: #1f2937;
+                                padding-bottom: 6px;
+                                margin-bottom: 8px;
+                                border-bottom: 1px dashed #e6e6e6;
+                            }
+                            .info-line {
+                                margin: 2px 0;
+                            }
+                            .info-label {
+                                color: #6c757d;
+                                font-weight: 600;
+                                min-width: 110px;
+                                display: inline-block;
+                            }
+                            .page.o_report_rtl .info-label {
+                                text-align: right;
+                            }
+                            .report-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                border: 1px solid #e6e6e6;
+                                font-size: 0.95em;
+                            }
+                            .report-table th {
+                                background: #f5f7fa;
+                                color: #374151;
+                                font-weight: 600;
+                                padding: 8px;
+                                border-bottom: 1px solid #e6e6e6;
+                            }
+                            .report-table td {
+                                padding: 8px;
+                                border-bottom: 1px solid #edf0f2;
+                            }
+                            .report-table tbody tr:nth-child(odd) {
+                                background: #fbfcfe;
+                            }
+                            .report-table-compact th,
+                            .report-table-compact td {
+                                padding: 6px;
+                            }
+                            .badge {
+                                display: inline-block;
+                                padding: 2px 8px;
+                                border-radius: 999px;
+                                font-size: 0.85em;
+                                border: 1px solid transparent;
+                                font-weight: 600;
+                            }
+                            .badge-labor {
+                                background: #e7f1ff;
+                                color: #0d47a1;
+                                border-color: #cfe3ff;
+                            }
+                            .badge-parts {
+                                background: #fff4e5;
+                                color: #8a4b00;
+                                border-color: #ffe1b8;
+                            }
+                            .badge-service {
+                                background: #e6f6f7;
+                                color: #006d75;
+                                border-color: #bdebee;
+                            }
+                            .badge-ok {
+                                background: #e6f4ea;
+                                color: #1b5e20;
+                                border-color: #c8e6c9;
+                            }
+                            .badge-warning {
+                                background: #fff3cd;
+                                color: #856404;
+                                border-color: #ffeeba;
+                            }
+                            .badge-critical {
+                                background: #fdecea;
+                                color: #b71c1c;
+                                border-color: #f5c6cb;
+                            }
+                            .badge-replaced {
+                                background: #e3f2fd;
+                                color: #0d47a1;
+                                border-color: #bbdefb;
+                            }
+                            .checkmark {
+                                display: inline-block;
+                                width: 18px;
+                                height: 18px;
+                                line-height: 16px;
+                                text-align: center;
+                                border-radius: 50%;
+                                border: 1px solid #cbd5e1;
+                                color: #1f2937;
+                                font-weight: 700;
+                            }
+                            .checkmark-off {
+                                color: #94a3b8;
+                                border-color: #e2e8f0;
+                            }
+                            .totals-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                border: 1px solid #e6e6e6;
+                                border-radius: 8px;
+                                overflow: hidden;
+                            }
+                            .totals-table td {
+                                padding: 8px 10px;
+                            }
+                            .totals-table tr:not(:last-child) td {
+                                border-bottom: 1px dashed #e6e6e6;
+                            }
+                            .totals-table .total-row {
+                                background: #f1f5f9;
+                                font-weight: 700;
+                            }
+                        </style>
+                        <div class="oe_structure"/>
+
+                        <!-- Header Section -->
+                        <div class="section-wrapper">
+                            <h2 class="report-title mt-4">
+                                <span t-esc="L['service_report']"/>
+                                <span class="report-ref"
+                                      t-att-style="'color: %s;' % (o.company_id.primary_color or '#0d6efd')">
+                                    <span t-field="o.name"/>
+                                </span>
+                                <span t-attf-class="status-pill status-{{ o.state }}">
+                                    <span t-field="o.state"/>
+                                </span>
+                            </h2>
+
+                            <!-- Vehicle Information Box -->
+                            <t t-if="o.vehicle_id">
+                                <div class="vehicle-card mb-3">
+                                    <div class="vehicle-card-header">
+                                        <i class="fa fa-car"/> <t t-esc="L['vehicle_information']"/>
+                                    </div>
+                                    <div class="vehicle-card-body">
+                                        <table class="vehicle-card-table">
+                                            <tr>
+                                                <th t-esc="L['plate_number']"/>
+                                                <td><span t-field="o.vehicle_id.plate_number"/></td>
+                                                <th t-esc="L['vin']"/>
+                                                <td><span t-field="o.vehicle_id.chassis_number"/></td>
+                                            </tr>
+                                            <tr>
+                                                <th t-esc="L['brand_model']"/>
+                                                <td>
+                                                    <t t-set="brand_name" t-value="(o.vehicle_id.brand_id.name or '').strip()"/>
+                                                    <t t-set="model_name" t-value="(o.vehicle_id.model_id.name or '').strip()"/>
+                                                    <t t-set="model_clean" t-value="model_name"/>
+                                                    <t t-if="brand_name and model_name and model_name.lower().startswith(brand_name.lower())">
+                                                        <t t-set="model_clean" t-value="model_name[len(brand_name):].strip().lstrip('-/ ')"/>
+                                                    </t>
+                                                    <t t-if="brand_name and model_clean">
+                                                        <t t-esc="brand_name"/> <t t-esc="model_clean"/>
+                                                    </t>
+                                                    <t t-elif="brand_name">
+                                                        <t t-esc="brand_name"/>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <t t-esc="model_name"/>
+                                                    </t>
+                                                </td>
+                                                <th t-esc="L['color']"/>
+                                                <td><span t-field="o.vehicle_id.color"/></td>
+                                            </tr>
+                                            <tr>
+                                                <th t-esc="L['year']"/>
+                                                <td><span t-field="o.vehicle_id.year"/></td>
+                                                <th t-esc="L['odometer']"/>
+                                                <td><span t-field="o.odometer_reading" t-options='{"widget": "float", "precision": 0}'/> km</td>
+                                            </tr>
+                                        </table>
+
+                                        <div class="vehicle-meta">
+                                            <table class="vehicle-card-table">
+                                                <tr>
+                                                    <th t-esc="L['service_reference']"/>
+                                                    <td><span t-field="o.name"/></td>
+                                                    <th t-esc="L['service_date']"/>
+                                                    <td><span t-field="o.service_date"/></td>
+                                                </tr>
+                                                <tr t-if="o.technician_id">
+                                                    <th t-esc="L['technician']"/>
+                                                    <td colspan="3"><span t-field="o.technician_id"/></td>
+                                                </tr>
+                                            </table>
+                                        </div>
+
+                                        <t t-if="o.visit_reason or o.diagnosed_issue">
+                                            <div class="vehicle-meta">
+                                                <table class="vehicle-card-table">
+                                                    <tr t-if="o.visit_reason">
+                                                        <th t-esc="L['customer_complaint']"/>
+                                                        <td colspan="3"><span t-field="o.visit_reason"/></td>
+                                                    </tr>
+                                                    <tr t-if="o.diagnosed_issue">
+                                                        <th t-esc="L['diagnosis']"/>
+                                                        <td colspan="3"><span t-field="o.diagnosed_issue"/></td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </div>
+                            </t>
+
+                            <div class="row mt-2 mb-3 info-box">
+                                <div class="col-6">
+                                    <div class="report-card">
+                                        <div class="card-title" t-esc="L['car_owner']"/>
+                                        <div t-field="o.partner_id"
+                                             t-options='{"widget": "contact", "fields": ["address", "name", "phone", "email"]}'/>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="report-card">
+                                        <div class="card-title" t-esc="L['service_details']"/>
+                                        <div class="info-line">
+                                            <span class="info-label" t-esc="L['date']"/>
+                                            <span t-field="o.service_date"/>
+                                        </div>
+                                        <div class="info-line">
+                                            <span class="info-label" t-esc="L['odometer']"/>
+                                            <span t-field="o.odometer_reading" t-options='{"widget": "float", "precision": 0}'/> km
+                                        </div>
+                                        <div class="info-line">
+                                            <span class="info-label" t-esc="L['technician']"/>
+                                            <span t-field="o.technician_id"/>
+                                        </div>
+                                        <div class="info-line" t-if="o.visit_reason">
+                                            <span class="info-label" t-esc="L['visit_reason']"/>
+                                            <span t-field="o.visit_reason"/>
+                                        </div>
+                                        <div class="info-line" t-if="o.diagnosed_issue">
+                                            <span class="info-label" t-esc="L['diagnosis']"/>
+                                            <span t-field="o.diagnosed_issue"/>
+                                        </div>
+                                        <div class="info-line">
+                                            <span class="info-label" t-esc="L['status']"/>
+                                            <span t-attf-class="status-pill status-{{ o.state }}">
+                                                <span t-field="o.state"/>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Service Description -->
+                        <t t-if="o.description">
+                            <div class="section-wrapper">
+                                <div class="report-card">
+                                    <div class="card-title" t-esc="L['service_description']"/>
+                                    <div t-field="o.description"/>
+                                </div>
+                            </div>
+                        </t>
+
+                        <!-- Service Checklist -->
+                        <t t-if="o.checklist_ids">
+                            <div class="section-wrapper" style="page-break-inside: auto;">
+                                <div class="report-card">
+                                    <div class="card-title" t-esc="L['service_checklist']"/>
+                                    <table class="report-table report-table-compact">
+                                        <thead>
+                                            <tr>
+                                                <th style="width: 5%;">#</th>
+                                                <th style="width: 35%;" t-esc="L['item']"/>
+                                                <th style="width: 10%;" class="text-center" t-esc="L['checked']"/>
+                                                <th style="width: 15%;" class="text-center" t-esc="L['result']"/>
+                                                <th style="width: 35%;" t-esc="L['notes']"/>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr t-foreach="o.checklist_ids" t-as="checklist">
+                                                <td class="text-center"><t t-esc="checklist_index + 1"/></td>
+                                                <td>
+                                                    <strong><span t-field="checklist.name"/></strong>
+                                                    <div t-if="checklist.description" class="text-muted" style="font-size: 0.9em;">
+                                                        <span t-field="checklist.description"/>
+                                                    </div>
+                                                </td>
+                                                <td class="text-center">
+                                                    <span t-if="checklist.is_checked" class="checkmark">✓</span>
+                                                    <span t-else="" class="checkmark checkmark-off">-</span>
+                                                </td>
+                                                <td class="text-center">
+                                                    <span t-if="checklist.result == 'ok'" class="badge badge-ok" t-esc="L['ok']"/>
+                                                    <span t-elif="checklist.result == 'warning'" class="badge badge-warning" t-esc="L['needs_attention']"/>
+                                                    <span t-elif="checklist.result == 'critical'" class="badge badge-critical" t-esc="L['critical']"/>
+                                                    <span t-elif="checklist.result == 'replaced'" class="badge badge-replaced" t-esc="L['replaced']"/>
+                                                    <span t-else="" class="text-muted">-</span>
+                                                </td>
+                                                <td>
+                                                    <span t-if="checklist.notes" t-field="checklist.notes"/>
+                                                    <span t-else="" class="text-muted" style="font-style: italic;">-</span>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </t>
+
+                        <!-- Service Lines (Parts, Labor, Services) -->
+                        <t t-if="o.service_line_ids">
+                            <div class="service-items-section">
+                                <div class="service-items-table-wrapper">
+                                    <div class="report-card">
+                                        <div class="card-title" t-esc="L['service_items']"/>
+                                        <table class="report-table">
+                                            <thead>
+                                                <tr>
+                                                    <th t-esc="L['type']"/>
+                                                    <th t-esc="L['product']"/>
+                                                    <th t-esc="L['description']"/>
+                                                    <th class="text-right" t-esc="L['quantity']"/>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr t-foreach="o.service_line_ids" t-as="line">
+                                                    <td>
+                                                        <span t-if="line.line_type == 'labor'" class="badge badge-labor" t-esc="L['labor']"/>
+                                                        <span t-elif="line.line_type == 'parts'" class="badge badge-parts" t-esc="L['parts']"/>
+                                                        <span t-else="" class="badge badge-service" t-esc="L['service']"/>
+                                                    </td>
+                                                    <td><span t-field="line.product_id"/></td>
+                                                    <td><span t-field="line.name"/></td>
+                                                    <td class="text-right"><span t-field="line.quantity"/></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </t>
+
+                        <!-- Customer Notes -->
+                        <t t-if="o.customer_notes">
+                            <div class="section-wrapper" style="margin-top: 20px;">
+                                <div class="report-card">
+                                    <div class="card-title" t-esc="L['notes_for_customer']"/>
+                                    <div t-field="o.customer_notes"/>
+                                </div>
+                            </div>
+                        </t>
+
+                        <div class="oe_structure"/>
+                    </div>
+                </t>
+    </template>
+
+</odoo>

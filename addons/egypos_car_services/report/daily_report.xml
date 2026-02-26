@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_daily" model="ir.actions.report">
+        <field name="name">Daily Report</field>
+        <field name="model">daily.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">egypos_car_services.report_daily</field>
+        <field name="report_file">egypos_car_services.report_daily</field>
+        <field name="binding_model_id" ref="model_daily_report_wizard"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_daily">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <div class="text-center">
+                        <h2>Daily Report</h2>
+                        <h4>Date: <span t-esc="date"/></h4>
+                    </div>
+                    <br/>
+
+                    <!-- 1. Daily Sales -->
+                    <h3>Daily Sales</h3>
+                    <table class="table table-sm table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Order Reference</th>
+                                <th>Customer</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="sales" t-as="sale">
+                                <td><span t-field="sale.name"/></td>
+                                <td><span t-field="sale.partner_id.name"/></td>
+                                <td><span t-field="sale.amount_total"/></td>
+                                <td><span t-field="sale.state"/></td>
+                            </tr>
+                            <tr>
+                                <td colspan="2"><strong>Total</strong></td>
+                                <td><strong><span t-esc="sum(sales.mapped('amount_total'))" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/></strong></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- 2. Daily Invoiced -->
+                    <h3>Daily Invoiced</h3>
+                    <table class="table table-sm table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Invoice Number</th>
+                                <th>Customer</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="invoices" t-as="inv">
+                                <td><span t-field="inv.name"/></td>
+                                <td><span t-field="inv.partner_id.name"/></td>
+                                <td><span t-field="inv.amount_total"/></td>
+                                <td><span t-field="inv.state"/></td>
+                            </tr>
+                             <tr>
+                                <td colspan="2"><strong>Total</strong></td>
+                                <td><strong><span t-esc="sum(invoices.mapped('amount_total'))" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/></strong></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- 3. Daily Incoming Payments -->
+                    <h3>Daily Incoming Payments (Collections)</h3>
+                    <table class="table table-sm table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Payment Reference</th>
+                                <th>Partner</th>
+                                <th>Journal</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="inbound_payments" t-as="payment">
+                                <td><span t-field="payment.name"/></td>
+                                <td><span t-field="payment.partner_id.name"/></td>
+                                <td><span t-field="payment.journal_id.name"/></td>
+                                <td><span t-field="payment.amount"/></td>
+                                <td><span t-field="payment.state"/></td>
+                            </tr>
+                             <tr>
+                                <td colspan="3"><strong>Total</strong></td>
+                                <td><strong><span t-esc="sum(inbound_payments.filtered(lambda p: p.state != 'cancel').mapped('amount'))" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/></strong></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- 4. Daily Incoming Payment Methods -->
+                    <h3>Daily Incoming Payment Methods</h3>
+                    <table class="table table-sm table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Journal</th>
+                                <th>Total Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="inbound_payment_methods" t-as="journal">
+                                <td><span t-esc="journal"/></td>
+                                <td><span t-esc="inbound_payment_methods[journal]" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- 5. Daily Return Invoices -->
+                    <h3>Daily Return Invoices</h3>
+                    <table class="table table-sm table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Credit Note</th>
+                                <th>Customer</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="returns" t-as="ret">
+                                <td><span t-field="ret.name"/></td>
+                                <td><span t-field="ret.partner_id.name"/></td>
+                                <td><span t-field="ret.amount_total"/></td>
+                                <td><span t-field="ret.state"/></td>
+                            </tr>
+                             <tr>
+                                <td colspan="2"><strong>Total</strong></td>
+                                <td><strong><span t-esc="sum(returns.mapped('amount_total'))" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/></strong></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- 6. Daily Stock Movements -->
+                    <h3>Daily Stock Movements</h3>
+                    <table class="table table-sm table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>From</th>
+                                <th>To</th>
+                                <th>Quantity</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="stock_moves" t-as="move">
+                                <td><span t-field="move.product_id.name"/></td>
+                                <td><span t-field="move.location_id.name"/></td>
+                                <td><span t-field="move.location_dest_id.name"/></td>
+                                <td><span t-field="move.quantity"/> <span t-field="move.product_uom"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- 7. Daily Services -->
+                    <h3>Daily Services</h3>
+                    <table class="table table-sm table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Service Ref</th>
+                                <th>Vehicle</th>
+                                <th>Customer</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="services" t-as="service">
+                                <td><span t-field="service.name"/></td>
+                                <td><span t-field="service.vehicle_id.name"/></td>
+                                <td><span t-field="service.partner_id.name"/></td>
+                                <td><span t-field="service.state"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- 8. Daily Purchase Orders -->
+                    <h3>Daily Purchase Orders</h3>
+                    <table class="table table-sm table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Reference</th>
+                                <th>Vendor</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="purchase_orders" t-as="po">
+                                <td><span t-field="po.name"/></td>
+                                <td><span t-field="po.partner_id.name"/></td>
+                                <td><span t-field="po.amount_total"/></td>
+                                <td><span t-field="po.state"/></td>
+                            </tr>
+                            <tr>
+                                <td colspan="2"><strong>Total</strong></td>
+                                <td><strong><span t-esc="sum(purchase_orders.mapped('amount_total'))" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/></strong></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- 9. Daily Bills -->
+                    <h3>Daily Bills</h3>
+                    <table class="table table-sm table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Bill Number</th>
+                                <th>Vendor</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="bills" t-as="bill">
+                                <td><span t-field="bill.name"/></td>
+                                <td><span t-field="bill.partner_id.name"/></td>
+                                <td><span t-field="bill.amount_total"/></td>
+                                <td><span t-field="bill.state"/></td>
+                            </tr>
+                            <tr>
+                                <td colspan="2"><strong>Total</strong></td>
+                                <td><strong><span t-esc="sum(bills.mapped('amount_total'))" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/></strong></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- 10. Daily Outgoing Payments -->
+                    <h3>Daily Outgoing Payments</h3>
+                    <table class="table table-sm table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Payment Reference</th>
+                                <th>Partner</th>
+                                <th>Journal</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="outbound_payments" t-as="payment">
+                                <td><span t-field="payment.name"/></td>
+                                <td><span t-field="payment.partner_id.name"/></td>
+                                <td><span t-field="payment.journal_id.name"/></td>
+                                <td><span t-field="payment.amount"/></td>
+                                <td><span t-field="payment.state"/></td>
+                            </tr>
+                             <tr>
+                                <td colspan="3"><strong>Total</strong></td>
+                                <td><strong><span t-esc="sum(outbound_payments.filtered(lambda p: p.state != 'cancel').mapped('amount'))" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/></strong></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- 11. Daily Outgoing Payment Methods -->
+                    <h3>Daily Outgoing Payment Methods</h3>
+                    <table class="table table-sm table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Journal</th>
+                                <th>Total Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="outbound_payment_methods" t-as="journal">
+                                <td><span t-esc="journal"/></td>
+                                <td><span t-esc="outbound_payment_methods[journal]" t-options='{"widget": "monetary", "display_currency": company.currency_id}'/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

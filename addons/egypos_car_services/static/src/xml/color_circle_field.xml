@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Simple Color Circle Field Widget Template -->
+    <t t-name="egypos_car_services.ColorCircleField">
+        <div t-attf-class="o_color_circle_field_wrapper {{ this.state.showPalette ? 'o--expanded' : '' }}">
+            
+            <!-- Expandable Main Display -->
+            <div t-attf-class="o_color_main_display d-flex flex-column gap-2 {{ this.state.showPalette ? 'o--expanded' : '' }}">
+                
+                <div class="o_color_compact d-flex align-items-center gap-2">
+                    <!-- Mini Color Circle -->
+                    <div class="o_color_preview"
+                         t-attf-class="{{ props.readonly ? '' : 'is-clickable' }}"
+                         t-on-click="this.togglePalette"
+                         role="button"
+                         t-att-tabindex="props.readonly ? '-1' : '0'">
+                        <div class="o_color_ring">
+                            <div class="o_color_inner">
+                                <span class="o_color_dot"
+                                      role="img"
+                                      aria-label="Selected color"
+                                      t-att-style="`background-color: ${this.displayColor};`"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Input & actions -->
+                    <div style="flex-grow: 1; min-width: 0;">
+                        <div class="input-group input-group-sm">
+                            <input type="text" 
+                                   class="form-control form-control-sm" 
+                                   t-att-value="this.value"
+                                   t-att-readonly="props.readonly"
+                                   t-on-input="this.onColorInput"
+                                   t-on-focus="this.onInputFocus"
+                                   t-on-blur="this.onInputBlur"
+                                   placeholder="Color"
+                                   style="font-size: 12px; min-width: 80px; padding: 2px 6px;"/>
+                            <button type="button" 
+                                    class="btn btn-outline-primary btn-sm px-2" 
+                                    t-on-click="this.openPalette"
+                                    t-if="!props.readonly"
+                                    title="Palette"
+                                    style="flex-shrink: 0; font-size: 11px;">
+                                <i class="fa fa-palette me-1" style="font-size: 11px;"/>
+                                Pick
+                            </button>
+                            <button type="button" 
+                                    class="btn btn-outline-secondary btn-sm px-1" 
+                                    t-on-click="this.clearColor"
+                                    t-if="!props.readonly and this.value"
+                                    title="Clear"
+                                    style="flex-shrink: 0; font-size: 10px;">
+                                <i class="fa fa-times" style="font-size: 10px;"/>
+                            </button>
+                        </div>
+                        <div class="o_color_suggestions" t-if="this.state.showSuggestions">
+                            <button type="button"
+                                    class="o_color_suggestions__item"
+                                    t-foreach="this.state.suggestions"
+                                    t-as="suggestion"
+                                    t-key="suggestion.name"
+                                    t-on-click="() => this.selectSuggestion(suggestion.name)">
+                                <span class="o_color_suggestions__swatch"
+                                      t-att-style="`background-color: ${suggestion.color};`"/>
+                                <span class="o_color_suggestions__label">
+                                    <t t-esc="suggestion.name"/>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inline Palette -->
+                <div t-attf-class="o_color_palette_inline {{ this.state.showPalette ? 'o--visible' : '' }}"
+                     t-att-aria-hidden="this.state.showPalette ? 'false' : 'true'">
+                    <div class="o_palette_grid row g-2 mt-2">
+                        <t t-foreach="this.carColors" t-as="color" t-key="color.name">
+                            <div class="col-3">
+                                <button type="button"
+                                        t-attf-class="o_palette_color w-100 h-100 text-center border rounded py-2 {{ this.isSelectedColor(color.name) ? 'is-selected' : '' }}"
+                                        t-on-click="() => this.selectColor(color.name)"
+                                        t-att-title="`Apply ${color.name}`">
+                                    <span class="o_palette_swatch d-inline-block mb-1"
+                                          t-att-style="`background-color: ${color.color};`"/>
+                                    <span class="d-block text-uppercase" style="font-size: 9px; font-weight: 600;">
+                                        <t t-esc="color.name"/>
+                                    </span>
+                                </button>
+                            </div>
+                        </t>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

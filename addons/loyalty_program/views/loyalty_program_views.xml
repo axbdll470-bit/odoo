@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_loyalty_program_tree" model="ir.ui.view">
+        <field name="name">loyalty.program.tree</field>
+        <field name="model">loyalty.program</field>
+        <field name="arch" type="xml">
+            <list string="برامج الولاء" decoration-muted="active == False">
+                <field name="name"/>
+                <field name="points_per_currency"/>
+                <field name="min_amount_to_earn"/>
+                <field name="earn_from_car_service"/>
+                <field name="earn_from_sale"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_loyalty_program_form" model="ir.ui.view">
+        <field name="name">loyalty.program.form</field>
+        <field name="model">loyalty.program</field>
+        <field name="arch" type="xml">
+            <form string="برنامج الولاء">
+                <sheet>
+                    <div class="oe_button_box" name="button_box"/>
+                    <widget name="web_ribbon" title="أرشفة" bg_color="text-bg-secondary" invisible="active"/>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="points_per_currency"/>
+                            <field name="min_amount_to_earn"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="earn_from_car_service"/>
+                            <field name="earn_from_sale"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="المكافآت" name="rewards">
+                            <field name="reward_ids" nolabel="1">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="reward_type"/>
+                                    <field name="points_required"/>
+                                    <field name="discount_percent" optional="show"/>
+                                    <field name="service_product_id" optional="show"/>
+                                    <field name="product_id" optional="show"/>
+                                    <field name="active"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="مستويات الولاء" name="tiers">
+                            <field name="tier_ids" nolabel="1">
+                                <list editable="bottom">
+                                    <field name="sequence"/>
+                                    <field name="name"/>
+                                    <field name="min_points"/>
+                                    <field name="points_multiplier"/>
+                                    <field name="active"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="الحملات الترويجية" name="promotions">
+                            <field name="promotion_ids" nolabel="1">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="date_from"/>
+                                    <field name="date_to"/>
+                                    <field name="points_multiplier"/>
+                                    <field name="active"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="حركات النقاط" name="transactions">
+                            <field name="transaction_ids" nolabel="1" readonly="1">
+                                <list>
+                                    <field name="create_date"/>
+                                    <field name="partner_id"/>
+                                    <field name="points"/>
+                                    <field name="type"/>
+                                    <field name="ref_sale_order_id" optional="hide"/>
+                                    <field name="ref_car_service_id" optional="hide"/>
+                                    <field name="note" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Inherit Partner Form to Add Vehicle & Service Tracking -->
+    <record id="view_partner_form_vehicle_services" model="ir.ui.view">
+        <field name="name">res.partner.form.vehicle.services</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Add Vendor Reference field after vat -->
+            <xpath expr="//field[@name='vat']" position="after">
+                <field name="vendor_reference" placeholder="e.g., VEND-001"/>
+            </xpath>
+
+            <!-- Add Smart Buttons -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_vehicles" type="object"
+                        class="oe_stat_button" icon="fa-car"
+                        title="Show vehicles"
+                        invisible="vehicle_count == 0">
+                    <field name="vehicle_count" widget="statinfo" string="Vehicles"/>
+                </button>
+
+                <button name="action_view_services" type="object"
+                        class="oe_stat_button" icon="fa-wrench"
+                        title="Show services"
+                        invisible="service_count == 0">
+                    <field name="service_count" widget="statinfo" string="Services"/>
+                </button>
+
+                <button name="action_view_vehicles_due_service" type="object"
+                        class="oe_stat_button" icon="fa-exclamation-triangle"
+                        title="Show vehicles due for service"
+                        invisible="vehicles_due_service_count == 0">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value text-warning">
+                            <field name="vehicles_due_service_count"/>
+                        </span>
+                        <span class="o_stat_text">Due Service</span>
+                    </div>
+                </button>
+            </xpath>
+
+            <!-- Add Vehicles & Services Notebook Page -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Vehicles &amp; Services" name="vehicles_services"
+                      invisible="vehicle_count == 0 and service_count == 0">
+
+                    <!-- Alert for vehicles due service -->
+                    <div class="alert alert-warning" role="status"
+                         invisible="vehicles_due_service_count == 0">
+                        <i class="fa fa-exclamation-triangle" title="Service due warning"/>
+                        <strong>Service Due:</strong>
+                        <field name="vehicles_due_service_count"/> vehicle(s) need service.
+                        <button name="action_view_vehicles_due_service" type="object"
+                                string="View" class="btn btn-link p-0"/>
+                    </div>
+
+                    <!-- Quick Action Buttons -->
+                    <div class="row mt-3 mb-3">
+                        <div class="col-sm-12">
+                            <button name="action_create_vehicle" type="object"
+                                    string="New Vehicle" class="btn btn-primary"
+                                    icon="fa-plus" title="Create vehicle"/>
+                            <button name="action_create_service" type="object"
+                                    string="New Service" class="btn btn-primary"
+                                    icon="fa-plus" title="Create service"
+                                    invisible="vehicle_count == 0"/>
+                            <button name="action_view_vehicles" type="object"
+                                    string="View All Vehicles" class="btn btn-secondary"
+                                    invisible="vehicle_count == 0"/>
+                            <button name="action_view_services" type="object"
+                                    string="View All Services" class="btn btn-secondary"
+                                    invisible="service_count == 0"/>
+                        </div>
+                    </div>
+
+                    <group>
+                        <group string="Vehicles">
+                            <field name="vehicle_ids" nolabel="1"
+                                   context="{'default_owner_id': id}">
+                                <list editable="bottom" create="true" delete="true">
+                                    <field name="plate_number"/>
+                                    <field name="plate_type" optional="show"/>
+                                    <field name="plate_country_id" optional="hide"/>
+                                    <field name="brand_id"/>
+                                    <field name="model_id" domain="[('brand_id', '=', brand_id)]"/>
+                                    <field name="year"/>
+                                    <field name="odometer"/>
+                                    <field name="service_due" widget="boolean_toggle"/>
+                                    <field name="state" widget="badge"
+                                           decoration-success="state == 'active'"
+                                           decoration-muted="state == 'inactive'"
+                                           decoration-danger="state == 'sold'"/>
+                                </list>
+                            </field>
+                        </group>
+                    </group>
+
+                    <group string="Recent Services (Last 10)">
+                        <field name="service_ids" nolabel="1"
+                               context="{'default_partner_id': id}"
+                               domain="[('state', '!=', 'cancel')]">
+                            <list create="false" delete="false" limit="10"
+                                  default_order="service_date desc">
+                                <field name="name"/>
+                                <field name="service_date"/>
+                                <field name="vehicle_id"/>
+                                <field name="total_cost" widget="monetary" sum="Total"/>
+                                <field name="currency_id" column_invisible="1"/>
+                                <field name="state" widget="badge"
+                                       decoration-info="state == 'draft'"
+                                       decoration-warning="state == 'in_progress'"
+                                       decoration-success="state == 'done'"
+                                       decoration-muted="state == 'cancel'"/>
+                            </list>
+                        </field>
+                    </group>
+
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

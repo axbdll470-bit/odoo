@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- طباعة فاتورة خدمة السيارات: إظهار نقاط الولاء (كلي، مستخدم، متبقي) -->
+    <template id="report_car_service_invoice_loyalty" inherit_id="egypos_car_services.report_car_service_invoice">
+        <xpath expr="//div[contains(@class, 'invoice-lines-wrapper')]" position="before">
+            <t t-if="o.move_type in ('out_invoice', 'out_refund', 'out_receipt') and o.partner_id">
+                <div class="section-wrapper loyalty-points-box mb-3" style="page-break-inside: avoid;">
+                    <table class="vehicle-card-table" style="max-width: 400px; border: 1px solid #e6e6e6; border-radius: 8px;">
+                        <thead>
+                            <tr style="background-color: #f0f0f0;">
+                                <th colspan="2" style="padding: 8px;">نقاط الولاء / Loyalty Points</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: 6px;"><strong>الكلي (المكتسب)</strong></td>
+                                <td class="text-end" style="padding: 6px;"><span t-esc="'%.0f' % (o.loyalty_points_total_earned or 0)"/></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 6px;"><strong>المستخدم</strong></td>
+                                <td class="text-end" style="padding: 6px;"><span t-esc="'%.0f' % (o.loyalty_points_total_used or 0)"/></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 6px;"><strong>المتبقي (الرصيد)</strong></td>
+                                <td class="text-end" style="padding: 6px;"><span t-esc="'%.0f' % (o.loyalty_points_balance or 0)"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </xpath>
+    </template>
+</odoo>

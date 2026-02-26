@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Vehicle Model Form View -->
+    <record id="workshop_vehicle_model_view_form" model="ir.ui.view">
+        <field name="name">workshop.vehicle.model.form</field>
+        <field name="model">workshop.vehicle.model</field>
+        <field name="arch" type="xml">
+            <form string="Vehicle Model">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Model Name..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="brand_id"/>
+                            <field name="vehicle_type"/>
+                            <field name="engine_types"/>
+                        </group>
+                        <group>
+                            <field name="year_from"/>
+                            <field name="year_to"/>
+                            <field name="active" widget="boolean_toggle"/>
+                            <field name="vehicle_count"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description">
+                            <field name="description" placeholder="Model description..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vehicle Model List View -->
+    <record id="workshop_vehicle_model_view_list" model="ir.ui.view">
+        <field name="name">workshop.vehicle.model.list</field>
+        <field name="model">workshop.vehicle.model</field>
+        <field name="arch" type="xml">
+            <list string="Vehicle Models">
+                <field name="brand_id"/>
+                <field name="name"/>
+                <field name="vehicle_type"/>
+                <field name="year_from"/>
+                <field name="year_to"/>
+                <field name="vehicle_count"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vehicle Model Search View -->
+    <record id="workshop_vehicle_model_view_search" model="ir.ui.view">
+        <field name="name">workshop.vehicle.model.search</field>
+        <field name="model">workshop.vehicle.model</field>
+        <field name="arch" type="xml">
+            <search string="Search Models">
+                <field name="name"/>
+                <field name="brand_id"/>
+                <field name="vehicle_type"/>
+                <filter string="Active" name="active" domain="[('active','=',True)]"/>
+                <filter string="Inactive" name="inactive" domain="[('active','=',False)]"/>
+                <separator/>
+                <filter string="Sedans" name="sedan" domain="[('vehicle_type','=','sedan')]"/>
+                <filter string="SUVs" name="suv" domain="[('vehicle_type','=','suv')]"/>
+                <filter string="Trucks" name="truck" domain="[('vehicle_type','=','truck')]"/>
+                <separator/>
+                <group>
+                    <filter string="Brand" name="group_brand" context="{'group_by':'brand_id'}"/>
+                    <filter string="Type" name="group_type" context="{'group_by':'vehicle_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Vehicle Model Action -->
+    <record id="action_workshop_vehicle_model" model="ir.actions.act_window">
+        <field name="name">Vehicle Models</field>
+        <field name="res_model">workshop.vehicle.model</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a vehicle model!
+            </p>
+            <p>
+                Manage vehicle models (Camry, 3 Series, etc.) for each brand.
+            </p>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_country_tree_inherit_active" model="ir.ui.view">
+        <field name="name">res.country.list.inherit.active</field>
+        <field name="model">res.country</field>
+        <field name="inherit_id" ref="base.view_country_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="default_order">egypos_active desc, name, id</attribute>
+            </xpath>
+            <xpath expr="//list/field[@name='code']" position="after">
+                <field name="egypos_active" widget="boolean_toggle"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_country_form_inherit_active" model="ir.ui.view">
+        <field name="name">res.country.form.inherit.active</field>
+        <field name="model">res.country</field>
+        <field name="inherit_id" ref="base.view_country_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='country_details']/field[@name='code']" position="after">
+                <field name="egypos_active"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_country_search_inherit_active" model="ir.ui.view">
+        <field name="name">res.country.search.inherit.active</field>
+        <field name="model">res.country</field>
+        <field name="inherit_id" ref="base.view_country_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter string="Active" name="active" domain="[('egypos_active', '=', True)]"/>
+                <filter string="Inactive" name="inactive" domain="[('egypos_active', '=', False)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_workshop_country_list_only" model="ir.actions.act_window">
+        <field name="name">Countries</field>
+        <field name="res_model">res.country</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="base.view_country_tree"/>
+        <field name="search_view_id" ref="base.view_country_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No Country Found!
+            </p>
+            <p>
+                Manage the list of countries that can be set on your contacts.
+            </p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_egypos_alternatives" model="ir.ui.view">
+        <field name="name">sale.order.form.egypos.alternatives</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <!-- Trigger Widget & Button at the end -->
+            <xpath expr="//field[@name='order_line']/list//field[@name='price_subtotal']" position="after">
+                 <field name="egypos_has_alternatives" 
+                       widget="egypos_alternative_listener" 
+                       string=""
+                       width="30px"
+                       nolabel="1"
+                       options="{'no_label': true}"
+                       class="text-center p-0"/>
+            </xpath>
+
+            <xpath expr="//field[@name='order_line']/list//field[@name='product_id']" position="before">
+                <!-- Helper fields for logic -->
+                <field name="virtual_available_at_date" column_invisible="1"/>
+                <field name="product_uom_qty" column_invisible="1"/>
+            </xpath>
+            
+            <!-- Insert the widget functionality - we can attach it to an existing field or a dummy field -->
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Toyota Models -->
+        <record id="model_toyota_camry" model="workshop.vehicle.model">
+            <field name="name">Camry</field>
+            <field name="brand_id" ref="brand_toyota"/>
+            <field name="vehicle_type">sedan</field>
+        </record>
+
+        <record id="model_toyota_corolla" model="workshop.vehicle.model">
+            <field name="name">Corolla</field>
+            <field name="brand_id" ref="brand_toyota"/>
+            <field name="vehicle_type">sedan</field>
+        </record>
+
+        <record id="model_toyota_rav4" model="workshop.vehicle.model">
+            <field name="name">RAV4</field>
+            <field name="brand_id" ref="brand_toyota"/>
+            <field name="vehicle_type">suv</field>
+        </record>
+
+        <record id="model_toyota_land_cruiser" model="workshop.vehicle.model">
+            <field name="name">Land Cruiser</field>
+            <field name="brand_id" ref="brand_toyota"/>
+            <field name="vehicle_type">suv</field>
+        </record>
+
+        <record id="model_toyota_hilux" model="workshop.vehicle.model">
+            <field name="name">Hilux</field>
+            <field name="brand_id" ref="brand_toyota"/>
+            <field name="vehicle_type">truck</field>
+        </record>
+
+        <record id="model_toyota_prado" model="workshop.vehicle.model">
+            <field name="name">Prado</field>
+            <field name="brand_id" ref="brand_toyota"/>
+            <field name="vehicle_type">suv</field>
+        </record>
+
+        <record id="model_toyota_yaris" model="workshop.vehicle.model">
+            <field name="name">Yaris</field>
+            <field name="brand_id" ref="brand_toyota"/>
+            <field name="vehicle_type">hatchback</field>
+        </record>
+
+        <record id="model_toyota_avalon" model="workshop.vehicle.model">
+            <field name="name">Avalon</field>
+            <field name="brand_id" ref="brand_toyota"/>
+            <field name="vehicle_type">sedan</field>
+        </record>
+
+        <record id="model_toyota_highlander" model="workshop.vehicle.model">
+            <field name="name">Highlander</field>
+            <field name="brand_id" ref="brand_toyota"/>
+            <field name="vehicle_type">suv</field>
+        </record>
+
+        <record id="model_toyota_fortuner" model="workshop.vehicle.model">
+            <field name="name">Fortuner</field>
+            <field name="brand_id" ref="brand_toyota"/>
+            <field name="vehicle_type">suv</field>
+        </record>
+
+        <!-- Honda Models -->
+        <record id="model_honda_civic" model="workshop.vehicle.model">
+            <field name="name">Civic</field>
+            <field name="brand_id" ref="brand_honda"/>
+            <field name="vehicle_type">sedan</field>
+        </record>
+
+        <record id="model_honda_accord" model="workshop.vehicle.model">
+            <field name="name">Accord</field>
+            <field name="brand_id" ref="brand_honda"/>
+            <field name="vehicle_type">sedan</field>
+        </record>
+
+        <record id="model_honda_crv" model="workshop.vehicle.model">
+            <field name="name">CR-V</field>
+            <field name="brand_id" ref="brand_honda"/>
+            <field name="vehicle_type">suv</field>
+        </record>
+
+        <record id="model_honda_pilot" model="workshop.vehicle.model">
+            <field name="name">Pilot</field>
+            <field name="brand_id" ref="brand_honda"/>
+            <field name="vehicle_type">suv</field>
+        </record>
+
+        <record id="model_honda_hrv" model="workshop.vehicle.model">
+            <field name="name">HR-V</field>
+            <field name="brand_id" ref="brand_honda"/>
+            <field name="vehicle_type">suv</field>
+        </record>
+
+        <record id="model_honda_odyssey" model="workshop.vehicle.model">
+            <field name="name">Odyssey</field>
+            <field name="brand_id" ref="brand_honda"/>
+            <field name="vehicle_type">van</field>
+        </record>
+
+        <!-- Nissan Models -->
+        <record id="model_nissan_altima" model="workshop.vehicle.model">
+            <field name="name">Altima</field>
+            <field name="brand_id" ref="brand_nissan"/>
+            <field name="vehicle_type">sedan</field>
+        </record>
+
+        <record id="model_nissan_patrol" model="workshop.vehicle.model">
+            <field name="name">Patrol</field>
+            <field name="brand_id" ref="brand_nissan"/>
+            <field name="vehicle_type">suv</field>
+        </record>
+
+        <record id="model_nissan_xtrail" model="workshop.vehicle.model">
+            <field name="name">X-Trail</field>
+            <field name="brand_id" ref="brand_nissan"/>
+            <field name="vehicle_type">suv</field>
+        </record>
+
+        <!-- BMW Models -->
+        <record id="model_bmw_3series" model="workshop.vehicle.model">
+            <field name="name">3 Series</field>
+            <field name="brand_id" ref="brand_bmw"/>
+            <field name="vehicle_type">sedan</field>
+        </record>
+
+        <record id="model_bmw_5series" model="workshop.vehicle.model">
+            <field name="name">5 Series</field>
+            <field name="brand_id" ref="brand_bmw"/>
+            <field name="vehicle_type">sedan</field>
+        </record>
+
+        <record id="model_bmw_x5" model="workshop.vehicle.model">
+            <field name="name">X5</field>
+            <field name="brand_id" ref="brand_bmw"/>
+            <field name="vehicle_type">suv</field>
+        </record>
+
+        <!-- Mercedes-Benz Models -->
+        <record id="model_mercedes_cclass" model="workshop.vehicle.model">
+            <field name="name">C-Class</field>
+            <field name="brand_id" ref="brand_mercedes"/>
+            <field name="vehicle_type">sedan</field>
+        </record>
+
+        <record id="model_mercedes_eclass" model="workshop.vehicle.model">
+            <field name="name">E-Class</field>
+            <field name="brand_id" ref="brand_mercedes"/>
+            <field name="vehicle_type">sedan</field>
+        </record>
+
+        <record id="model_mercedes_sclass" model="workshop.vehicle.model">
+            <field name="name">S-Class</field>
+            <field name="brand_id" ref="brand_mercedes"/>
+            <field name="vehicle_type">sedan</field>
+        </record>
+
+        <!-- Hyundai Models -->
+        <record id="model_hyundai_elantra" model="workshop.vehicle.model">
+            <field name="name">Elantra</field>
+            <field name="brand_id" ref="brand_hyundai"/>
+            <field name="vehicle_type">sedan</field>
+        </record>
+
+        <record id="model_hyundai_tucson" model="workshop.vehicle.model">
+            <field name="name">Tucson</field>
+            <field name="brand_id" ref="brand_hyundai"/>
+            <field name="vehicle_type">suv</field>
+        </record>
+
+        <record id="model_hyundai_santafe" model="workshop.vehicle.model">
+            <field name="name">Santa Fe</field>
+            <field name="brand_id" ref="brand_hyundai"/>
+            <field name="vehicle_type">suv</field>
+        </record>
+
+        <!-- Kia Models -->
+        <record id="model_kia_optima" model="workshop.vehicle.model">
+            <field name="name">Optima</field>
+            <field name="brand_id" ref="brand_kia"/>
+            <field name="vehicle_type">sedan</field>
+        </record>
+
+        <record id="model_kia_sportage" model="workshop.vehicle.model">
+            <field name="name">Sportage</field>
+            <field name="brand_id" ref="brand_kia"/>
+            <field name="vehicle_type">suv</field>
+        </record>
+
+        <!-- Ford Models -->
+        <record id="model_ford_focus" model="workshop.vehicle.model">
+            <field name="name">Focus</field>
+            <field name="brand_id" ref="brand_ford"/>
+            <field name="vehicle_type">sedan</field>
+        </record>
+
+        <record id="model_ford_explorer" model="workshop.vehicle.model">
+            <field name="name">Explorer</field>
+            <field name="brand_id" ref="brand_ford"/>
+            <field name="vehicle_type">suv</field>
+        </record>
+
+        <record id="model_ford_f150" model="workshop.vehicle.model">
+            <field name="name">F-150</field>
+            <field name="brand_id" ref="brand_ford"/>
+            <field name="vehicle_type">truck</field>
+        </record>
+
+        <!-- Chevrolet Models -->
+        <record id="model_chevrolet_cruze" model="workshop.vehicle.model">
+            <field name="name">Cruze</field>
+            <field name="brand_id" ref="brand_chevrolet"/>
+            <field name="vehicle_type">sedan</field>
+        </record>
+
+        <record id="model_chevrolet_tahoe" model="workshop.vehicle.model">
+            <field name="name">Tahoe</field>
+            <field name="brand_id" ref="brand_chevrolet"/>
+            <field name="vehicle_type">suv</field>
+        </record>
+
+        <!-- Audi Models -->
+        <record id="model_audi_a4" model="workshop.vehicle.model">
+            <field name="name">A4</field>
+            <field name="brand_id" ref="brand_audi"/>
+            <field name="vehicle_type">sedan</field>
+        </record>
+
+        <record id="model_audi_q5" model="workshop.vehicle.model">
+            <field name="name">Q5</field>
+            <field name="brand_id" ref="brand_audi"/>
+            <field name="vehicle_type">suv</field>
+        </record>
+
+        <!-- Volkswagen Models -->
+        <record id="model_vw_golf" model="workshop.vehicle.model">
+            <field name="name">Golf</field>
+            <field name="brand_id" ref="brand_volkswagen"/>
+            <field name="vehicle_type">hatchback</field>
+        </record>
+
+        <record id="model_vw_passat" model="workshop.vehicle.model">
+            <field name="name">Passat</field>
+            <field name="brand_id" ref="brand_volkswagen"/>
+            <field name="vehicle_type">sedan</field>
+        </record>
+
+        <record id="model_vw_tiguan" model="workshop.vehicle.model">
+            <field name="name">Tiguan</field>
+            <field name="brand_id" ref="brand_volkswagen"/>
+            <field name="vehicle_type">suv</field>
+        </record>
+
+    </data>
+</odoo>

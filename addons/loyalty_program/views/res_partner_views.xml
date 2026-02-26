@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_loyalty" model="ir.ui.view">
+        <field name="name">res.partner.form.loyalty</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='internal_notes']" position="before">
+                <page string="نقاط الولاء" name="loyalty">
+                    <group>
+                        <group>
+                            <field name="loyalty_points_balance" readonly="1"/>
+                        </group>
+                    </group>
+                    <field name="loyalty_transaction_ids" nolabel="1" readonly="1">
+                        <list>
+                            <field name="create_date"/>
+                            <field name="points"/>
+                            <field name="type"/>
+                            <field name="ref_sale_order_id" optional="hide"/>
+                            <field name="ref_car_service_id" optional="hide"/>
+                            <field name="note" optional="hide"/>
+                        </list>
+                    </field>
+                    <field name="loyalty_redemption_ids" nolabel="1" readonly="1" invisible="1"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

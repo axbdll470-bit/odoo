@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_loyalty_transaction_tree" model="ir.ui.view">
+        <field name="name">loyalty.point.transaction.tree</field>
+        <field name="model">loyalty.point.transaction</field>
+        <field name="arch" type="xml">
+            <list string="حركات النقاط" decoration-success="points > 0" decoration-danger="points &lt; 0">
+                <field name="create_date"/>
+                <field name="partner_id"/>
+                <field name="program_id"/>
+                <field name="points"/>
+                <field name="type"/>
+                <field name="ref_sale_order_id" optional="show"/>
+                <field name="ref_car_service_id" optional="show"/>
+                <field name="ref_redemption_id" optional="show"/>
+                <field name="note" optional="hide"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_loyalty_transaction_form" model="ir.ui.view">
+        <field name="name">loyalty.point.transaction.form</field>
+        <field name="model">loyalty.point.transaction</field>
+        <field name="arch" type="xml">
+            <form string="حركة نقاط" readonly="1">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="program_id"/>
+                            <field name="points"/>
+                            <field name="type"/>
+                            <field name="state"/>
+                        </group>
+                        <group>
+                            <field name="ref_sale_order_id"/>
+                            <field name="ref_car_service_id"/>
+                            <field name="ref_redemption_id"/>
+                            <field name="create_date"/>
+                            <field name="note"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

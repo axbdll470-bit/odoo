@@ -1,0 +1,67 @@
+@font-face {
+    font-family: "sr_symbol";
+    src:
+        url("/egypos_sar_symbol/static/src/fonts/sr.woff") format("woff"),
+        url("/egypos_sar_symbol/static/src/fonts/sr.ttf") format("truetype"),
+        url("/egypos_sar_symbol/static/src/fonts/sr.svg#sr_symbol") format("svg");
+    font-weight: normal;
+    font-style: normal;
+    unicode-range: U+E900;
+}
+
+/* Reports mostly use Lato, so inject the SAR glyph into Lato as well. */
+@font-face {
+    font-family: "Lato";
+    src:
+        url("/egypos_sar_symbol/static/src/fonts/sr.woff") format("woff"),
+        url("/egypos_sar_symbol/static/src/fonts/sr.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    unicode-range: U+E900;
+}
+
+@font-face {
+    font-family: "Lato";
+    src:
+        url("/egypos_sar_symbol/static/src/fonts/sr.woff") format("woff"),
+        url("/egypos_sar_symbol/static/src/fonts/sr.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    unicode-range: U+E900;
+}
+
+@font-face {
+    font-family: "Odoo Unicode Support Noto";
+    src:
+        url("/egypos_sar_symbol/static/src/fonts/sr.woff") format("woff"),
+        url("/egypos_sar_symbol/static/src/fonts/sr.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    unicode-range: U+E900;
+}
+
+@font-face {
+    font-family: "Odoo Unicode Support Noto";
+    src:
+        url("/egypos_sar_symbol/static/src/fonts/sr.woff") format("woff"),
+        url("/egypos_sar_symbol/static/src/fonts/sr.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    unicode-range: U+E900;
+}
+
+.o_sar_symbol,
+#symbol_0 {
+    font-family: "sr_symbol" !important;
+}
+
+.o_body_html,
+.o_body_pdf {
+    font-family: "Lato", "sr_symbol", "Odoo Unicode Support Noto", sans-serif;
+}
+
+body,
+.page,
+.article {
+    font-family: "Lato", "sr_symbol", "Odoo Unicode Support Noto", sans-serif;
+}

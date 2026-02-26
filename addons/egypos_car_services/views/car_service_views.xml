@@ -1,0 +1,475 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Car Service Form View -->
+    <record id="car_service_view_form" model="ir.ui.view">
+        <field name="name">car.service.form</field>
+        <field name="model">car.service</field>
+        <field name="arch" type="xml">
+            <form string="Car Service" class="o_car_service_form">
+                <header>
+                    <button name="action_start_service" string="Start Service" type="object"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_complete_service" string="Complete Service" type="object"
+                            class="btn-primary" invisible="state != 'in_progress'"/>
+                    <button name="action_create_sale_order" string="Create Sale Order" type="object"
+                            class="btn-success" invisible="unbilled_amount == 0"
+                            help="Create a new sale order from unbilled service lines"/>
+                    <button name="action_view_sale_orders" string="View Sale Orders" type="object"
+                            class="btn-secondary" invisible="sale_order_count == 0"/>
+                    <button name="%(egypos_car_services.action_report_car_service)d"
+                            string="Print Service Report" type="action"
+                            class="btn-secondary"/>
+                    <button name="action_cancel_service" string="Cancel" type="object"
+                            invisible="state in ['done', 'cancel']"/>
+                    <button name="action_reset_to_draft" string="Reset to Draft" type="object"
+                            invisible="state != 'cancel'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,in_progress,done"/>
+                </header>
+                <sheet class="o_car_service_form_sheet">
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_sale_orders" type="object"
+                                class="oe_stat_button" icon="fa-file-text-o"
+                                invisible="sale_order_count == 0">
+                            <field name="sale_order_count" widget="statinfo" string="Sale Orders"/>
+                        </button>
+                        <button name="action_view_invoices" type="object"
+                                class="oe_stat_button" icon="fa-pencil-square-o"
+                                invisible="invoice_count == 0">
+                            <field name="invoice_count" widget="statinfo" string="Invoices"/>
+                        </button>
+                        <button name="action_view_deliveries" type="object"
+                                class="oe_stat_button" icon="fa-truck"
+                                invisible="picking_count == 0">
+                            <field name="picking_count" widget="statinfo" string="Deliveries"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <div class="d-flex align-items-center gap-3">
+                            <h1 class="mb-0">
+                                <field name="name" readonly="1"/>
+                            </h1>
+                            <field name="priority" widget="priority_flag"/>
+                        </div>
+                    </div>
+                    <group string="Vehicle Information" col="2">
+                        <group string="المركبة والعميل">
+                            <field name="partner_id" string="Car Owner"
+                                   modifiers="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="partner_phone" readonly="1" class="o_force_ltr"/>
+                            <field name="vehicle_id" options="{'no_create': True}"/>
+                            <field name="license_plate" readonly="1"/>
+                            <field name="vehicle_brand_id" readonly="1" options="{'no_open': True}"/>
+                            <field name="vehicle_model" readonly="1"/>
+                        </group>
+                        <group string="تفاصيل الخدمة">
+                            <field name="service_date" readonly="1"/>
+                            <field name="odometer_reading" required="1"
+                                   modifiers="{'readonly': [('state', '=', 'done')]}"
+                                   placeholder="Enter odometer reading in km"/>
+                            <field name="visit_reason" placeholder="Issue reported by the customer..."/>
+                            <field name="diagnosed_issue" placeholder="Actual root cause after diagnosis..."/>
+                            <field name="technician_id"/>
+                            <field name="sale_order_count" invisible="1"/>
+                            <field name="invoice_count" invisible="1"/>
+                            <field name="unbilled_amount" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <!-- Main Tab: Service Lines -->
+                        <page string="بنود الخدمة" name="service_lines">
+                            <group>
+                                <field name="maintenance_rule_id" string="قاعدة صيانة (إضافة تلقائية)"
+                                       options="{'no_create': True}"
+                                       placeholder="اختر قاعدة صيانة لإضافة منتجات تلقائياً..."/>
+                            </group>
+                            <field name="service_line_ids">
+                                <list editable="bottom" create="true" delete="true"
+                                      decoration-muted="is_billed">
+                                    <control>
+                                        <create string="إضافة عمل" context="{'default_line_type': 'labor', 'line_type': 'labor'}"/>
+                                        <create string="إضافة قطع" context="{'default_line_type': 'parts', 'line_type': 'parts'}"/>
+                                        <create string="إضافة خدمة" context="{'default_line_type': 'service', 'line_type': 'service'}"/>
+                                    </control>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="line_type" required="1"/>
+                                    <field name="product_id" required="1" options="{'no_create': True}"
+                                           context="{'form_view_ref': 'product.product_normal_form_view'}"/>
+                                    <field name="name" required="1"/>
+                                    <field name="quantity" string="Qty"/>
+                                    <widget name="qty_at_date_widget" width="20px" invisible="not display_qty_widget"/>
+                                    <field name="price_unit"/>
+                                    <field name="tax_ids" widget="many2many_tags" optional="show" string="Taxes"/>
+                                    <field name="price_subtotal" widget="monetary" sum="Subtotal" readonly="1"/>
+                                    <field name="price_total" widget="monetary" sum="Total" readonly="1"/>
+                                    <field name="is_billed" column_invisible="1"/>
+                                    <field name="sale_order_id" optional="show" readonly="1"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="company_id" column_invisible="1"/>
+                                    <!-- Hidden fields required by forecast widget -->
+                                    <field name="state" column_invisible="1"/>
+                                    <field name="product_type" column_invisible="1"/>
+                                    <field name="product_uom" column_invisible="1"/>
+                                    <field name="product_uom_id" column_invisible="1"/>
+                                    <field name="warehouse_id" column_invisible="1"/>
+                                    <field name="display_qty_widget" column_invisible="1"/>
+                                    <field name="forecast_expected_date" column_invisible="1"/>
+                                    <field name="free_qty_today" column_invisible="1"/>
+                                    <field name="qty_available_today" column_invisible="1"/>
+                                    <field name="virtual_available_at_date" column_invisible="1"/>
+                                    <field name="scheduled_date" column_invisible="1"/>
+                                    <field name="qty_to_deliver" column_invisible="1"/>
+                                    <field name="is_mto" column_invisible="1"/>
+                                    <field name="customer_lead" column_invisible="1"/>
+                                    <field name="move_ids" column_invisible="1"/>
+                                </list>
+                            </field>
+
+                            <!-- Totals Section -->
+                            <group class="oe_subtotal_footer oe_right o_car_service_totals" name="service_total">
+                                <field name="total_cost" widget="monetary"
+                                       class="oe_subtotal_footer_separator"
+                                       string="Total Cost"/>
+                                <field name="unbilled_amount" widget="monetary"
+                                       invisible="unbilled_amount == 0"
+                                       string="Unbilled Amount"/>
+                            </group>
+
+                            <div class="clearfix"/>
+                        </page>
+
+
+                        <!-- Service Checklist Tab -->
+                        <page string="قائمة التحقق" name="checklist">
+                            <group>
+                                <field name="checklist_template_id" options="{'no_create': True}"/>
+                            </group>
+                            <field name="checklist_ids">
+                                <list editable="bottom" create="true" delete="true">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="description" optional="show"/>
+                                    <field name="is_checked" widget="boolean_toggle"/>
+                                    <field name="result" optional="show"/>
+                                    <field name="notes" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <!-- Sale Orders Tab (if any exist) -->
+                        <page string="أوامر البيع" name="sale_orders" invisible="sale_order_count == 0">
+                            <field name="sale_order_ids" readonly="1">
+                                <list create="false" delete="false">
+                                    <field name="name"/>
+                                    <field name="date_order"/>
+                                    <field name="partner_id"/>
+                                    <field name="amount_total" widget="monetary"/>
+                                    <field name="state" widget="badge"
+                                           decoration-info="state == 'draft'"
+                                           decoration-success="state == 'sale'"
+                                           decoration-muted="state == 'cancel'"/>
+                                    <field name="invoice_status" widget="badge"
+                                           decoration-warning="invoice_status == 'to invoice'"
+                                           decoration-success="invoice_status == 'invoiced'"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <!-- Notes Tab -->
+                        <page string="ملاحظات" name="notes">
+                            <group>
+                                <field name="description" placeholder="General service description..."/>
+                            </group>
+                            <group string="Technician Notes (Internal)">
+                                <field name="technician_notes" nolabel="1"
+                                       placeholder="Internal notes for technicians..."/>
+                            </group>
+                            <group string="Customer Notes">
+                                <field name="customer_notes" nolabel="1"
+                                       placeholder="Notes visible to customer..."/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <!-- Car Service Tree View -->
+    <record id="car_service_view_tree" model="ir.ui.view">
+        <field name="name">car.service.tree</field>
+        <field name="model">car.service</field>
+        <field name="arch" type="xml">
+            <list string="Car Services" class="o_car_service_list" decoration-muted="state == 'cancel'"
+                  decoration-info="state == 'draft'" decoration-success="state == 'done'">
+                <field name="priority" widget="priority_flag" optional="show"/>
+                <field name="name"/>
+                <field name="service_date"/>
+                <field name="vehicle_id"/>
+                <field name="license_plate"/>
+                <field name="partner_id"/>
+                <field name="partner_phone" widget="phone" optional="show"/>
+                <field name="visit_reason" optional="show"/>
+                <field name="odometer_reading"/>
+                <field name="technician_id"/>
+                <field name="total_cost" widget="monetary" sum="Total"/>
+                <field name="unbilled_amount" widget="monetary" sum="Unbilled" optional="show"/>
+                <field name="sale_order_count" optional="hide" string="SOs"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="state" widget="badge"
+                       decoration-muted="state == 'cancel'"
+                       decoration-info="state == 'draft'"
+                       decoration-warning="state == 'in_progress'"
+                       decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Car Service Search View -->
+    <record id="car_service_view_search" model="ir.ui.view">
+        <field name="name">car.service.search</field>
+        <field name="model">car.service</field>
+        <field name="arch" type="xml">
+            <search string="Search Car Services">
+                <field name="name"/>
+                <field name="vehicle_id"/>
+                <field name="license_plate"/>
+                <field name="partner_id"/>
+                <field name="visit_reason" string="سبب الزيارة"/>
+                <field name="diagnosed_issue" string="التشخيص" optional="show"/>
+                <field name="technician_id"/>
+                <filter string="مسودة" name="draft" domain="[('state','=','draft')]"/>
+                <filter string="قيد التنفيذ" name="in_progress" domain="[('state','=','in_progress')]"/>
+                <filter string="منتهية" name="done" domain="[('state','=','done')]"/>
+                <separator/>
+                <filter string="خدماتي" name="my_services" domain="[('technician_id.user_id', '=', uid)]"/>
+                <separator/>
+                <filter string="High Priority" name="high_priority" domain="[('priority','=','3')]"/>
+                <filter string="Medium Priority" name="medium_priority" domain="[('priority','=','2')]"/>
+                <filter string="Low Priority" name="low_priority" domain="[('priority','=','1')]"/>
+                <separator/>
+                <filter string="This Month" name="this_month"
+                        domain="[('service_date','&gt;=', (context_today() - relativedelta(day=1)).strftime('%Y-%m-%d')),
+                                 ('service_date','&lt;', (context_today() + relativedelta(months=1, day=1)).strftime('%Y-%m-%d'))]"/>
+                <filter string="Today" name="today"
+                        domain="[('service_date','=', context_today().strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <group>
+                    <filter string="Vehicle" name="group_vehicle" context="{'group_by':'vehicle_id'}"/>
+                    <filter string="Owner" name="group_partner" context="{'group_by':'partner_id'}"/>
+                    <filter string="Technician" name="group_technician" context="{'group_by':'technician_id'}"/>
+                    <filter string="Priority" name="group_priority" context="{'group_by':'priority'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by':'state'}"/>
+                    <filter string="Service Date" name="group_date" context="{'group_by':'service_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Car Service Kanban View -->
+    <record id="car_service_view_kanban" model="ir.ui.view">
+        <field name="name">car.service.kanban</field>
+        <field name="model">car.service</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column" records_draggable="false">
+
+                <!-- Fields needed for the kanban view -->
+                <field name="state"/>
+                <field name="id"/>
+                <field name="name"/>
+                <field name="priority"/>
+                <field name="vehicle_id"/>
+                <field name="license_plate"/>
+                <field name="vehicle_brand_id"/>
+                <field name="vehicle_model"/>
+                <field name="partner_id"/>
+                <field name="partner_phone"/>
+                <field name="service_date"/>
+                <field name="odometer_reading"/>
+                <field name="visit_reason"/>
+                <field name="diagnosed_issue"/>
+                <field name="technician_id"/>
+                <field name="total_cost"/>
+                <field name="unbilled_amount"/>
+                <field name="currency_id"/>
+                <field name="sale_order_count"/>
+
+                <progressbar field="state"
+                             colors='{"draft": "muted", "in_progress": "warning", "done": "success", "cancel": "danger"}'/>
+
+                <!-- Kanban templates -->
+                <templates>
+                    <t t-name="card" class="o_kanban_record">
+                        <div class="oe_kanban_global_click o_car_service_kanban_card"
+                             t-att-class="record.unbilled_amount.raw_value and record.unbilled_amount.raw_value > 0 ? 'o_service_unbilled' : ''">
+
+                            <!-- Main Content Area -->
+                            <div class="o_car_service_kanban_content">
+                                <!-- Service Header -->
+                                <div class="o_service_header_section">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <h4 class="o_service_name mb-0">
+                                            <field name="name"/>
+                                        </h4>
+                                        <field name="priority" widget="priority_flag"/>
+                                    </div>
+                                    <div class="o_service_vehicle">
+                                        <field name="vehicle_id"/>
+                                    </div>
+                                </div>
+
+                                <!-- Vehicle Information -->
+                                <div class="o_service_info_section">
+                                    <!-- Vehicle Details -->
+                                    <div class="o_service_vehicle_info">
+                                        <div class="o_brand_model">
+                                            <field name="vehicle_brand_id"/>
+                                            <field name="vehicle_model"/>
+                                        </div>
+                                    </div>
+
+                                    <!-- Customer Information -->
+                                    <div class="o_service_customer_info">
+                                        <div class="o_customer_line">
+                                            <i class="fa fa-user o_icon" title="Customer"/>
+                                            <field name="partner_id"/>
+                                        </div>
+                                        <div class="o_phone_line" t-if="record.partner_phone.raw_value">
+                                            <i class="fa fa-phone o_icon" title="Phone"/>
+                                            <span class="o_force_ltr">
+                                                <field name="partner_phone"/>
+                                            </span>
+                                        </div>
+                                        <div class="o_technician_line" t-if="record.technician_id.raw_value">
+                                            <i class="fa fa-wrench o_icon" title="Technician"/>
+                                            <field name="technician_id"/>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Service Details -->
+                                <div class="o_service_details">
+                                    <div class="o_visit_reason" t-if="record.visit_reason.raw_value">
+                                        <i class="fa fa-comment-o" title="Customer issue"/>
+                                        <field name="visit_reason"/>
+                                    </div>
+                                    <div class="o_diagnosed_issue" t-if="record.diagnosed_issue.raw_value">
+                                        <i class="fa fa-search" title="Diagnosed issue"/>
+                                        <field name="diagnosed_issue"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Footer - Compact Metrics and Actions -->
+                            <div class="o_service_kanban_footer">
+                                <!-- Compact 2x2 Grid Metrics -->
+                                <div class="o_service_metrics">
+                                    <div class="o_metric_item">
+                                        <div class="o_metric_flex">
+                                            <div class="o_metric_icon">
+                                                <i class="fa fa-calendar" title="Service date"/>
+                                            </div>
+                                            <div class="o_metric_content">
+                                                <div class="o_metric_value">
+                                                    <field name="service_date"/>
+                                                </div>
+                                                <div class="o_metric_label">Date</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="o_metric_item">
+                                        <div class="o_metric_flex">
+                                            <div class="o_metric_icon">
+                                                <i class="fa fa-tachometer" title="Odometer"/>
+                                            </div>
+                                            <div class="o_metric_content">
+                                                <div class="o_metric_value">
+                                                    <t t-if="record.odometer_reading.raw_value">
+                                                        <field name="odometer_reading"/>
+                                                        km
+                                                    </t>
+                                                    <t t-else="">
+                                                        N/A
+                                                    </t>
+                                                </div>
+                                                <div class="o_metric_label">Odometer</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="o_metric_item">
+                                        <div class="o_metric_flex">
+                                            <div class="o_metric_icon">
+                                                <i class="fa fa-money" title="Total cost"/>
+                                            </div>
+                                            <div class="o_metric_content">
+                                                <div class="o_metric_value">
+                                                    <field name="total_cost" widget="monetary"/>
+                                                </div>
+                                                <div class="o_metric_label">Total Cost</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="o_metric_item o_metric_unbilled"
+                                         t-if="record.unbilled_amount.raw_value and record.unbilled_amount.raw_value > 0">
+                                        <div class="o_metric_flex">
+                                            <div class="o_metric_icon">
+                                                <i class="fa fa-exclamation-triangle" title="Unbilled amount"/>
+                                            </div>
+                                            <div class="o_metric_content">
+                                                <div class="o_metric_value">
+                                                    <field name="unbilled_amount" widget="monetary"/>
+                                                </div>
+                                                <div class="o_metric_label">Unbilled</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="o_metric_item"
+                                         t-if="record.sale_order_count.raw_value and record.sale_order_count.raw_value > 0">
+                                        <div class="o_metric_flex">
+                                            <div class="o_metric_icon">
+                                                <i class="fa fa-file-text-o" title="Orders"/>
+                                            </div>
+                                            <div class="o_metric_content">
+                                                <div class="o_metric_value">
+                                                    <field name="sale_order_count"/>
+                                                </div>
+                                                <div class="o_metric_label">Orders</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Car Service Action -->
+    <record id="action_car_service" model="ir.actions.act_window">
+        <field name="name">Car Services</field>
+        <field name="res_model">car.service</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="context">{'search_default_this_month': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first car service!
+            </p>
+            <p>
+                Track all car services, maintenance, and repairs with integrated product catalog.
+            </p>
+        </field>
+    </record>
+
+</odoo>

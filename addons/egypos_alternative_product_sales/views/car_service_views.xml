@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="car_service_view_form_egypos_alternatives" model="ir.ui.view">
+        <field name="name">car.service.form.egypos.alternatives</field>
+        <field name="model">car.service</field>
+        <field name="inherit_id" ref="egypos_car_services.car_service_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='service_line_ids']/list//field[@name='price_subtotal']" position="after">
+                 <field name="egypos_has_alternatives"
+                       widget="egypos_alternative_listener"
+                       string=""
+                       width="30px"
+                       nolabel="1"
+                       options="{'no_label': true}"
+                       class="text-center p-0"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

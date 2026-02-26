@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.garazd_label_builder</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="garazd_product_label.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='product_label_preview_setting']" position="attributes">
+                <attribute name="invisible">0</attribute>
+            </xpath>
+            <xpath expr="//setting[@id='product_label_preview_setting']//div[@name='label_demo_separator']" position="before">
+                <div class="mt16">
+                    <label for="print_label_preview_type" string="Use in Preview" class="col-3 col-lg-3 o_light_label"/>
+                    <field name="print_label_preview_type" class="o_light_label" required="True" widget="radio"/>
+                </div>
+                <div class="mt16" invisible="print_label_preview_type != 'demo_product'">
+                    <label for="print_label_preview_product_id" string="Product" class="col-3 col-lg-3 o_light_label"/>
+                    <field name="print_label_preview_product_id" class="o_light_label" required="print_label_preview_type == 'demo_product'"/>
+                </div>
+                <div class="mt16">
+                    <label for="print_label_preview_pricelist_id" string="Pricelist" class="col-3 col-lg-3 o_light_label"/>
+                    <field name="print_label_preview_pricelist_id" class="o_light_label" options="{'no_create': True}"/>
+                </div>
+                <div class="mt16">
+                    <label for="print_label_preview_sale_pricelist_id" string="Promo Pricelist" class="col-3 col-lg-3 o_light_label"/>
+                    <field name="print_label_preview_sale_pricelist_id" class="o_light_label" options="{'no_create': True}"/>
+                </div>
+                <div class="mt16">
+                    <label for="print_label_preview_partner_id" string="Partner" class="col-3 col-lg-3 o_light_label"/>
+                    <field name="print_label_preview_partner_id" class="o_light_label" options="{'no_create': True}"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

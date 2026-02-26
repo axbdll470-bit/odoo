@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Report Action -->
+    <record id="action_report_car_service" model="ir.actions.report">
+        <field name="name">Service Report</field>
+        <field name="model">car.service</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">egypos_car_services.report_car_service_document</field>
+        <field name="report_file">egypos_car_services.report_car_service_document</field>
+        <field name="binding_model_id" ref="model_car_service"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Report Template -->
+    <template id="report_car_service_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style>
+                            /* Prevent page breaks inside table rows */
+                            table tr {
+                                page-break-inside: avoid !important;
+                                page-break-after: auto !important;
+                            }
+                            /* Table headers repeat on each page */
+                            table thead {
+                                display: table-header-group !important;
+                            }
+                            table tbody {
+                                page-break-inside: auto !important;
+                            }
+                            /* Keep sections together */
+                            h4 {
+                                page-break-after: avoid !important;
+                            }
+                            /* Prevent orphaned headers */
+                            table thead tr {
+                                page-break-after: avoid !important;
+                            }
+                            /* Keep cost summary together */
+                            .cost-summary {
+                                page-break-inside: avoid !important;
+                            }
+                        </style>
+                        <div class="oe_structure"/>
+
+                        <h2 class="mt-4">
+                            <span>Service Report: </span>
+                            <span t-field="o.name"/>
+                        </h2>
+
+                        <div class="row mt-4 mb-4">
+                            <div class="col-6">
+                                <strong>Vehicle Information:</strong>
+                                <div t-field="o.vehicle_id"/>
+                                <div>License Plate: <span t-field="o.license_plate"/></div>
+                                <div>Model: <span t-field="o.vehicle_model"/></div>
+                            </div>
+                            <div class="col-6">
+                                <strong>Car Owner:</strong>
+                                <div t-field="o.partner_id"
+                                     t-options='{"widget": "contact", "fields": ["address", "name", "phone", "email"]}'/>
+                            </div>
+                        </div>
+
+                        <div class="row mt-4 mb-4">
+                            <div class="col-6">
+                                <strong>Service Details:</strong>
+                                <div>Date: <span t-field="o.service_date"/></div>
+                                <div>Odometer: <span t-field="o.odometer_reading"/> km</div>
+                                <div>Technician: <span t-field="o.technician_id"/></div>
+                                <div t-if="o.visit_reason">Visit Reason: <span t-field="o.visit_reason"/></div>
+                                <div t-if="o.diagnosed_issue">Diagnosed Issue: <span t-field="o.diagnosed_issue"/></div>
+                            </div>
+                            <div class="col-6">
+                                <strong>Status:</strong>
+                                <div><span t-field="o.state"/></div>
+                            </div>
+                        </div>
+
+                        <t t-if="o.description">
+                            <div class="row mt-4">
+                                <div class="col-12">
+                                    <strong>Service Description:</strong>
+                                    <div t-field="o.description"/>
+                                </div>
+                            </div>
+                        </t>
+
+                        <!-- Service Checklist -->
+                        <t t-if="o.checklist_ids">
+                            <h4 class="mt-4">Service Checklist</h4>
+                            <table class="table table-sm table-bordered">
+                                <thead style="background-color: #f8f9fa;">
+                                    <tr>
+                                        <th style="width: 5%;">#</th>
+                                        <th style="width: 35%;">Item</th>
+                                        <th style="width: 10%;" class="text-center">Checked</th>
+                                        <th style="width: 15%;" class="text-center">Result</th>
+                                        <th style="width: 35%;">Notes</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="o.checklist_ids" t-as="checklist">
+                                        <td class="text-center"><t t-esc="checklist_index + 1"/></td>
+                                        <td>
+                                            <strong><span t-field="checklist.name"/></strong>
+                                            <div t-if="checklist.description" class="text-muted" style="font-size: 0.9em;">
+                                                <span t-field="checklist.description"/>
+                                            </div>
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-if="checklist.is_checked" style="color: green; font-size: 1.2em;">✓</span>
+                                            <span t-else="" style="color: #ccc;">-</span>
+                                        </td>
+                                        <td class="text-center">
+                                            <span t-if="checklist.result == 'ok'" class="badge" style="background-color: #28a745; color: white;">OK</span>
+                                            <span t-elif="checklist.result == 'warning'" class="badge" style="background-color: #ffc107; color: black;">Needs Attention</span>
+                                            <span t-elif="checklist.result == 'critical'" class="badge" style="background-color: #dc3545; color: white;">Critical</span>
+                                            <span t-elif="checklist.result == 'replaced'" class="badge" style="background-color: #17a2b8; color: white;">Replaced</span>
+                                        </td>
+                                        <td>
+                                            <span t-if="checklist.notes" t-field="checklist.notes"/>
+                                            <span t-else="" class="text-muted" style="font-style: italic;">-</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+
+                        <!-- Service Lines (Parts, Labor, Services) -->
+                        <t t-if="o.service_line_ids">
+                            <h4 class="mt-4">Service Items</h4>
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Type</th>
+                                        <th>Product</th>
+                                        <th>Description</th>
+                                        <th class="text-right">Quantity</th>
+                                        <th class="text-right">Unit Price</th>
+                                        <th class="text-right">Discount</th>
+                                        <th class="text-right">Subtotal</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="o.service_line_ids" t-as="line">
+                                        <td>
+                                            <span t-if="line.line_type == 'labor'" class="badge bg-primary">Labor</span>
+                                            <span t-elif="line.line_type == 'parts'" class="badge bg-warning">Parts</span>
+                                            <span t-else="" class="badge bg-info">Service</span>
+                                        </td>
+                                        <td><span t-field="line.product_id"/></td>
+                                        <td><span t-field="line.name"/></td>
+                                        <td class="text-right"><span t-field="line.quantity"/></td>
+                                        <td class="text-right">
+                                            <span t-field="line.price_unit"
+                                                  t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-if="line.discount"><t t-esc="line.discount"/>%</span>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-field="line.price_subtotal"
+                                                  t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+
+                        <!-- Cost Summary -->
+                        <div class="row mt-4 cost-summary">
+                            <div class="col-6 offset-6">
+                                <table class="table table-sm">
+                                    <tr t-if="o.parts_total">
+                                        <td><strong>Parts Total:</strong></td>
+                                        <td class="text-right">
+                                            <span t-field="o.parts_total"
+                                                  t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                        </td>
+                                    </tr>
+                                    <tr t-if="o.labor_total">
+                                        <td><strong>Labor Total:</strong></td>
+                                        <td class="text-right">
+                                            <span t-field="o.labor_total"
+                                                  t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                        </td>
+                                    </tr>
+                                    <tr t-if="o.service_total">
+                                        <td><strong>Service Total:</strong></td>
+                                        <td class="text-right">
+                                            <span t-field="o.service_total"
+                                                  t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                        </td>
+                                    </tr>
+                                    <tr class="border-top">
+                                        <td><strong>Total Cost:</strong></td>
+                                        <td class="text-right">
+                                            <strong>
+                                                <span t-field="o.total_cost"
+                                                      t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                            </strong>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Customer Notes -->
+                        <t t-if="o.customer_notes">
+                            <div class="row mt-4">
+                                <div class="col-12">
+                                    <strong>Notes for Customer:</strong>
+                                    <div t-field="o.customer_notes"/>
+                                </div>
+                            </div>
+                        </t>
+
+                        <div class="oe_structure"/>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

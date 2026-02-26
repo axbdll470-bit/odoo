@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_loyalty" model="ir.ui.view">
+        <field name="name">sale.order.form.loyalty</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='other_information']" position="inside">
+                <group string="نقاط الولاء" name="loyalty_section">
+                    <field name="loyalty_program_id" invisible="1"/>
+                    <field name="loyalty_points_balance" string="رصيد النقاط (مع العميل)" readonly="1"/>
+                    <field name="loyalty_reward_id" string="استخدم مكافأة (خصم)"
+                           options="{'no_create': True}"
+                           domain="[('reward_type', '=', 'discount_percent'), ('program_id', '=', loyalty_program_id), ('active', '=', True)]"/>
+                    <field name="loyalty_points_used" string="النقاط المستخدمة" readonly="1"/>
+                    <field name="loyalty_redemption_id" readonly="1" invisible="not loyalty_redemption_id"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

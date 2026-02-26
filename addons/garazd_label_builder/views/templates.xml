@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="label_preview" name="Product Label Preview">
+        <div t-att-style="back_style">
+            <div t-att-style="label_style + label.with_context(preview_mode=True)._get_label_related_styles()" name="label_style">
+                <div name="transform_div">
+                <t t-foreach="sections" t-as="section">
+                    <t t-set="value" t-value="section.get_value(label)"/>
+                    <t t-set="section_height" t-value="section.height - section.padding_top - section.padding_bottom"/>
+                    <t t-set="datacode_size_px" t-value="section.height * section.template_id.ratio_px_in_mm"/>
+                    <div t-att-style="'%s%s' % (section.get_html_style(), '' if not editable_section_id else 'opacity: 0.3;' if section.id != editable_section_id else 'border: 1px dashed red; background-color: #FEE;' if env.user.print_label_preview_overlay else '')" name="label_section">
+                        <t t-if="section.widget == 'barcode'" name="widget_barcode">
+                            <div t-if="not value" t-attf-style="width:100%;height:{{ section_height }}mm;background-image:url(/garazd_label_builder/static/img/no-barcode.png);background-size:contain;background-repeat:no-repeat;background-position:center;"/>
+                            <t t-if="section.barcode_symbology not in ['ECC200DataMatrix', 'pdf417']" name="bar_code">
+                                <img t-if="value" t-att-src="'/report/barcode/%s/%s?quiet=0&amp;humanreadable=%d' % (section.barcode_symbology, value, int(section.barcode_is_humanreadable))" style="width:90%;height:100%;"/>
+                            </t>
+                        </t>
+                        <t t-elif="section.widget == 'qr_code'" name="widget_qrcode">
+                            <img t-att-src="'/report/barcode/?barcode_type=QR&amp;value=%s&amp;width=%d&amp;height=%d'%(value, datacode_size_px, datacode_size_px)" t-attf-style="display: block; height: 100%; width: {{ section_height }}mm;"/>
+                        </t>
+                        <t t-elif="section.widget == 'image'" name="widget_image">
+                            <div t-attf-style="width:100%;height:100%;background-image:url({{ section.get_image_url(label) }});background-size:contain;background-repeat:no-repeat;background-position:center;"/>
+                        </t>
+                        <t t-elif="section.type == 'image'" name="static_image">
+                            <div t-attf-style="width:100%;height:100%;background-image:url(/web/image/print.product.label.section/{{ section.id }}/image);background-size:contain;background-repeat:no-repeat;background-position:center;"/>
+                        </t>
+                        <t t-else="" name="common">
+                            <div t-esc="value" style="white-space:normal" t-att-title="value"/>
+                        </t>
+                    </div>
+                </t>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="print_product_label_pdf_template" name="print_pdf_template">
+        <head>
+            <title><t t-out="title"/></title>
+        </head>
+        <body style="margin:auto;">
+            <iframe t-att-src="pdf_url" frameborder="0" scrolling="yes" seamless="seamless" style="display:block; width:100%; height:100vh;"></iframe>
+        </body>
+        <script>
+            printPdf = function (url) {
+                var iframe = this._printIframe;
+                if (!this._printIframe) {
+                    iframe = this._printIframe = document.createElement('iframe');
+                    document.body.appendChild(iframe);
+                    iframe.style.display = 'none';
+                    iframe.onload = function() {
+                        setTimeout(function() {
+                            iframe.focus();
+                            iframe.contentWindow.print();
+                            }, 1);
+                        };
+                    }
+                    iframe.src = url;
+                }
+        printPdf("<t t-out="pdf_url"/>")
+        </script>
+    </template>
+
+</odoo>

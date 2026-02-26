@@ -1,0 +1,19 @@
+# بيئة محلية — لا ترفع على السيرفر
+.env
+.env.local
+*.local
+.cursor/
+
+# بيانات Docker المحلية (إن استخدمت volumes بأسماء أخرى)
+# postgres_data/
+backups/
+*.dump
+
+# نظام
+.DS_Store
+*.swp
+*.swo
+__pycache__/
+*.pyc
+.idea/
+.vscode/settings.json.local

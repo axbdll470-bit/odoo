@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Priority Flag Field Widget Template -->
+    <t t-name="egypos_car_services.PriorityFlagField">
+        <div class="o_priority_flag_wrapper position-relative d-inline-block">
+            
+            <!-- Flag Button -->
+            <button type="button"
+                    t-attf-class="o_priority_flag_btn btn btn-link p-0 {{ props.readonly ? '' : 'o--clickable' }}"
+                    t-on-click="toggleDropdown"
+                    t-att-disabled="props.readonly"
+                    t-att-title="currentPriority.label">
+                <i t-attf-class="fa {{ currentPriority.icon }} o_priority_flag_icon"
+                   t-att-style="`color: ${currentPriority.color};`"/>
+            </button>
+
+            <!-- Dropdown Menu -->
+            <div t-if="state.showDropdown and !props.readonly" 
+                 class="o_priority_flag_dropdown">
+                <t t-foreach="priorities" t-as="priority" t-key="priority.value">
+                    <button type="button"
+                            t-attf-class="o_priority_flag_option {{ isSelected(priority) ? 'o--selected' : '' }}"
+                            t-on-click="(ev) => this.selectPriority(priority, ev)">
+                        <i t-attf-class="fa {{ priority.icon }} o_priority_option_icon"
+                           t-att-style="`color: ${priority.color};`"/>
+                        <span class="o_priority_option_label">
+                            <t t-esc="priority.label"/>
+                        </span>
+                        <i t-if="isSelected(priority)" class="fa fa-check o_priority_check"/>
+                    </button>
+                </t>
+            </div>
+        </div>
+    </t>
+
+</templates>

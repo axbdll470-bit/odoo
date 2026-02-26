@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- طباعة الفاتورة العادية: إظهار نقاط الولاء (كلي، مستخدم، متبقي) -->
+    <template id="report_invoice_document_loyalty" inherit_id="account.report_invoice_document">
+        <xpath expr="//div[@id='informations']" position="after">
+            <div id="loyalty_points_section" class="row mb-3" t-if="o.move_type in ('out_invoice', 'out_refund', 'out_receipt') and (o.loyalty_points_total_earned or o.loyalty_points_total_used or o.loyalty_points_balance)">
+                <div class="col-12">
+                    <table class="table table-sm table-bordered" style="max-width: 400px;">
+                        <thead>
+                            <tr style="background-color: #f0f0f0;">
+                                <th colspan="2">نقاط الولاء / Loyalty Points</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>الكلي (المكتسب)</strong></td>
+                                <td class="text-end"><span t-esc="'%.0f' % o.loyalty_points_total_earned"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>المستخدم</strong></td>
+                                <td class="text-end"><span t-esc="'%.0f' % o.loyalty_points_total_used"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>المتبقي (الرصيد)</strong></td>
+                                <td class="text-end"><span t-esc="'%.0f' % o.loyalty_points_balance"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

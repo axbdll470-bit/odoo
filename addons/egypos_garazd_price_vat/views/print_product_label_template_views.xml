@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="print_product_label_template_view_form_inherit_vat_price" model="ir.ui.view">
+        <field name="name">print.product.label.template.view.form.inherit.vat.price</field>
+        <field name="model">print.product.label.template</field>
+        <field name="inherit_id" ref="garazd_label_builder.print_product_label_template_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='main_section_ids']/list" position="attributes">
+                <attribute name="decoration-danger">widget=='price' or type in ['promo_price', 'price_with_vat']</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="print_product_label_section_view_tree_inherit_vat_price" model="ir.ui.view">
+        <field name="name">print.product.label.section.view.list.inherit.vat.price</field>
+        <field name="model">print.product.label.section</field>
+        <field name="inherit_id" ref="garazd_label_builder.print_product_label_section_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="decoration-danger">type in ['promo_price', 'price_with_vat']</attribute>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

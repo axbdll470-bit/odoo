@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- عرض الفاتورة: إظهار نقاط الولاء (كلي، مستخدم، متبقي) -->
+    <record id="view_account_move_form_loyalty" model="ir.ui.view">
+        <field name="name">account.move.form.loyalty</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='other_info']" position="inside">
+                <group string="نقاط الولاء" invisible="move_type not in ('out_invoice', 'out_refund', 'out_receipt')">
+                    <field name="loyalty_points_total_earned" string="الكلي (المكتسب)" readonly="1"/>
+                    <field name="loyalty_points_total_used" string="المستخدم" readonly="1"/>
+                    <field name="loyalty_points_balance" string="المتبقي (الرصيد)" readonly="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

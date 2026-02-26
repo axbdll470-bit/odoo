@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Service Checklist Form View (for standalone editing if needed) -->
+    <record id="service_checklist_view_form" model="ir.ui.view">
+        <field name="name">service.checklist.form</field>
+        <field name="model">service.checklist</field>
+        <field name="arch" type="xml">
+            <form string="Checklist Item">
+                <group>
+                    <field name="name"/>
+                    <field name="is_checked" widget="boolean_toggle"/>
+                    <field name="result"/>
+                </group>
+                <group>
+                    <field name="description" placeholder="Item description..."/>
+                    <field name="notes" placeholder="Additional notes..."/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+</odoo>

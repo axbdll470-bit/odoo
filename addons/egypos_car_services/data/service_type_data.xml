@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Service Types -->
+        <record id="service_type_oil_change" model="car.service.type">
+            <field name="name">Oil Change</field>
+            <field name="code">OIL_CHANGE</field>
+            <field name="sequence">10</field>
+            <field name="description">Regular oil and filter change service</field>
+            <field name="default_labor_cost">50.00</field>
+        </record>
+
+        <record id="service_type_general_maintenance" model="car.service.type">
+            <field name="name">General Maintenance</field>
+            <field name="code">GENERAL_MAINT</field>
+            <field name="sequence">20</field>
+            <field name="description">Regular maintenance check and service</field>
+            <field name="default_labor_cost">100.00</field>
+        </record>
+
+        <record id="service_type_brake_service" model="car.service.type">
+            <field name="name">Brake Service</field>
+            <field name="code">BRAKE_SRV</field>
+            <field name="sequence">30</field>
+            <field name="description">Brake inspection and repair</field>
+            <field name="default_labor_cost">150.00</field>
+        </record>
+
+        <record id="service_type_tire_rotation" model="car.service.type">
+            <field name="name">Tire Rotation</field>
+            <field name="code">TIRE_ROT</field>
+            <field name="sequence">40</field>
+            <field name="description">Tire rotation and balance</field>
+            <field name="default_labor_cost">40.00</field>
+        </record>
+
+        <record id="service_type_ac_service" model="car.service.type">
+            <field name="name">A/C Service</field>
+            <field name="code">AC_SRV</field>
+            <field name="sequence">50</field>
+            <field name="description">Air conditioning service and recharge</field>
+            <field name="default_labor_cost">120.00</field>
+        </record>
+
+        <record id="service_type_engine_tune" model="car.service.type">
+            <field name="name">Engine Tune-up</field>
+            <field name="code">ENGINE_TUNE</field>
+            <field name="sequence">60</field>
+            <field name="description">Complete engine tune-up service</field>
+            <field name="default_labor_cost">200.00</field>
+        </record>
+
+        <record id="service_type_transmission" model="car.service.type">
+            <field name="name">Transmission Service</field>
+            <field name="code">TRANS_SRV</field>
+            <field name="sequence">70</field>
+            <field name="description">Transmission fluid change and inspection</field>
+            <field name="default_labor_cost">180.00</field>
+        </record>
+
+        <record id="service_type_diagnosis" model="car.service.type">
+            <field name="name">Diagnosis</field>
+            <field name="code">DIAGNOSIS</field>
+            <field name="sequence">80</field>
+            <field name="description">Computer diagnosis and troubleshooting</field>
+            <field name="default_labor_cost">80.00</field>
+        </record>
+
+        <record id="service_type_battery_service" model="car.service.type">
+            <field name="name">Battery Service</field>
+            <field name="code">BATTERY_SRV</field>
+            <field name="sequence">90</field>
+            <field name="description">Battery testing and replacement</field>
+            <field name="default_labor_cost">30.00</field>
+        </record>
+
+        <!-- Service Sequence -->
+        <record id="sequence_car_service" model="ir.sequence">
+            <field name="name">Car Service</field>
+            <field name="code">car.service</field>
+            <field name="prefix">SRV</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Default Checklist Templates -->
+        <record id="checklist_template_general" model="service.checklist.template">
+            <field name="name">General Inspection Checklist</field>
+            <field name="description">Standard checklist for general maintenance</field>
+        </record>
+
+        <record id="checklist_template_general_line_1" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_general"/>
+            <field name="sequence">10</field>
+            <field name="name">Check Engine Oil Level</field>
+            <field name="category">engine</field>
+        </record>
+
+        <record id="checklist_template_general_line_2" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_general"/>
+            <field name="sequence">20</field>
+            <field name="name">Check Brake Fluid Level</field>
+            <field name="category">brakes</field>
+        </record>
+
+        <record id="checklist_template_general_line_3" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_general"/>
+            <field name="sequence">30</field>
+            <field name="name">Check Coolant Level</field>
+            <field name="category">fluids</field>
+        </record>
+
+        <record id="checklist_template_general_line_4" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_general"/>
+            <field name="sequence">40</field>
+            <field name="name">Inspect Tire Pressure and Condition</field>
+            <field name="category">tires</field>
+        </record>
+
+        <record id="checklist_template_general_line_5" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_general"/>
+            <field name="sequence">50</field>
+            <field name="name">Check Battery Terminals</field>
+            <field name="category">electrical</field>
+        </record>
+
+        <record id="checklist_template_general_line_6" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_general"/>
+            <field name="sequence">60</field>
+            <field name="name">Inspect Brake Pads</field>
+            <field name="category">brakes</field>
+        </record>
+
+        <record id="checklist_template_general_line_7" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_general"/>
+            <field name="sequence">70</field>
+            <field name="name">Check Air Filter</field>
+            <field name="category">engine</field>
+        </record>
+
+        <record id="checklist_template_general_line_8" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_general"/>
+            <field name="sequence">80</field>
+            <field name="name">Inspect Wiper Blades</field>
+            <field name="category">safety</field>
+        </record>
+
+        <record id="checklist_template_general_line_9" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_general"/>
+            <field name="sequence">90</field>
+            <field name="name">Check All Lights</field>
+            <field name="category">electrical</field>
+        </record>
+
+        <record id="checklist_template_general_line_10" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_general"/>
+            <field name="sequence">100</field>
+            <field name="name">Test Drive</field>
+            <field name="category">other</field>
+        </record>
+
+        <!-- Service Labor Product -->
+        <record id="product_car_service_labor" model="product.product">
+            <field name="name">Car Service Labor</field>
+            <field name="type">service</field>
+            <field name="list_price">0.00</field>
+        </record>
+
+    </data>
+</odoo>

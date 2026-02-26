@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- General Service Checklist Template -->
+        <record id="checklist_template_general" model="service.checklist.template">
+            <field name="name">General Service Checklist</field>
+            <field name="description">Standard checklist for general vehicle service and inspection</field>
+        </record>
+
+        <!-- General Service Checklist Items -->
+        <record id="checklist_item_general_1" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_general"/>
+            <field name="sequence">10</field>
+            <field name="name">Check engine oil level and condition</field>
+            <field name="category_id" ref="service_checklist_category_engine"/>
+            <field name="description">Inspect oil level using dipstick and check for contamination</field>
+        </record>
+
+        <record id="checklist_item_general_2" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_general"/>
+            <field name="sequence">20</field>
+            <field name="name">Inspect brake fluid level</field>
+            <field name="category_id" ref="service_checklist_category_brakes"/>
+            <field name="description">Check brake fluid reservoir and verify fluid is at proper level</field>
+        </record>
+
+        <record id="checklist_item_general_3" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_general"/>
+            <field name="sequence">30</field>
+            <field name="name">Check tire pressure (all tires including spare)</field>
+            <field name="category_id" ref="service_checklist_category_tires"/>
+            <field name="description">Verify all tires are inflated to manufacturer specifications</field>
+        </record>
+
+        <record id="checklist_item_general_4" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_general"/>
+            <field name="sequence">40</field>
+            <field name="name">Inspect tire tread depth</field>
+            <field name="category_id" ref="service_checklist_category_tires"/>
+            <field name="description">Check tire tread wear and measure depth</field>
+        </record>
+
+        <record id="checklist_item_general_5" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_general"/>
+            <field name="sequence">50</field>
+            <field name="name">Test all exterior lights</field>
+            <field name="category_id" ref="service_checklist_category_electrical"/>
+            <field name="description">Verify headlights, brake lights, turn signals, and hazard lights are working</field>
+        </record>
+
+        <record id="checklist_item_general_6" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_general"/>
+            <field name="sequence">60</field>
+            <field name="name">Inspect windshield wipers</field>
+            <field name="category_id" ref="service_checklist_category_safety"/>
+            <field name="description">Check wiper blade condition and washer fluid level</field>
+        </record>
+
+        <record id="checklist_item_general_7" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_general"/>
+            <field name="sequence">70</field>
+            <field name="name">Check battery condition</field>
+            <field name="category_id" ref="service_checklist_category_electrical"/>
+            <field name="description">Test battery voltage and inspect terminals for corrosion</field>
+        </record>
+
+        <record id="checklist_item_general_8" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_general"/>
+            <field name="sequence">80</field>
+            <field name="name">Inspect air filter</field>
+            <field name="category_id" ref="service_checklist_category_engine"/>
+            <field name="description">Remove and inspect air filter for dirt and damage</field>
+        </record>
+
+        <!-- Oil Change Checklist Template -->
+        <record id="checklist_template_oil_change" model="service.checklist.template">
+            <field name="name">Oil Change Service Checklist</field>
+            <field name="description">Checklist specifically for oil change services</field>
+        </record>
+
+        <record id="checklist_item_oil_1" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_oil_change"/>
+            <field name="sequence">10</field>
+            <field name="name">Drain old engine oil completely</field>
+            <field name="category_id" ref="service_checklist_category_engine"/>
+            <field name="description">Remove drain plug and allow oil to drain fully</field>
+        </record>
+
+        <record id="checklist_item_oil_2" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_oil_change"/>
+            <field name="sequence">20</field>
+            <field name="name">Replace oil drain plug washer</field>
+            <field name="category_id" ref="service_checklist_category_engine"/>
+            <field name="description">Install new crush washer on drain plug</field>
+        </record>
+
+        <record id="checklist_item_oil_3" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_oil_change"/>
+            <field name="sequence">30</field>
+            <field name="name">Replace oil filter</field>
+            <field name="category_id" ref="service_checklist_category_engine"/>
+            <field name="description">Remove old filter and install new filter with proper torque</field>
+        </record>
+
+        <record id="checklist_item_oil_4" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_oil_change"/>
+            <field name="sequence">40</field>
+            <field name="name">Fill engine with correct oil type and quantity</field>
+            <field name="category_id" ref="service_checklist_category_engine"/>
+            <field name="description">Add manufacturer-specified oil to proper level</field>
+        </record>
+
+        <record id="checklist_item_oil_5" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_oil_change"/>
+            <field name="sequence">50</field>
+            <field name="name">Start engine and check for leaks</field>
+            <field name="category_id" ref="service_checklist_category_engine"/>
+            <field name="description">Run engine and inspect drain plug and filter for leaks</field>
+        </record>
+
+        <record id="checklist_item_oil_6" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_oil_change"/>
+            <field name="sequence">60</field>
+            <field name="name">Recheck oil level after running</field>
+            <field name="category_id" ref="service_checklist_category_engine"/>
+            <field name="description">Verify oil level with dipstick after engine has run</field>
+        </record>
+
+        <record id="checklist_item_oil_7" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_oil_change"/>
+            <field name="sequence">70</field>
+            <field name="name">Reset oil change reminder</field>
+            <field name="category_id" ref="service_checklist_category_electrical"/>
+            <field name="description">Reset maintenance reminder light if applicable</field>
+        </record>
+
+        <!-- Brake Service Checklist Template -->
+        <record id="checklist_template_brake_service" model="service.checklist.template">
+            <field name="name">Brake System Service Checklist</field>
+            <field name="description">Comprehensive brake inspection and service checklist</field>
+        </record>
+
+        <record id="checklist_item_brake_1" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_brake_service"/>
+            <field name="sequence">10</field>
+            <field name="name">Measure brake pad thickness (front)</field>
+            <field name="category_id" ref="service_checklist_category_brakes"/>
+            <field name="description">Check front brake pad wear - minimum 3mm required</field>
+        </record>
+
+        <record id="checklist_item_brake_2" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_brake_service"/>
+            <field name="sequence">20</field>
+            <field name="name">Measure brake pad thickness (rear)</field>
+            <field name="category_id" ref="service_checklist_category_brakes"/>
+            <field name="description">Check rear brake pad wear - minimum 3mm required</field>
+        </record>
+
+        <record id="checklist_item_brake_3" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_brake_service"/>
+            <field name="sequence">30</field>
+            <field name="name">Inspect brake rotors/discs</field>
+            <field name="category_id" ref="service_checklist_category_brakes"/>
+            <field name="description">Check for grooves, scoring, or excessive wear on rotors</field>
+        </record>
+
+        <record id="checklist_item_brake_4" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_brake_service"/>
+            <field name="sequence">40</field>
+            <field name="name">Check brake fluid condition</field>
+            <field name="category_id" ref="service_checklist_category_brakes"/>
+            <field name="description">Test brake fluid for moisture and contamination</field>
+        </record>
+
+        <record id="checklist_item_brake_5" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_brake_service"/>
+            <field name="sequence">50</field>
+            <field name="name">Inspect brake lines and hoses</field>
+            <field name="category_id" ref="service_checklist_category_brakes"/>
+            <field name="description">Check for leaks, cracks, or damage to brake lines</field>
+        </record>
+
+        <record id="checklist_item_brake_6" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_brake_service"/>
+            <field name="sequence">60</field>
+            <field name="name">Test brake pedal feel</field>
+            <field name="category_id" ref="service_checklist_category_brakes"/>
+            <field name="description">Verify firm pedal with no sponginess</field>
+        </record>
+
+        <record id="checklist_item_brake_7" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_brake_service"/>
+            <field name="sequence">70</field>
+            <field name="name">Check parking brake operation</field>
+            <field name="category_id" ref="service_checklist_category_brakes"/>
+            <field name="description">Test parking brake holds vehicle on incline</field>
+        </record>
+
+        <!-- Major Service Checklist Template -->
+        <record id="checklist_template_major_service" model="service.checklist.template">
+            <field name="name">Major Service (20,000 KM) Checklist</field>
+            <field name="description">Comprehensive checklist for major service intervals</field>
+        </record>
+
+        <record id="checklist_item_major_1" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_major_service"/>
+            <field name="sequence">10</field>
+            <field name="name">Complete oil and filter change</field>
+            <field name="category_id" ref="service_checklist_category_engine"/>
+            <field name="description">Replace engine oil and oil filter</field>
+        </record>
+
+        <record id="checklist_item_major_2" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_major_service"/>
+            <field name="sequence">20</field>
+            <field name="name">Replace air filter</field>
+            <field name="category_id" ref="service_checklist_category_engine"/>
+            <field name="description">Install new engine air filter</field>
+        </record>
+
+        <record id="checklist_item_major_3" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_major_service"/>
+            <field name="sequence">30</field>
+            <field name="name">Replace cabin air filter</field>
+            <field name="category_id" ref="service_checklist_category_body"/>
+            <field name="description">Install new cabin/pollen filter</field>
+        </record>
+
+        <record id="checklist_item_major_4" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_major_service"/>
+            <field name="sequence">40</field>
+            <field name="name">Rotate tires</field>
+            <field name="category_id" ref="service_checklist_category_tires"/>
+            <field name="description">Rotate tires according to manufacturer pattern</field>
+        </record>
+
+        <record id="checklist_item_major_5" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_major_service"/>
+            <field name="sequence">50</field>
+            <field name="name">Complete brake inspection</field>
+            <field name="category_id" ref="service_checklist_category_brakes"/>
+            <field name="description">Inspect pads, rotors, fluid, and system operation</field>
+        </record>
+
+        <record id="checklist_item_major_6" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_major_service"/>
+            <field name="sequence">60</field>
+            <field name="name">Check coolant level and condition</field>
+            <field name="category_id" ref="service_checklist_category_fluids"/>
+            <field name="description">Test coolant strength and inspect for contamination</field>
+        </record>
+
+        <record id="checklist_item_major_7" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_major_service"/>
+            <field name="sequence">70</field>
+            <field name="name">Inspect serpentine belt</field>
+            <field name="category_id" ref="service_checklist_category_engine"/>
+            <field name="description">Check belt for cracks, fraying, or excessive wear</field>
+        </record>
+
+        <record id="checklist_item_major_8" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_major_service"/>
+            <field name="sequence">80</field>
+            <field name="name">Check transmission fluid level</field>
+            <field name="category_id" ref="service_checklist_category_fluids"/>
+            <field name="description">Verify transmission fluid at proper level</field>
+        </record>
+
+        <record id="checklist_item_major_9" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_major_service"/>
+            <field name="sequence">90</field>
+            <field name="name">Inspect suspension components</field>
+            <field name="category_id" ref="service_checklist_category_suspension"/>
+            <field name="description">Check shocks, struts, and suspension bushings</field>
+        </record>
+
+        <record id="checklist_item_major_10" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_major_service"/>
+            <field name="sequence">100</field>
+            <field name="name">Test all electrical systems</field>
+            <field name="category_id" ref="service_checklist_category_electrical"/>
+            <field name="description">Verify lights, horn, wipers, AC, and other electrical components</field>
+        </record>
+
+        <!-- Pre-Delivery Inspection Checklist -->
+        <record id="checklist_template_pdi" model="service.checklist.template">
+            <field name="name">Pre-Delivery Inspection (PDI)</field>
+            <field name="description">New vehicle pre-delivery inspection checklist</field>
+        </record>
+
+        <record id="checklist_item_pdi_1" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_pdi"/>
+            <field name="sequence">10</field>
+            <field name="name">Exterior body inspection for damage</field>
+            <field name="category_id" ref="service_checklist_category_body"/>
+            <field name="description">Check all panels, paint, and glass for defects</field>
+        </record>
+
+        <record id="checklist_item_pdi_2" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_pdi"/>
+            <field name="sequence">20</field>
+            <field name="name">Interior inspection</field>
+            <field name="category_id" ref="service_checklist_category_body"/>
+            <field name="description">Check seats, dashboard, carpet, and trim for defects</field>
+        </record>
+
+        <record id="checklist_item_pdi_3" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_pdi"/>
+            <field name="sequence">30</field>
+            <field name="name">Test all electrical features</field>
+            <field name="category_id" ref="service_checklist_category_electrical"/>
+            <field name="description">Windows, locks, mirrors, lights, infotainment, AC</field>
+        </record>
+
+        <record id="checklist_item_pdi_4" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_pdi"/>
+            <field name="sequence">40</field>
+            <field name="name">Verify fluid levels</field>
+            <field name="category_id" ref="service_checklist_category_fluids"/>
+            <field name="description">Check oil, coolant, brake fluid, washer fluid</field>
+        </record>
+
+        <record id="checklist_item_pdi_5" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_pdi"/>
+            <field name="sequence">50</field>
+            <field name="name">Road test vehicle</field>
+            <field name="category_id" ref="service_checklist_category_safety"/>
+            <field name="description">Test drive to verify engine, transmission, brakes, steering</field>
+        </record>
+
+        <record id="checklist_item_pdi_6" model="service.checklist.template.line">
+            <field name="template_id" ref="checklist_template_pdi"/>
+            <field name="sequence">60</field>
+            <field name="name">Clean and detail vehicle</field>
+            <field name="category_id" ref="service_checklist_category_body"/>
+            <field name="description">Wash exterior and clean interior</field>
+        </record>
+
+    </data>
+</odoo>

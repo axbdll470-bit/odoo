@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_base_document_layout_inherit_header_footer_images" model="ir.ui.view">
+            <field name="name">base.document.layout.header.footer.images</field>
+            <field name="model">base.document.layout</field>
+            <field name="inherit_id" ref="web.view_base_document_layout"/>
+            <field name="arch" type="xml">
+                <field name="report_header" position="after">
+                    <field name="show_zatca_qr_header"/>
+                    <field name="use_report_header_image"/>
+                    <field name="report_header_image"
+                           widget="image"
+                           class="mb-4"
+                           invisible="not use_report_header_image"/>
+                </field>
+                <field name="report_footer" position="after">
+                    <field name="use_report_footer_image"/>
+                    <field name="report_footer_image"
+                           widget="image"
+                           class="mb-4"
+                           invisible="not use_report_footer_image"/>
+                </field>
+            </field>
+        </record>
+    </data>
+</odoo>

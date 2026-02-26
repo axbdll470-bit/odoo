@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Plate Color Field Widget Template -->
+    <t t-name="egypos_car_services.PlateColorField">
+        <div class="o_plate_color_field_wrapper">
+            <!-- Label with required indicator (only in edit mode) -->
+            <div class="o_plate_color_label" t-if="!props.readonly">
+                <span class="o_form_label">
+                    <i class="fa fa-palette me-1" style="color: #6c757d;"/>
+                    Plate Color
+                </span>
+                <span class="text-danger" style="font-weight: bold; margin-left: 4px;" t-if="this.isRequired">*</span>
+            </div>
+
+            <div class="o_plate_color_field" t-att-class="{
+                'o_readonly': props.readonly,
+                'o_required_modifier': this.isRequired,
+                'o_field_empty': !this.value and this.isRequired
+            }">
+                <!-- Display selected color when readonly or in compact mode -->
+                <div class="o_plate_color_selected" t-if="props.readonly and this.selectedOption"
+                     t-att-aria-label="this.selectedOption.label">
+                    <span class="o_plate_color_preview"
+                          aria-hidden="true"
+                          t-att-style="`--plate-color: ${this.selectedOption.color};`">
+                        <span class="o_plate_color_fill"/>
+                    </span>
+                </div>
+
+                <!-- Show "Not selected" when readonly and no value -->
+                <div class="o_plate_color_selected" t-if="props.readonly and !this.selectedOption">
+                    <i class="fa fa-exclamation-circle text-warning me-1"/>
+                    <span class="text-muted">Not selected</span>
+                </div>
+
+                <!-- Interactive color selector when not readonly -->
+                <div class="o_plate_color_selector" t-if="!props.readonly">
+                    <t t-foreach="this.colorOptions" t-as="option" t-key="option.value">
+                        <div class="o_color_option"
+                             t-att-class="this.isSelected(option.value) ? 'o_selected' : ''"
+                             t-att-style="`--plate-color: ${option.color};`"
+                             t-on-click="() => this.onColorSelect(option.value)"
+                             t-att-title="option.label"
+                             role="button"
+                             t-att-aria-pressed="this.isSelected(option.value)"
+                             t-att-aria-label="option.label">
+                            <span class="o_plate_color_preview" aria-hidden="true">
+                                <span class="o_plate_color_fill"/>
+                            </span>
+                        </div>
+                    </t>
+                </div>
+
+                <!-- Hint message when required but empty -->
+                <div class="o_plate_color_hint" t-if="!props.readonly and this.isRequired and !this.value">
+                    <i class="fa fa-info-circle me-1"/>
+                    <small>Please select a plate color to continue</small>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

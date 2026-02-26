@@ -1,0 +1,500 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Standalone Car Service Invoice Report -->
+    <template id="report_car_service_invoice_wrapper">
+        <t t-set="lang" t-value="docs and (docs[0].partner_id.lang or docs[0].partner_id.commercial_partner_id.lang or env.user.lang)"/>
+        <t t-call="egypos_car_services.report_car_service_invoice" t-lang="lang"/>
+    </template>
+
+    <template id="report_car_service_invoice">
+        <t t-set="lang" t-value="docs and (docs[0].partner_id.lang or docs[0].partner_id.commercial_partner_id.lang or env.user.lang)"/>
+        <t t-call="web.html_container" t-lang="lang">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="lang" t-value="o.partner_id.lang or o.partner_id.commercial_partner_id.lang or o.env.user.lang"/>
+                <t t-set="is_rtl" t-value="(lang or '').split('_')[0] in ['ar', 'fa', 'he', 'ur']"/>
+                <t t-call="web.external_layout" t-lang="lang">
+                    <t t-set="o" t-value="o.with_context(lang=lang)"/>
+                    <t t-set="forced_vat" t-value="o.fiscal_position_id.foreign_vat"/>
+                    <t t-set="use_zatca_tables" t-value="o._fields.get('l10n_sa_qr_code_str') and o.company_id.country_id.code == 'SA'"/>
+
+                    <div t-attf-class="page #{'o_report_rtl' if is_rtl else 'o_report_ltr'}"
+                         t-att-dir="'rtl' if is_rtl else 'ltr'">
+                        <style>
+                            /* Prevent page breaks inside elements - PDF specific */
+                            .o_main_table tr {
+                                page-break-inside: avoid !important;
+                                page-break-after: auto !important;
+                            }
+                            .o_main_table thead {
+                                display: table-header-group !important;
+                            }
+                            .o_main_table tbody {
+                                page-break-inside: auto !important;
+                            }
+                            /* Keep info boxes together */
+                            .alert, .vehicle-info-box, .info-section {
+                                page-break-inside: avoid !important;
+                            }
+                            /* Keep totals section together */
+                            .totals-wrapper {
+                                page-break-inside: avoid !important;
+                                margin-top: 20px;
+                            }
+                            /* Prevent orphaned headers */
+                            .o_main_table thead tr {
+                                page-break-after: avoid !important;
+                            }
+                            /* Prevent table from breaking right after header */
+                            .invoice-lines-wrapper {
+                                page-break-inside: avoid !important;
+                            }
+                            /* For very long tables, at least keep header with first 3 rows */
+                            .o_main_table tbody tr:nth-child(-n+3) {
+                                page-break-before: avoid !important;
+                            }
+                            /* Keep warranty notice together */
+                            .warranty-notice {
+                                page-break-inside: avoid !important;
+                            }
+                            /* Service notes */
+                            .service-notes {
+                                page-break-inside: avoid !important;
+                            }
+                            /* Keep document header sections together */
+                            .section-wrapper {
+                                page-break-inside: avoid !important;
+                                margin-bottom: 15px;
+                            }
+                            h2 {
+                                page-break-after: avoid !important;
+                            }
+                            .vehicle-card {
+                                border: 1px solid #e6e6e6;
+                                border-radius: 8px;
+                                overflow: hidden;
+                                background: #ffffff;
+                                box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+                            }
+                            .vehicle-card-header {
+                                background: <t t-esc="o.company_id.primary_color or '#dc3545'"/>;
+                                color: #ffffff;
+                                padding: 10px 14px;
+                                font-weight: bold;
+                                letter-spacing: 0.3px;
+                            }
+                            .vehicle-card-body {
+                                padding: 12px 14px;
+                            }
+                            .vehicle-card-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                font-size: 0.95em;
+                            }
+                            .vehicle-card-table th {
+                                width: 28%;
+                                text-align: left;
+                                padding: 6px 8px;
+                                color: #6c757d;
+                                font-weight: 600;
+                                vertical-align: top;
+                            }
+                            .vehicle-card-table td {
+                                padding: 6px 8px;
+                                vertical-align: top;
+                            }
+                            .page.o_report_ltr .vehicle-card-table th,
+                            .page.o_report_ltr .vehicle-card-table td {
+                                text-align: left;
+                            }
+                            .page.o_report_rtl .vehicle-card-table th,
+                            .page.o_report_rtl .vehicle-card-table td {
+                                text-align: right;
+                            }
+                            .vehicle-meta {
+                                border-top: 1px dashed #e6e6e6;
+                                margin-top: 10px;
+                                padding-top: 8px;
+                                font-size: 0.95em;
+                            }
+                        </style>
+                        <div class="oe_structure"/>
+
+
+
+                        <!-- Document Title and Info -->
+                        <div class="section-wrapper">
+                            <h2 class="mt-4">
+                                <span t-if="o.move_type == 'out_invoice' and o.state == 'posted'">Car Service Invoice</span>
+                                <span t-elif="o.move_type == 'out_invoice' and o.state == 'draft'">Draft Invoice</span>
+                                <span t-elif="o.move_type == 'out_invoice' and o.state == 'cancel'">Cancelled Invoice</span>
+                                <span t-elif="o.move_type == 'out_refund'">Credit Note</span>
+                                <span t-field="o.name"/>
+                            </h2>
+                        </div>
+
+<!--                            &lt;!&ndash; Invoice Information &ndash;&gt;-->
+<!--                            <div class="row mt-4 mb-4">-->
+<!--                                <div class="col-3" t-if="o.invoice_date">-->
+<!--                                    <strong>Invoice Date:</strong>-->
+<!--                                    <p class="m-0" t-field="o.invoice_date"/>-->
+<!--                                </div>-->
+<!--                                <div class="col-3" t-if="o.invoice_date_due and o.move_type == 'out_invoice' and o.state == 'posted'">-->
+<!--                                    <strong>Due Date:</strong>-->
+<!--                                    <p class="m-0" t-field="o.invoice_date_due"/>-->
+<!--                                </div>-->
+<!--                                <div class="col-3" t-if="o.invoice_origin">-->
+<!--                                    <strong>Source:</strong>-->
+<!--                                    <p class="m-0" t-field="o.invoice_origin"/>-->
+<!--                                </div>-->
+<!--                                <div class="col-3" t-if="o.ref">-->
+<!--                                    <strong>Reference:</strong>-->
+<!--                                    <p class="m-0" t-field="o.ref"/>-->
+<!--                                </div>-->
+<!--                            </div>-->
+
+<!--                            &lt;!&ndash; Customer Address &ndash;&gt;-->
+<!--                            <div class="row mt-3 mb-3">-->
+<!--                                <div class="col-6">-->
+<!--                                    <strong>Invoice Address:</strong>-->
+<!--                                    <div t-field="o.partner_id"-->
+<!--                                         t-options='{"widget": "contact", "fields": ["address", "name", "phone", "email"], "no_marker": True}'/>-->
+<!--                                    <div t-if="o.partner_id.vat" class="mt-2">-->
+<!--                                        <strong>VAT:</strong> <span t-field="o.partner_id.vat"/>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                                <div class="col-6" t-if="o.partner_shipping_id and o.partner_shipping_id != o.partner_id">-->
+<!--                                    <strong>Delivery Address:</strong>-->
+<!--                                    <div t-field="o.partner_shipping_id"-->
+<!--                                         t-options='{"widget": "contact", "fields": ["address", "name", "phone"], "no_marker": True}'/>-->
+<!--                                </div>-->
+<!--                            </div>-->
+
+
+                        <!-- Vehicle Information Box -->
+                        <t t-if="o.service_id and o.vehicle_id">
+                            <div class="vehicle-card mb-3">
+                                <div class="vehicle-card-header">
+                                    <i class="fa fa-car"/> <span t-translation="on">Vehicle Information</span>
+                                </div>
+                                <div class="vehicle-card-body">
+                                    <table class="vehicle-card-table">
+                                        <tr>
+                                            <th>Car Owner</th>
+                                            <td><span t-field="o.service_id.partner_id"/></td>
+                                            <th>Phone</th>
+                                            <td>
+                                                <span class="o_force_ltr"
+                                                      style="display:inline-block; direction:ltr; unicode-bidi:embed;"
+                                                      t-field="o.service_id.partner_phone"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th>Plate Number</th>
+                                            <td><span t-field="o.vehicle_id.plate_number"/></td>
+                                            <th>VIN</th>
+                                            <td><span t-field="o.vehicle_id.chassis_number"/></td>
+                                        </tr>
+                                        <tr>
+                                            <th>Brand / Model</th>
+                                            <td>
+                                                <t t-set="brand_name" t-value="(o.vehicle_id.brand_id.name or '').strip()"/>
+                                                <t t-set="model_name" t-value="(o.vehicle_id.model_id.name or '').strip()"/>
+                                                <t t-set="model_clean" t-value="model_name"/>
+                                                <t t-if="brand_name and model_name and model_name.lower().startswith(brand_name.lower())">
+                                                    <t t-set="model_clean" t-value="model_name[len(brand_name):].strip().lstrip('-/ ')"/>
+                                                </t>
+                                                <t t-if="brand_name and model_clean">
+                                                    <t t-esc="brand_name"/> <t t-esc="model_clean"/>
+                                                </t>
+                                                <t t-elif="brand_name">
+                                                    <t t-esc="brand_name"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-esc="model_name"/>
+                                                </t>
+                                            </td>
+                                            <th>Year</th>
+                                            <td><span t-esc="o.vehicle_id.year"/></td>
+                                        </tr>
+                                        <tr>
+                                            <th>Odometer</th>
+                                            <td><span t-field="o.service_id.odometer_reading" t-options='{"widget": "float", "precision": 0}'/> km</td>
+                                            <th>Filter Number</th>
+                                            <td><span t-field="o.vehicle_id.Filter_Number"/></td>
+                                        </tr>
+                                        <tr>
+                                            <th>Oil Liter</th>
+                                            <td><span t-field="o.vehicle_id.oil_liter"/></td>
+                                            <th>Cylinder</th>
+                                            <td><span t-field="o.vehicle_id.cylinder"/></td>
+                                        </tr>
+                                    </table>
+
+                                    <div class="vehicle-meta">
+                                        <table class="vehicle-card-table">
+                                            <tr>
+                                                <th>Service Reference</th>
+                                                <td><span t-field="o.service_id.name"/></td>
+                                                <th>Service Date</th>
+                                                <td><span t-field="o.service_id.service_date"/></td>
+                                            </tr>
+                                        </table>
+                                    </div>
+
+                                    <t t-if="o.service_id.diagnosed_issue">
+                                        <div class="vehicle-meta">
+                                            <table class="vehicle-card-table">
+                                                <tr t-if="o.service_id.diagnosed_issue">
+                                                    <th>Diagnosis</th>
+                                                    <td colspan="3"><span t-field="o.service_id.diagnosed_issue"/></td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </t>
+
+                        <!-- Invoice Lines -->
+                        <div class="invoice-lines-wrapper">
+                            <t t-set="display_discount" t-value="any(line.discount for line in o.invoice_line_ids)"/>
+                            <t t-set="display_taxes" t-value="any(line.tax_ids for line in o.invoice_line_ids)"/>
+                            <table class="table table-sm o_main_table table-borderless mt-4">
+                            <thead style="background-color: #dc3545; color: white;">
+                                <tr>
+                                    <th class="text-left">Description</th>
+                                    <th class="text-right">Quantity</th>
+                                    <th class="text-right">Unit Price</th>
+                                    <th t-if="display_discount" class="text-right">Disc.%</th>
+                                    <th t-if="display_taxes" class="text-right">Taxes</th>
+                                    <th t-if="use_zatca_tables" class="text-right">VAT Amount</th>
+                                    <th t-if="use_zatca_tables" class="text-right">Subtotal (Exclusive of VAT)</th>
+                                    <th t-if="use_zatca_tables" class="text-right">Subtotal (Inclusive of VAT)</th>
+                                    <th t-if="not use_zatca_tables" class="text-right">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="o.invoice_line_ids" t-as="line">
+                                    <tr t-if="line.display_type == 'line_section'" class="font-weight-bold">
+                                        <td colspan="99"><span t-field="line.name"/></td>
+                                    </tr>
+                                    <tr t-elif="line.display_type == 'line_note'" class="font-italic">
+                                        <td colspan="99"><span t-field="line.name"/></td>
+                                    </tr>
+                                    <tr t-elif="line.display_type == 'product'">
+                                        <td>
+                                            <span t-field="line.name"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-field="line.quantity"/>
+                                            <span t-field="line.product_uom_id" groups="uom.group_uom"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-field="line.price_unit"/>
+                                        </td>
+                                        <td t-if="display_discount" class="text-right">
+                                            <span t-field="line.discount"/>
+                                        </td>
+                                        <td t-if="display_taxes" class="text-right">
+                                            <span t-esc="', '.join(map(lambda x: (x.description or x.name), line.tax_ids))"/>
+                                        </td>
+                                        <t t-if="use_zatca_tables">
+                                            <t t-set="vat_amount" t-value="line._fields.get('l10n_gcc_invoice_tax_amount') and line.l10n_gcc_invoice_tax_amount or (line.price_total - line.price_subtotal)"/>
+                                            <td class="text-right">
+                                                <span t-out="vat_amount" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                            </td>
+                                            <td class="text-right">
+                                                <span t-field="line.price_subtotal" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                            </td>
+                                            <td class="text-right">
+                                                <span t-field="line.price_total" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                            </td>
+                                        </t>
+                                        <td t-if="not use_zatca_tables" class="text-right">
+                                            <span t-field="line.price_subtotal"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                        </div>
+
+                        <!-- Totals Section -->
+                        <div class="clearfix totals-wrapper">
+                            <div class="row">
+                                <div class="col-6 offset-6">
+                                    <!-- Work Breakdown -->
+                                    <t t-if="o.service_id and (o.labor_total or o.parts_total or o.service_total)">
+                                        <table class="table table-sm mb-3" style="border-top: 2px solid #dc3545;">
+                                            <tr style="background-color: #ffe6e6;">
+                                                <td colspan="2" class="text-center">
+                                                    <strong style="color: #dc3545;">WORK BREAKDOWN</strong>
+                                                </td>
+                                            </tr>
+                                            <tr t-if="o.labor_total" style="background-color: #28a74520;">
+                                                <td><strong><i class="fa fa-wrench"/> Labor Services:</strong></td>
+                                                <td class="text-right">
+                                                    <span t-field="o.labor_total"
+                                                          t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                                </td>
+                                            </tr>
+                                            <tr t-if="o.parts_total" style="background-color: #ffc10720;">
+                                                <td><strong><i class="fa fa-cog"/> Parts &amp; Materials:</strong></td>
+                                                <td class="text-right">
+                                                    <span t-field="o.parts_total"
+                                                          t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                                </td>
+                                            </tr>
+                                            <tr t-if="o.service_total" style="background-color: #17a2b820;">
+                                                <td><strong><i class="fa fa-tools"/> Other Services:</strong></td>
+                                                <td class="text-right">
+                                                    <span t-field="o.service_total"
+                                                          t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </t>
+
+                                    <!-- Standard Totals -->
+                                    <t t-if="use_zatca_tables and o.tax_totals">
+                                        <table class="o_total_table table table-sm avoid-page-break-inside">
+                                            <t t-set="tax_totals" t-value="o.tax_totals"/>
+                                            <t t-set="tax_totals_sec" t-value="o.tax_totals"/>
+                                            <t t-set="currency" t-value="o.currency_id"/>
+                                            <t t-set="display_in_lang_sec" t-value="False"/>
+                                            <t t-set="display_in_ar" t-value="False"/>
+                                            <t t-set="display_in_en" t-value="False"/>
+                                            <t t-call="l10n_sa.l10n_sa_document_tax_totals"/>
+                                            <tr t-if="o.amount_residual != 0" class="border-black">
+                                                <td><strong>Amount Due</strong></td>
+                                                <td class="text-right">
+                                                    <span t-field="o.amount_residual"/>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </t>
+                                    <t t-else="">
+                                        <table class="table table-sm">
+                                            <tr class="border-black">
+                                                <td><strong>Subtotal</strong></td>
+                                                <td class="text-right">
+                                                    <span t-field="o.amount_untaxed"/>
+                                                </td>
+                                            </tr>
+                                            <tr t-if="o.amount_tax">
+                                                <td><strong>Taxes</strong></td>
+                                                <td class="text-right">
+                                                    <span t-field="o.amount_tax"/>
+                                                </td>
+                                            </tr>
+                                            <tr class="border-black">
+                                                <td><strong>Total</strong></td>
+                                                <td class="text-right">
+                                                    <span t-field="o.amount_total"/>
+                                                </td>
+                                            </tr>
+                                            <tr t-if="o.amount_residual != 0" class="border-black">
+                                                <td><strong>Amount Due</strong></td>
+                                                <td class="text-right">
+                                                    <span t-field="o.amount_residual"/>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Payment Communication -->
+                        <div class="mb-3" t-if="o.move_type in ('out_invoice', 'in_refund') and o.payment_reference">
+                            <p name="payment_communication">
+                                Payment Communication: <span class="fw-bold" t-field="o.payment_reference">INV/2026/00001</span>
+                                <t t-if="o.partner_bank_id">
+                                    <br/> on this account: <span t-field="o.partner_bank_id.acc_number" class="fw-bold">SA5910000078900000239305</span>
+                                </t>
+                            </p>
+                        </div>
+
+                        <!-- ZATCA QR (from l10n_sa) -->
+                        <t t-if="o._fields.get('l10n_sa_qr_code_str') and o._l10n_sa_is_legal() and o.l10n_sa_qr_code_str">
+                            <div class="mt-3 avoid-page-break-inside">
+<!--                                <strong>ZATCA QR</strong>-->
+                                <div>
+                                    <img class="d-block"
+                                         t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s&amp;width=%s&amp;height=%s'%('QR', quote_plus(o.l10n_sa_qr_code_str), 140, 140)"/>
+                                </div>
+                            </div>
+                        </t>
+
+                        <!-- Payment QR (built-in behavior) -->
+                        <t t-set="show_qr" t-value="o.display_qr_code and o.amount_residual"/>
+                        <div t-if="not show_qr" name="qr_code_placeholder" class="oe_structure"></div>
+                        <div id="qrcode" class="d-flex mb-3 avoid-page-break-inside" t-else="">
+                            <div class="qrcode me-3" id="qrcode_image">
+                                <t t-set="qr_code_url" t-value="o._generate_qr_code(silent_errors=True)"/>
+                                <p t-if="qr_code_url" class="position-relative mb-0">
+                                    <img t-att-src="qr_code_url"/>
+                                    <img src="/account/static/src/img/Odoo_logo_O.svg"
+                                         id="qrcode_odoo_logo"
+                                         class="top-50 start-50 position-absolute bg-white border border-3 rounded-circle"
+                                    />
+                                </p>
+                            </div>
+                            <div class="d-inline text-muted lh-sm fst-italic" id="qrcode_info" t-if="qr_code_url">
+                                <p>Scan this QR Code with<br/>your banking application</p>
+                            </div>
+                        </div>
+                        <t t-set="show_link_qr" t-value="o.display_link_qr_code and o.amount_residual"/>
+                        <div t-if="show_link_qr" id="payment_link_qrcode" class="d-flex mb-3 avoid-page-break-inside">
+                            <t t-set="portal_qr_code" t-value="o._generate_portal_payment_qr()"/>
+                            <div class="qrcode me-3 position-relative" id="qrcode_image">
+                                <a t-att-href="o._get_portal_payment_link()" target="_blank" class="top-0 start-0 position-absolute w-100 h-100 z-1" />
+                                <p class="position-relative mb-0">
+                                    <img t-att-src="portal_qr_code"/>
+                                    <img src="/account/static/src/img/Odoo_logo_O.svg"
+                                         id="qrcode_odoo_logo"
+                                         class="top-50 start-50 position-absolute bg-white border border-3 rounded-circle"
+                                    />
+                                </p>
+                            </div>
+                            <div class="d-inline lh-sm" id="qrcode_info" t-if="portal_qr_code">
+                                <p class="fw-bold mb-0">PAY IN A FLASH!</p>
+                                <p class="text-muted fst-italic">Scan the QR code<br/>or click to pay online</p>
+                            </div>
+                        </div>
+
+                        <!-- Payment Terms -->
+                        <div t-if="o.invoice_payment_term_id" class="mt-4">
+                            <strong>Payment Terms:</strong>
+                            <span t-field="o.invoice_payment_term_id.note"/>
+                        </div>
+
+                        <!-- Service Notes -->
+                        <t t-if="o.service_id and o.service_id.customer_notes">
+                            <div class="mt-4 alert alert-info section-wrapper">
+                                <strong><i class="fa fa-info-circle"/> Service Notes:</strong>
+                                <p t-field="o.service_id.customer_notes" class="mb-0"/>
+                            </div>
+                        </t>
+
+                        <div class="oe_structure"/>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- Report Action -->
+    <record id="action_report_car_service_invoice" model="ir.actions.report">
+        <field name="name">Car Service Invoice</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">egypos_car_services.report_car_service_invoice_wrapper</field>
+        <field name="report_file">egypos_car_services.report_car_service_invoice_wrapper</field>
+        <field name="print_report_name">'Car Service Invoice - %s' % object.name</field>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>

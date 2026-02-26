@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Maintenance Rule Form View -->
+    <record id="car_maintenance_rule_view_form" model="ir.ui.view">
+        <field name="name">car.maintenance.rule.form</field>
+        <field name="model">car.maintenance.rule</field>
+        <field name="arch" type="xml">
+            <form string="Maintenance Rule">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="e.g., 10,000 KM Service"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="active" widget="boolean_toggle"/>
+                            <field name="km_interval"/>
+                        </group>
+                        <group>
+                            <field name="notify_days_before"/>
+                            <field name="checklist_template_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description" placeholder="Rule description..."/>
+                    </group>
+                    <notebook>
+                        <page string="Auto-add Products">
+                            <field name="product_ids">
+                                <list>
+                                    <field name="default_code"/>
+                                    <field name="name"/>
+                                    <field name="list_price" widget="monetary"/>
+                                    <field name="uom_id"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Maintenance Rule Tree View -->
+    <record id="car_maintenance_rule_view_tree" model="ir.ui.view">
+        <field name="name">car.maintenance.rule.tree</field>
+        <field name="model">car.maintenance.rule</field>
+        <field name="arch" type="xml">
+            <list string="Maintenance Rules">
+                <field name="name"/>
+                <field name="km_interval"/>
+                <field name="notify_days_before"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Maintenance Rule Action -->
+    <record id="action_car_maintenance_rule" model="ir.actions.act_window">
+        <field name="name">Maintenance Rules</field>
+        <field name="res_model">car.maintenance.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a maintenance rule!
+            </p>
+            <p>
+                Set up automatic maintenance schedules based on kilometers traveled.
+                Products and checklists will be automatically added when service is due.
+            </p>
+        </field>
+    </record>
+
+</odoo>

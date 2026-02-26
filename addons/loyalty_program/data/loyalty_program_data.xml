@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- منتج خصم الولاء (يُستخدم كبند خصم على أمر البيع والفاتورة).
+             لا نُنشئ product.product يدوياً لأن إنشاء product.template ينشئ تلقائياً الصنف الافتراضي. -->
+        <record id="product_template_loyalty_discount" model="product.template">
+            <field name="name">خصم الولاء</field>
+            <field name="type">service</field>
+            <field name="invoice_policy">order</field>
+            <field name="list_price">0</field>
+            <field name="sale_ok">True</field>
+            <field name="purchase_ok">False</field>
+        </record>
+        <record id="loyalty_program_default" model="loyalty.program">
+            <field name="name">برنامج الولاء - نقاط وعروض</field>
+            <field name="points_per_currency">1</field>
+            <field name="min_amount_to_earn">0</field>
+            <field name="earn_from_car_service">True</field>
+            <field name="earn_from_sale">True</field>
+            <field name="active">True</field>
+        </record>
+    </data>
+</odoo>

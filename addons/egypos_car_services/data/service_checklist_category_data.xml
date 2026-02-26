@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="service_checklist_category_engine" model="service.checklist.category">
+            <field name="name">Engine</field>
+        </record>
+        <record id="service_checklist_category_brakes" model="service.checklist.category">
+            <field name="name">Brakes</field>
+        </record>
+        <record id="service_checklist_category_suspension" model="service.checklist.category">
+            <field name="name">Suspension</field>
+        </record>
+        <record id="service_checklist_category_electrical" model="service.checklist.category">
+            <field name="name">Electrical</field>
+        </record>
+        <record id="service_checklist_category_fluids" model="service.checklist.category">
+            <field name="name">Fluids</field>
+        </record>
+        <record id="service_checklist_category_tires" model="service.checklist.category">
+            <field name="name">Tires</field>
+        </record>
+        <record id="service_checklist_category_body" model="service.checklist.category">
+            <field name="name">Body &amp; Interior</field>
+        </record>
+        <record id="service_checklist_category_safety" model="service.checklist.category">
+            <field name="name">Safety</field>
+        </record>
+        <record id="service_checklist_category_other" model="service.checklist.category">
+            <field name="name">Other</field>
+        </record>
+    </data>
+</odoo>

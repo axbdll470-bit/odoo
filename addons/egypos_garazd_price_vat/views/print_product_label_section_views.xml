@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="print_product_label_section_view_form_inherit_vat_price" model="ir.ui.view">
+        <field name="name">print.product.label.section.view.form.inherit.vat.price</field>
+        <field name="model">print.product.label.section</field>
+        <field name="inherit_id" ref="garazd_label_builder.print_product_label_section_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='currency_position']" position="attributes">
+                <attribute name="invisible">type not in ['price', 'promo_price', 'price_with_vat']</attribute>
+            </xpath>
+            <xpath expr="//field[@name='value_format']" position="attributes">
+                <attribute name="invisible">type not in ['field', 'price', 'promo_price', 'price_with_vat', 'special'] or widget != False</attribute>
+            </xpath>
+            <xpath expr="//field[@name='value_use_local_format']" position="attributes">
+                <attribute name="invisible">type not in ['field', 'price', 'promo_price', 'price_with_vat', 'special'] or widget != False</attribute>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

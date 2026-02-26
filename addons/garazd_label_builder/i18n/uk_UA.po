@@ -1,0 +1,1771 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* garazd_label_builder
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-30 10:57+0000\n"
+"PO-Revision-Date: 2025-09-30 10:57+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_section__font_weight__100
+msgid "100"
+msgstr ""
+
+#. module: garazd_label_builder
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_section__font_weight__900
+msgid "900"
+msgstr ""
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_view_form
+msgid "<span class=\"text-muted px-3 my-auto\">|</span>"
+msgstr ""
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_view_form
+msgid ""
+"<span class=\"text-muted px-3 my-auto\">|</span>\n"
+"                <span class=\"oe_form_field pr-2 my-auto\">Skip:</span>"
+msgstr ""
+"<span class=\"text-muted px-3 my-auto\">|</span>\n"
+"                <span class=\"oe_form_field pr-2\">Пропуск:</span>"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_section_view_form
+msgid ""
+"<span class=\"text-muted\" invisible=\"type != 'field' or type == 'field' "
+"and relation_field_ttype != 'many2one'\"><i class=\"fa fa-angle-right\" "
+"title=\"Relation\"/></span>"
+msgstr ""
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_add_view_form
+msgid "<span class=\"text-muted\"> mm</span>"
+msgstr "<span class=\"text-muted\"> мм</span>"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_template_add__paper_format__a4
+msgid "A4"
+msgstr ""
+
+#. module: garazd_label_builder
+#: model:print.product.label.section,value:garazd_label_builder.label_section_57x38_text_promo
+msgid "ALWAYS THE BEST PRICE!"
+msgstr ""
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__make_url_absolute
+msgid "Absolute URL"
+msgstr "Абсолютна URL-адреса"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__active
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__active
+msgid "Active"
+msgstr "Активно"
+
+#. module: garazd_label_builder
+#: model:ir.actions.act_window,name:garazd_label_builder.action_new_label_add_wizard
+msgid "Add a New Label Template"
+msgstr "Додати новий шаблон етикетки"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_section__currency_position__after
+msgid "After price"
+msgstr "Після ціни"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__align
+msgid "Align"
+msgstr "Вирівняти по"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label__allowed_template_ids
+msgid "Allowed Template"
+msgstr "Дозволений шаблон"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label__allowed_template_count
+msgid "Allowed Template Count"
+msgstr "Дозволена кількість шаблонів"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_product_label_layout__garazd_allowed_template_ids
+#: model:ir.model.fields,field_description:garazd_label_builder.field_res_users__print_label_allowed_template_ids
+msgid "Allowed Templates"
+msgstr "Дозволені шаблони"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_view_search
+msgid "Archived"
+msgstr ""
+
+#. module: garazd_label_builder
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_section__barcode_symbology__auto
+msgid "Auto"
+msgstr ""
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__field_ids
+msgid "Available Fields"
+msgstr "Доступні поля"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__with_background
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_section_view_form
+msgid "Background"
+msgstr "Фон"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__background_color
+msgid "Background Color"
+msgstr "Колір фону"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_section__widget__barcode
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_section_view_form
+msgid "Barcode"
+msgstr "Штрих-код"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_view_form
+msgid ""
+"Be aware specifying custom HTML styles, it can break the label generation!"
+msgstr ""
+"Будьте обережні, застосування власних стилів у HTML може пошкодити генерацію"
+" етикеток!"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_section__currency_position__before
+msgid "Before price"
+msgstr "Перед ціною"
+
+#. module: garazd_label_builder
+#: model:product.tag,name:garazd_label_builder.product_tag_bestseller
+msgid "Bestseller"
+msgstr ""
+
+#. module: garazd_label_builder
+#. odoo-python
+#: code:addons/garazd_label_builder/models/print_product_label_section.py:0
+msgid "Blank"
+msgstr "Чернетка"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__with_border_bottom
+msgid "Border Bottom"
+msgstr "Нижня рамка"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__with_border_left
+msgid "Border Left"
+msgstr "Ліва рамка"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__with_border_right
+msgid "Border Right"
+msgstr "Права рамка"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__with_border_top
+msgid "Border Top"
+msgstr "Верхня рамка"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__border_width
+msgid "Border Width"
+msgstr "Ширина рамки"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_section__border_width
+msgid "Border Width, in px"
+msgstr "Ширина рамки, в пікселях"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_section_view_form
+msgid "Borders"
+msgstr "Обрамлення"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_section_view_form
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_view_form
+msgid "Bottom"
+msgstr "Низ"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__margin_bottom
+msgid "Bottom Margin (mm)"
+msgstr "Поле знизу (мм)"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__product_label_layout__print_format__garazd_label
+msgid "Builder Labels"
+msgstr ""
+
+#. module: garazd_label_builder
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_section__currency_position__default
+msgid "By default"
+msgstr "Позиція за замовчуванням"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__value_is_capitalized
+msgid "Capitalize"
+msgstr "Перші літери великі"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_section__align__center
+msgid "Center"
+msgstr "Центру"
+
+#. module: garazd_label_builder
+#: model:ir.model,name:garazd_label_builder.model_product_label_layout
+msgid "Choose the sheet layout to print the labels"
+msgstr "Виберіть макет аркуша для друку етикеток"
+
+#. module: garazd_label_builder
+#. odoo-python
+#: code:addons/garazd_label_builder/models/print_product_label_template.py:0
+msgid "Cloned Label Templates"
+msgstr ""
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_preview_view_form
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_add_view_form
+msgid "Close"
+msgstr "Закрити"
+
+#. module: garazd_label_builder
+#: model:print.product.label.section,value:garazd_label_builder.label_section_57x38_text_code
+msgid "Code"
+msgstr ""
+
+#. module: garazd_label_builder
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_section__barcode_symbology__code128
+msgid "Code128"
+msgstr ""
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_section_view_form
+msgid "Color"
+msgstr "Колір"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__cols
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template_add__cols
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_add_view_form
+msgid "Cols"
+msgstr "Колонки"
+
+#. module: garazd_label_builder
+#: model:ir.model,name:garazd_label_builder.model_res_company
+msgid "Companies"
+msgstr "Компанії"
+
+#. module: garazd_label_builder
+#: model:ir.model,name:garazd_label_builder.model_res_config_settings
+msgid "Config Settings"
+msgstr "Налаштування"
+
+#. module: garazd_label_builder
+#: model:ir.model,name:garazd_label_builder.model_res_partner
+msgid "Contact"
+msgstr "Контакт"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_add_view_form
+msgid "Create Template"
+msgstr "Створити шаблон"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_view_form
+msgid "Create a new label template"
+msgstr "Створити новий шаблон етикетки"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_preview__create_uid
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__create_uid
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__create_uid
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template_add__create_uid
+msgid "Created by"
+msgstr "Створено"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_preview__create_date
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__create_date
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__create_date
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template_add__create_date
+msgid "Created on"
+msgstr "Створений"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_line__currency_id
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_view_form
+msgid "Currency"
+msgstr "Валюта"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__currency_position
+msgid "Currency Position"
+msgstr "Код валюти"
+
+#. module: garazd_label_builder
+#. odoo-python
+#: code:addons/garazd_label_builder/models/print_product_label_section.py:0
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_section__special_type__current_date
+msgid "Current Date"
+msgstr ""
+
+#. module: garazd_label_builder
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_template_add__paper_format__custom
+msgid "Custom"
+msgstr "Власний"
+
+#. module: garazd_label_builder
+#. odoo-python
+#: code:addons/garazd_label_builder/models/res_partner.py:0
+#: model:ir.actions.server,name:garazd_label_builder.print_partner_label_server_action
+msgid "Custom Address Labels"
+msgstr ""
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__label_style
+msgid "Custom Label Style"
+msgstr "Додаткові HTML стилі"
+
+#. module: garazd_label_builder
+#: model:ir.model,name:garazd_label_builder.model_report_garazd_product_label_report_product_label_from_template
+msgid "Custom Product Label Report"
+msgstr "Власний звіт товарної етикетки"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_section_view_form
+msgid "Data"
+msgstr "Дані"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_res_users__print_label_template_id
+msgid "Default Template"
+msgstr "Шаблон за замовчуванням"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_res_company__print_label_preview_partner_id
+#: model:ir.model.fields,field_description:garazd_label_builder.field_res_config_settings__print_label_preview_partner_id
+msgid "Demo Partner"
+msgstr ""
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_res_company__print_label_preview_pricelist_id
+#: model:ir.model.fields,field_description:garazd_label_builder.field_res_config_settings__print_label_preview_pricelist_id
+msgid "Demo Pricelist"
+msgstr "Демо прайс-лист"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_res_company__print_label_preview_product_id
+#: model:ir.model.fields,field_description:garazd_label_builder.field_res_config_settings__print_label_preview_product_id
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__res_company__print_label_preview_type__demo_product
+msgid "Demo Product"
+msgstr "Демо товар"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_res_company__print_label_preview_sale_pricelist_id
+#: model:ir.model.fields,field_description:garazd_label_builder.field_res_config_settings__print_label_preview_sale_pricelist_id
+msgid "Demo Promo Pricelist"
+msgstr "Акційний демо прайс-лист"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__description
+msgid "Description"
+msgstr "Опис"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_section_view_form
+msgid "Design"
+msgstr "Дизайн"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_ir_binary__display_name
+#: model:ir.model.fields,field_description:garazd_label_builder.field_ir_model_fields__display_name
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label__display_name
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_line__display_name
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_preview__display_name
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__display_name
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__display_name
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template_add__display_name
+#: model:ir.model.fields,field_description:garazd_label_builder.field_product_label_layout__display_name
+#: model:ir.model.fields,field_description:garazd_label_builder.field_product_product__display_name
+#: model:ir.model.fields,field_description:garazd_label_builder.field_product_template__display_name
+#: model:ir.model.fields,field_description:garazd_label_builder.field_report_garazd_product_label_report_product_label_from_template__display_name
+#: model:ir.model.fields,field_description:garazd_label_builder.field_res_company__display_name
+#: model:ir.model.fields,field_description:garazd_label_builder.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:garazd_label_builder.field_res_partner__display_name
+#: model:ir.model.fields,field_description:garazd_label_builder.field_res_users__display_name
+msgid "Display Name"
+msgstr "Назва для відображення"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_view_form
+msgid "Download / Direct Print"
+msgstr ""
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_view_form
+msgid ""
+"Download product labels or print them directly via IoT Box or third-party "
+"apps"
+msgstr "Завантажити етикетки або роздрукувати їх напряму через IoT Box або "
+"сторонні модулі прямого друку"
+
+#. module: garazd_label_builder
+#: model:ir.actions.server,name:garazd_label_builder.action_duplicate_product_label_template
+msgid "Duplicate"
+msgstr "Дублювати"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_section__barcode_symbology__ean13
+msgid "EAN13"
+msgstr ""
+
+#. module: garazd_label_builder
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_section__barcode_symbology__ean8
+msgid "EAN8"
+msgstr ""
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_view_form
+msgid "Edit"
+msgstr "Редагувати"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_view_form
+msgid "Edit Label"
+msgstr "Редагувати етикетку"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_view_form
+msgid "Edit Label Section"
+msgstr "Редагувати секцію етикетки"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__field_id
+msgid "Field"
+msgstr "Поле"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__field_name
+msgid "Field Name"
+msgstr "Назва поля"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__field_ttype
+msgid "Field Type"
+msgstr "Тип поля"
+
+#. module: garazd_label_builder
+#: model:ir.model,name:garazd_label_builder.model_ir_model_fields
+msgid "Fields"
+msgstr "Поля"
+
+#. module: garazd_label_builder
+#: model:ir.model,name:garazd_label_builder.model_ir_binary
+msgid "File streaming helper model for controllers"
+msgstr "Помічна модель потокового передавання файлів для контролерів"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__position
+msgid "Float"
+msgstr "Розміщення"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__font_size
+msgid "Font Size"
+msgstr "Розмір шрифта"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__font_weight
+msgid "Font Weight"
+msgstr ""
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_view_form
+msgid "For example, background-color: #FFFF00; border: 2px solid #000;"
+msgstr "Наприклад, background-color: #FFFF00; border: 2px solid #000;"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__value_format
+#: model:ir.model.fields,field_description:garazd_label_builder.field_product_label_layout__print_format
+msgid "Format"
+msgstr "Формат"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_section__value_format
+msgid "Format for date and digit fields."
+msgstr "Форматування для цифрових значень та дат."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_section__position__none
+msgid "Full Width"
+msgstr "Повна ширина"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_view_form
+msgid "Gap between labels, mm"
+msgstr "Інтервал між етикетками, мм"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_add_view_form
+msgid "Gaps between labels"
+msgstr "Інтервал між етикетками"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_view_form
+msgid "General"
+msgstr "Загальні дані"
+
+#. module: garazd_label_builder
+#: model:ir.actions.server,name:garazd_label_builder.action_server_label_apps_url
+msgid "Get Label Extensions"
+msgstr "Отримати розширення"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__height
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template_add__height
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_add_view_form
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_view_form
+msgid "Height"
+msgstr "Висота"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__height
+msgid "Height, mm"
+msgstr "Висота, мм"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_section_view_form
+msgid "Highlight"
+msgstr "Виділити"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_section__preview_overlay
+msgid "Highlight the section area and show section boundaries."
+msgstr "Показати межі секції."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__row_gap
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template_add__row_gap
+msgid "Horizontal"
+msgstr "Горизонтальний"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_template__row_gap
+msgid "Horizontal gap between labels, in mm."
+msgstr "Горизонтальний проміжок між етикетками, мм."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__barcode_is_humanreadable
+msgid "Human-readable"
+msgstr "Зрозумілий для людини"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_ir_binary__id
+#: model:ir.model.fields,field_description:garazd_label_builder.field_ir_model_fields__id
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label__id
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_line__id
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_preview__id
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__id
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__id
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template_add__id
+#: model:ir.model.fields,field_description:garazd_label_builder.field_product_label_layout__id
+#: model:ir.model.fields,field_description:garazd_label_builder.field_product_product__id
+#: model:ir.model.fields,field_description:garazd_label_builder.field_product_template__id
+#: model:ir.model.fields,field_description:garazd_label_builder.field_report_garazd_product_label_report_product_label_from_template__id
+#: model:ir.model.fields,field_description:garazd_label_builder.field_res_company__id
+#: model:ir.model.fields,field_description:garazd_label_builder.field_res_config_settings__id
+#: model:ir.model.fields,field_description:garazd_label_builder.field_res_partner__id
+#: model:ir.model.fields,field_description:garazd_label_builder.field_res_users__id
+msgid "ID"
+msgstr ""
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_section__make_url_absolute
+msgid ""
+"If the section value is a URL, and it's a relative, you can make it absolute"
+" and add your base domain by activating this option."
+msgstr ""
+"Якщо значенням є URL-адреса, ви можете скоротити його за допомогою Odoo Link"
+" tracker для отримання посилання такого типу: https://your-domain/r/aBc."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_res_users__print_label_directly
+msgid ""
+"If this option is active and the default label template is specified, after "
+"clicking on the Print Labels button the alternative print wizard will be "
+"skipped, and labels will be send to print without downloading (the browser "
+"printing window will be shown)."
+msgstr ""
+"Якщо цей параметр активний і вказано шаблон етикетки за замовчуванням, після"
+" натискання кнопки 'Друкувати етикетки' альтернативний майстер друку буде "
+"пропущений, і етикетки будуть відправлені на друк без завантаження "
+"(відобразиться вікно друку браузера)."
+
+#. module: garazd_label_builder
+#. odoo-python
+#: code:addons/garazd_label_builder/models/print_product_label_section.py:0
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__image
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_section__type__image
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_section__widget__image
+msgid "Image"
+msgstr "Зображення"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_res_users__print_label_directly
+msgid "Immediate Printing"
+msgstr ""
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__is_oversized
+msgid "Is Oversized"
+msgstr "Перевищує розмір"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_section__align__justify
+msgid "Justify"
+msgstr "Ширині"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label__report_id
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_add_view_form
+msgid "Label"
+msgstr "Етикетка"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_template__padding_bottom
+msgid "Label Bottom Padding in mm."
+msgstr "Внутрішній відступ знизу етикетки в мм."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_template__height
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_template_add__height
+msgid "Label Height in mm."
+msgstr "Висота етикетки в мм."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_template__padding_left
+msgid "Label Left Padding in mm."
+msgstr "Внутрішній відступ зліва етикетки в мм."
+
+#. module: garazd_label_builder
+#. odoo-python
+#: code:addons/garazd_label_builder/wizard/print_product_label.py:0
+msgid "Label Preview"
+msgstr "Попередній перегляд етикетки"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_template__padding_right
+msgid "Label Right Padding in mm."
+msgstr "Внутрішній відступ справа етикетки в мм."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_product_label_layout__garazd_label_template_id
+msgid "Label Template"
+msgstr "Шаблон етикетки"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label__label_template_preview
+msgid "Label Template Preview"
+msgstr "Попередній перегляд шаблону етикетки"
+
+#. module: garazd_label_builder
+#: model:ir.actions.act_window,name:garazd_label_builder.action_product_label_template_list
+#: model:ir.ui.menu,name:garazd_label_builder.label_templates_menu
+msgid "Label Templates"
+msgstr "Шаблони етикеток"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_template__padding_top
+msgid "Label Top Padding in mm."
+msgstr "Внутрішній відступ справа етикетки в мм."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label__label_type_id
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template_add__type_id
+msgid "Label Type"
+msgstr "Тип етикетки"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label__label_type_count
+msgid "Label Type Count"
+msgstr "Кількість типів етикеток"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_template__width
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_template_add__width
+msgid "Label Width in mm."
+msgstr "Ширина етикетки в мм."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label__label_ids
+msgid "Labels for Products"
+msgstr "Етикетки для товарів"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_template_add__orientation__landscape
+msgid "Landscape"
+msgstr ""
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__language_id
+msgid "Language"
+msgstr "Мова"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_preview__write_uid
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__write_uid
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__write_uid
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template_add__write_uid
+msgid "Last Updated by"
+msgstr "Востаннє оновлений"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_preview__write_date
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__write_date
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__write_date
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template_add__write_date
+msgid "Last Updated on"
+msgstr "Востаннє оновлено"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_add_view_form
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_view_form
+msgid "Layout"
+msgstr "Макет"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_section__align__left
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_section_view_form
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_view_form
+msgid "Left"
+msgstr "Зліва"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__margin_left
+msgid "Left Margin (mm)"
+msgstr "Поле зліва (мм)"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_section__position__left
+msgid "Left Side"
+msgstr "Ліва сторона"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__letter_spacing
+msgid "Letter Spacing"
+msgstr "Інтервал між літерами"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__line_height
+msgid "Line Height"
+msgstr "Висота лінії"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_section__text_decoration__line-through
+msgid "Line Through"
+msgstr "Наскрізна лінія"
+
+#. module: garazd_label_builder
+#: model:ir.model,name:garazd_label_builder.model_print_product_label_line
+msgid "Line with a Product Label Data"
+msgstr "Лінія із даними товарної етикетки"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__main_section_ids
+msgid "Main Sections"
+msgstr ""
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__margin_bottom
+msgid "Margin Bottom"
+msgstr "Відступ знизу"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__margin_left
+msgid "Margin Left"
+msgstr "Відступ зліва"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__margin_right
+msgid "Margin Right"
+msgstr "Відступ справа"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__margin_top
+msgid "Margin Top"
+msgstr "Відступ зверху"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_section_view_form
+msgid "Margins"
+msgstr "Поля"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_view_form
+msgid "Margins, mm"
+msgstr "Поля, мм"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__font_size_measure
+msgid "Measure"
+msgstr "Величина"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_section__type__field
+msgid "Model Field"
+msgstr "Поле моделі"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_section_view_form
+msgid "Move Section Down"
+msgstr "Перемістити секцію вниз"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_section_view_form
+msgid "Move Section Up"
+msgstr "Перемістити секцію вгору"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__name
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_view_form
+msgid "Name"
+msgstr "Назва"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_view_tree
+msgid "New"
+msgstr "Новий"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_view_form
+msgid "New Label"
+msgstr "Нова етикетка"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_section__text_decoration__none
+msgid "None"
+msgstr "Не додавати"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__value_use_local_format
+msgid "Number Localization"
+msgstr "Локалізація чисел"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_view_form
+msgid "Open the label template to view or edit"
+msgstr "Відкрийте шаблон етикетки для перегляду або редагування"
+
+#. module: garazd_label_builder
+#: model:product.tag,name:garazd_label_builder.product_tag_organic
+msgid "Organic materials"
+msgstr ""
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__orientation
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template_add__orientation
+msgid "Orientation"
+msgstr "Орієнтація"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_preview__label_pdf
+msgid "PDF"
+msgstr ""
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_section_view_form
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_view_form
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_view_form
+msgid "PDF Preview"
+msgstr "Перегляд PDF"
+
+#. module: garazd_label_builder
+#: model:print.product.label.section,value:garazd_label_builder.label_section_57x38_text_price
+msgid "PRICE"
+msgstr ""
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__padding_bottom
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__padding_bottom
+msgid "Padding Bottom"
+msgstr "Внутрішній відступ знизу"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__padding_left
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__padding_left
+msgid "Padding Left"
+msgstr "Внутрішній відступ зліва"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__padding_right
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__padding_right
+msgid "Padding Right"
+msgstr "Внутрішній відступ справа"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__padding_top
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__padding_top
+msgid "Padding Top"
+msgstr "Внутрішній відступ зверху"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_section_view_form
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_view_form
+msgid "Paddings"
+msgstr "Внутрішні відступи"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_add_view_form
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_view_form
+msgid "Page"
+msgstr "Сторінка"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_template__margin_bottom
+msgid ""
+"Page Bottom Margin in mm. Only system administrators can change this value."
+msgstr ""
+"Нижній відступ сторінки в мм. Тільки системні адміністратори можуть змінити "
+"це значення."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_section__margin_bottom
+msgid "Page Bottom Margin, in mm."
+msgstr "Нижній відступ сторінки, в мм."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_section__padding_bottom
+msgid "Page Bottom Padding, in mm."
+msgstr "Внутрішній відступ сторінки, в мм."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template_add__page_height
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_add_view_form
+msgid "Page Height"
+msgstr "Висота сторінки"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_template_add__page_height
+msgid "Page Height in mm."
+msgstr "Висота сторінки в мм."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_template__margin_left
+msgid ""
+"Page Left Margin in mm. Only system administrators can change this value."
+msgstr ""
+"Відступ сторінки зліва в мм. Тільки системні адміністратори можуть змінити "
+"це значення."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_section__margin_left
+msgid "Page Left Margin, in mm."
+msgstr "Відступ сторінки зліва, в мм."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_section__padding_left
+msgid "Page Left Padding, in mm."
+msgstr "Внутрішній відступ сторінки зліва, в мм."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_template__orientation
+msgid "Page Orientation. Only system administrators can change this value."
+msgstr ""
+"Орієнтація сторінки. Тільки системні адміністратори можуть змінити це "
+"значення."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_template__margin_right
+msgid ""
+"Page Right Margin in mm. Only system administrators can change this value."
+msgstr ""
+"Відступ сторінки справа в мм. Тільки системні адміністратори можуть змінити "
+"це значення."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_section__margin_right
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_section__margin_top
+msgid "Page Right Margin, in mm."
+msgstr "Відступ сторінки справа, в мм."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_section__padding_right
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_section__padding_top
+msgid "Page Right Padding, in mm."
+msgstr "Внутрішній відступ сторінки справа, в мм."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_template__margin_top
+msgid ""
+"Page Top Margin in mm. Only system administrators can change this value."
+msgstr ""
+"Відступ сторінки зверху в мм. Тільки системні адміністратори можуть змінити "
+"це значення."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template_add__page_width
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_add_view_form
+msgid "Page Width"
+msgstr "Ширина сторінки"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_template_add__page_width
+msgid "Page Width in mm."
+msgstr "Ширина сторінки в мм."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template_add__paper_format
+msgid "Paper Format"
+msgstr "Формат паперу"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__format
+msgid "Paper size"
+msgstr "Розмір паперу"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__paperformat_id
+msgid "Paperformat"
+msgstr "Формат паперу"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.res_config_settings_view_form
+msgid "Partner"
+msgstr "Партнер"
+
+#. module: garazd_label_builder
+#: model:print.label.type,name:garazd_label_builder.type_res_partner
+msgid "Partners"
+msgstr "Партнери"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_section__width_measure__%
+msgid "Percents"
+msgstr "процентів"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_section__font_size_measure__px
+msgid "Pixels"
+msgstr "пікселів"
+
+#. module: garazd_label_builder
+#. odoo-python
+#: code:addons/garazd_label_builder/models/print_product_label_template.py:0
+msgid "Please select a demo product in the General Settings."
+msgstr ""
+"Розмістіть назву атрибута товару перед значенням атрибута на етикетках."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_template_add__orientation__portrait
+msgid "Portrait"
+msgstr "Портретна"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__preview
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__preview
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_view_tree
+msgid "Preview"
+msgstr "Попередній перегляд"
+
+#. module: garazd_label_builder
+#: model:ir.actions.server,name:garazd_label_builder.action_server_label_html_preview
+msgid "Preview HTML"
+msgstr "Попередній перегляд HTML"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__preview_html
+msgid "Preview Html"
+msgstr "Попередній перегляд HTML"
+
+#. module: garazd_label_builder
+#: model:ir.model,name:garazd_label_builder.model_print_product_label_preview
+msgid "Preview Labels in PDF"
+msgstr "Попередній перегляд PDF"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__preview_overlay
+msgid "Preview Overlay"
+msgstr ""
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__preview_zoom_percent
+msgid "Preview Zoom Percent"
+msgstr ""
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_res_users__print_label_preview
+msgid "Preview label templates during printing and editing."
+msgstr "Перегляд шаблонів етикеток під час друку та редагування."
+
+#. module: garazd_label_builder
+#. odoo-python
+#: code:addons/garazd_label_builder/models/print_product_label_section.py:0
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_line__price
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_section__type__price
+msgid "Price"
+msgstr "Ціна"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label__pricelist_id
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.res_config_settings_view_form
+msgid "Pricelist"
+msgstr "Прайс-лист"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_view_form
+msgid "Print"
+msgstr "Друк"
+
+#. module: garazd_label_builder
+#: model:print.product.label.section,value:garazd_label_builder.label_section_57x38_text_print_date
+msgid "Print Date"
+msgstr ""
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_res_users__print_label_preview
+msgid "Print Label Preview"
+msgstr ""
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_res_users__print_label_preview_overlay
+msgid "Print Label Preview Overlay"
+msgstr "Оверлей попереднього перегляду етикетки"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_res_company__print_label_preview_type
+#: model:ir.model.fields,field_description:garazd_label_builder.field_res_config_settings__print_label_preview_type
+msgid "Print Label Preview Type"
+msgstr "Тип попереднього перегляду етикетки"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_view_form
+msgid "Print product labels"
+msgstr ""
+
+#. module: garazd_label_builder
+#: model:ir.model,name:garazd_label_builder.model_product_template
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.res_config_settings_view_form
+msgid "Product"
+msgstr "Товар"
+
+#. module: garazd_label_builder
+#: model:ir.model,name:garazd_label_builder.model_print_product_label_template
+msgid "Product Label Templates"
+msgstr "Шаблони товарних етикеток"
+
+#. module: garazd_label_builder
+#: model:ir.model,name:garazd_label_builder.model_product_product
+msgid "Product Variant"
+msgstr "Варіант товару"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_line__promo_currency_id
+msgid "Promo Currency"
+msgstr "Валюта"
+
+#. module: garazd_label_builder
+#. odoo-python
+#: code:addons/garazd_label_builder/models/print_product_label_section.py:0
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_line__promo_price
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_section__type__promo_price
+msgid "Promo Price"
+msgstr "Промо ціна"
+
+#. module: garazd_label_builder
+#: model:product.pricelist,name:garazd_label_builder.promo_pricelist
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.res_config_settings_view_form
+msgid "Promo Pricelist"
+msgstr "Промо прайс-лист"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_section__widget__qr_code
+msgid "QR code"
+msgstr "QR код"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__ratio_px_in_mm
+msgid "Ratio (px in mm)"
+msgstr "Співвідношення (пікселі до мм)"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__res_company__print_label_preview_type__real_product
+msgid "Real Product"
+msgstr "Реальний товар"
+
+#. module: garazd_label_builder
+#: model:product.pricelist,name:garazd_label_builder.main_pricelist
+msgid "Regular Pricelist"
+msgstr "Основний прайс-лист"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__relation_field_id
+msgid "Relation Field"
+msgstr "Реляційне поле"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__relation_field_domain
+msgid "Relation Field Domain"
+msgstr "Домен реляційного поля"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__relation_field_ttype
+msgid "Relation Field Type"
+msgstr "Тип реляційного поля"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__relation_model_id
+msgid "Relation Model"
+msgstr "Реляційна модель"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_view_form
+msgid "Reset the value of skipping empty places."
+msgstr "Обнулити кількість позицій для пропуску."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_res_users__print_label_allowed_template_ids
+msgid ""
+"Restrict this user to the specified label templates. If no templates are "
+"specified, allow all templates.Please take a note that the system "
+"administrators cannot be restricted, they always see all templates."
+msgstr ""
+"Обмежте цього користувача зазначеними шаблонами етикеток. Якщо шаблони не "
+"вказані, дозволено всі шаблони. Зверніть увагу, що системних адміністраторів"
+" не можна обмежити — вони завжди бачать усі шаблони."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_section__align__right
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_section_view_form
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_view_form
+msgid "Right"
+msgstr "Правому краю"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__margin_right
+msgid "Right Margin (mm)"
+msgstr "Поле справа (мм)"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_section__position__right
+msgid "Right Side"
+msgstr "Права сторона"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__rows
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template_add__rows
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_add_view_form
+msgid "Rows"
+msgstr "Рядки"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label__sale_pricelist_id
+msgid "Sales Pricelist"
+msgstr "Акційний прайс-лист"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__section_count
+msgid "Section Count"
+msgstr "Кількість секцій"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__parent_id
+msgid "Section Group"
+msgstr "Група секції"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_section__height
+msgid "Section Height in mm."
+msgstr "Висота секції в мм."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_section__line_height
+msgid "Section Line Height Ratio."
+msgstr "Співвідношення висоти лінії секції."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_section__width
+msgid "Section Width."
+msgstr "Ширина секції."
+
+#. module: garazd_label_builder
+#: model:ir.actions.act_window,name:garazd_label_builder.action_product_label_section_list
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__section_ids
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_view_form
+msgid "Sections"
+msgstr "Секції"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_template__format
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_template_add__paper_format
+msgid "Select Proper Paper size"
+msgstr "Виберіть правильний розмір паперу"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_view_form
+msgid "Select a pricelist..."
+msgstr "Оберіть прайс-лист..."
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_view_form
+msgid "Select a promo pricelist..."
+msgstr "Оберіть акційний прайс-лист..."
+
+#. module: garazd_label_builder
+#. odoo-python
+#: code:addons/garazd_label_builder/wizard/print_product_label.py:0
+msgid "Select the label template to print."
+msgstr "Оберіть шаблон етикетки для друку."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__sequence
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__sequence
+msgid "Sequence"
+msgstr "Порядок"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label__show_template_limit
+msgid "Show Template Limit"
+msgstr "Показувати ліміт шаблону"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label__label_template_preview
+msgid "Show a sample of the label template."
+msgstr "Показати зразок шаблону етикетки."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_res_users__print_label_preview_overlay
+msgid "Show label section boundaries."
+msgstr "Показати межі розділу секції."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_section__preview
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_template__preview
+msgid "Show the sample label."
+msgstr "Покажіть зразок етикетки."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label__skip_place_count
+msgid "Skip Places"
+msgstr "Пропустити місця"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_section__letter_spacing
+msgid "Space between letters, in mm."
+msgstr "Відстань між літерами, мм."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_section__type__special
+msgid "Special"
+msgstr "Спеціальний"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__special_type
+msgid "Special Type"
+msgstr "Спеціальний тип"
+
+#. module: garazd_label_builder
+#. odoo-python
+#: code:addons/garazd_label_builder/wizard/print_product_label.py:0
+msgid "Specify a label template for the current user to print custom labels."
+msgstr "Вкажіть шаблон етикетки для поточного користувача для друку етикеток."
+
+#. module: garazd_label_builder
+#. odoo-python
+#: code:addons/garazd_label_builder/wizard/product_label_layout.py:0
+msgid "Specify custom label template."
+msgstr "Вкажіть шаблон власної етикетки."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label__skip_place_count
+msgid ""
+"Specify how many places for labels should be skipped on printing. This can "
+"be useful if you are printing on a sheet with labels already printed."
+msgstr ""
+"Вкажіть, скільки місць для етикеток слід пропустити під час друку. Це може "
+"буде корисним, якщо ви друкуєте на аркуші з уже надрукованими етикетками."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label__sale_pricelist_id
+msgid ""
+"Specify this second pricelist to put one more product price to a label."
+msgstr "Вкажіть інший прайс-лист, щоб додати до етикетки ще одну ціну товару."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_res_company__print_label_preview_type
+#: model:ir.model.fields,help:garazd_label_builder.field_res_config_settings__print_label_preview_type
+msgid "Specify what product should be used during label designing."
+msgstr ""
+"Вкажіть, який продукт слід використовувати під час налаштування етикетки."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__barcode_symbology
+msgid "Symbology"
+msgstr "тип"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_view_form
+msgid "Technical"
+msgstr "Технічне"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_section__field_ids
+msgid "Technical field for a domain"
+msgstr ""
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_section__relation_field_domain
+msgid "Technical field for the dynamic domain."
+msgstr ""
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_template__ratio_px_in_mm
+msgid "Technical field that indicates how many pixels in 1 mm."
+msgstr ""
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_product_label_layout__garazd_allowed_template_ids
+msgid "Technical field to restrict allowed for the current user templates."
+msgstr ""
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label__allowed_template_ids
+msgid "Technical field to restrict allowed label templates."
+msgstr ""
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label__allowed_template_count
+msgid "Technical field."
+msgstr ""
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label__template_id
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__template_id
+msgid "Template"
+msgstr "Шаблон"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_view_form
+msgid "Template Preview"
+msgstr "Попередній перегляд шаблона"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label__template_preview_html
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__template_preview_html
+msgid "Template Preview Html"
+msgstr "Попередній перегляд шаблону Html"
+
+#. module: garazd_label_builder
+#: model:ir.model,name:garazd_label_builder.model_print_product_label_section
+msgid "Template Sections of Product Labels"
+msgstr "Шаблони секцій товарних етикеток"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_section__type__text
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_section_view_form
+msgid "Text"
+msgstr "Текст"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__text_color
+msgid "Text Color"
+msgstr "Колір тексту"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__text_decoration
+msgid "Text Decoration"
+msgstr "Оформлення тексту"
+
+#. module: garazd_label_builder
+#. odoo-python
+#: code:addons/garazd_label_builder/models/print_product_label_section.py:0
+msgid "Text:"
+msgstr ""
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_section__relation_field_id
+msgid ""
+"The first level of the relation field. Allow you to select related fields in"
+" case when you have chosen the \"Field\" with the type \"many2one\"."
+msgstr ""
+"Перший рівень реляційного поля. Дозволяє вибирати реляційні поля у випадку, "
+"коли ви вибрали \"Поле\" з типом \"many2one\"."
+
+#. module: garazd_label_builder
+#. odoo-python
+#: code:addons/garazd_label_builder/wizard/print_product_label_template_add.py:0
+msgid "The label sizes must be set."
+msgstr "Необхідно встановити розміри етикетки."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_section__language_id
+msgid ""
+"The language that will be forced to translate the value of this section."
+msgstr "Мова, якою буде примусово перекладено значення цієї секції."
+
+#. module: garazd_label_builder
+#. odoo-python
+#: code:addons/garazd_label_builder/wizard/print_product_label_template_add.py:0
+msgid "The page height must be not less than label height."
+msgstr "Висота сторінки повинна бути не менш ніж висота етикетки."
+
+#. module: garazd_label_builder
+#. odoo-python
+#: code:addons/garazd_label_builder/wizard/print_product_label_template_add.py:0
+msgid "The page layout values \"Cols\" and \"Rows\" must be set."
+msgstr ""
+"Необхідно встановити кількість колонок (\"Колонки\") і рядків (\"Рядки\")для"
+" макета сторінки."
+
+#. module: garazd_label_builder
+#. odoo-python
+#: code:addons/garazd_label_builder/wizard/print_product_label_template_add.py:0
+msgid "The page sizes \"Page Width\" and \"Page Height\" must be set."
+msgstr ""
+"Необхідно встановити розміри сторінки \"Ширина сторінки\" і \"Висота "
+"сторінки\"."
+
+#. module: garazd_label_builder
+#. odoo-python
+#: code:addons/garazd_label_builder/wizard/print_product_label_template_add.py:0
+msgid "The page width must be not less than label width."
+msgstr "Ширина сторінки повинна бути не менш ніж ширина етикетки."
+
+#. module: garazd_label_builder
+#. odoo-python
+#: code:addons/garazd_label_builder/models/print_product_label_section.py:0
+msgid "The section height must be set."
+msgstr "Висота секції повинна бути зазначеною."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_section__value_use_local_format
+msgid ""
+"This option must be activated if you need a local number format, that "
+"includes the language parameters \"Decimal\" and \"Thousands Separator\" and"
+" others. For instance, \"1000.00\" -> \"1.000,00\". If the section language "
+"is set, this language is used in priority."
+msgstr ""
+"Цю опцію необхідно активувати, якщо вам потрібен локальний формат чисел, "
+"що включає мовні параметри, такі як \"Десятичний знак\" і \"Роздільник тисяч\""
+" та інші. Наприклад, \"1000,00\" -> \"1.000,00\". Якщо мова секції "
+"встановлена, ця мова використовується в пріоритетному порядку. "
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_section_view_form
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_view_form
+msgid "Top"
+msgstr "Верх"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__margin_top
+msgid "Top Margin (mm)"
+msgstr "Поле зверху (мм)"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_view_tree
+msgid "Total"
+msgstr "Загалом"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_section_view_tree
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_view_form
+msgid "Total Label Height"
+msgstr "Загальна висота етикетки"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__type
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__type_id
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_add_view_form
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_view_search
+msgid "Type"
+msgstr "Тип"
+
+#. module: garazd_label_builder
+#: model:print.product.label.section,value:garazd_label_builder.label_section_57x38_text_uom
+msgid "UOM"
+msgstr ""
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_section_view_form
+msgid "URL values"
+msgstr "Параметри URL"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_template_add__paper_format__letter
+msgid "US Letter"
+msgstr ""
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__value_is_uppercase
+msgid "Uppercase"
+msgstr "Всі великі літери"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.res_config_settings_view_form
+msgid "Use in Preview"
+msgstr "Використувати при перегляді"
+
+#. module: garazd_label_builder
+#: model:ir.model,name:garazd_label_builder.model_res_users
+msgid "User"
+msgstr "Користувач"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__value
+msgid "Value"
+msgstr "Значення"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__value_prefix
+msgid "Value Prefix"
+msgstr "Префікс значення"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_section_view_form
+msgid "Value Processing"
+msgstr "Обробка значення"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__value_suffix
+msgid "Value Suffix"
+msgstr "Суфікс значення"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__col_gap
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template_add__col_gap
+msgid "Vertical"
+msgstr "Вертикальний"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_template__col_gap
+msgid "Vertical gap between labels, in mm."
+msgstr "Вертикальний інтервал між етикетками, мм."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__widget
+msgid "Widget"
+msgstr "Віджет"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__width
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template__width
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_template_add__width
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_add_view_form
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_view_form
+msgid "Width"
+msgstr "Ширина"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__width_measure
+msgid "Width Measure"
+msgstr "Одиниця виміру ширини"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_section_view_form
+msgid "Width, px"
+msgstr "Ширина, пікселі"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_section__currency_position__none
+msgid "Without currency code"
+msgstr "Без коду валюти"
+
+#. module: garazd_label_builder
+#: model:ir.model,name:garazd_label_builder.model_print_product_label_template_add
+msgid "Wizard to add a new product label templates"
+msgstr "Візард для додавання нових шаблонів товарних етикеток"
+
+#. module: garazd_label_builder
+#: model:ir.model,name:garazd_label_builder.model_print_product_label
+msgid "Wizard to print Product Labels"
+msgstr "Майстер для друку етикеток товарів"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label__label_type_id
+msgid ""
+"Label Type. You can filter label templates by selecting their type. It makes sense if "
+"you use additional extensions to print labels not for products only but for "
+"other objects as well. Like as Partners, Stock Packages, Sales Orders, Manufacturing "
+"Orders, etc. >>> To view available extensions go to the \"Actions\" menu and"
+" click to the \"Get Label Extensions\"."
+msgstr ""
+"Тип етикеток. Ви можете фільтрувати шаблони етикеток, вибравши їх тип. Це має сенс, якщо "
+"ви використовуєте додаткові розширення для друку етикеток не лише для "
+"товарів, а й для інших об'єктів, таких як партнери, складські переміщення, замовлення "
+"на продаж, виробничі замовлення тощо. >>> Щоб переглянути доступні "
+"розширення, перейдіть до меню \"Дії\" та натисніть \"Отримати розширення\"."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_template__type_id
+msgid ""
+"You can specify a type of this label. It makes sense if you use additional "
+"extensions to print labels not for products only but for other objects as "
+"well. Like as Stock Packages, Sales Orders, Manufacturing Orders, etc. By "
+"this type, you can filter your label templates in the print wizard."
+msgstr ""
+"Ви можете вказати тип цієї етикетки. Це має сенс, якщо ви використовуєте "
+"додаткові розширення для друку етикеток не тільки для продуктів, а й для "
+"інших об'єктів, таких як пакування, замовлення на продаж, виробничі "
+"замовлення тощо. За цим типом ви можете фільтрувати шаблони етикеток у "
+"майстрі друку."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,help:garazd_label_builder.field_print_product_label_template_add__type_id
+msgid ""
+"You can specify the label type to filter templates on the Print Wizard."
+msgstr "Ви можете вказати тип етикетки для фільтрування шаблонів у майстрі друку."
+
+#. module: garazd_label_builder
+#. odoo-python
+#: code:addons/garazd_label_builder/models/print_product_label_section.py:0
+msgid "You can use the \"Image\" widget only for the \"Model Fields\" section types."
+msgstr ""
+"Ви можете використовувати віджет \"Зображення\" лише для секцій з типом "
+"\"Поле моделі\"."
+
+#. module: garazd_label_builder
+#: model:ir.model.fields,field_description:garazd_label_builder.field_print_product_label_section__zoom_to_fit
+msgid "Zoom To Fit"
+msgstr "Масштабувати"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_section__font_weight__bold
+msgid "bold"
+msgstr "потовщений"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_section_view_form
+msgid "human-readable"
+msgstr "зрозумілий для людини"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_section__font_size_measure__mm
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_section__width_measure__mm
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_section_view_form
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_template_view_form
+msgid "mm"
+msgstr "мм"
+
+#. module: garazd_label_builder
+#: model:ir.model.fields.selection,name:garazd_label_builder.selection__print_product_label_section__font_weight__normal
+msgid "normal"
+msgstr "звичайний"
+
+#. module: garazd_label_builder
+#: model_terms:ir.ui.view,arch_db:garazd_label_builder.print_product_label_section_view_form
+msgid "type"
+msgstr "тип"

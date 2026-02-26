@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_loyalty_redemption_tree" model="ir.ui.view">
+        <field name="name">loyalty.redemption.tree</field>
+        <field name="model">loyalty.redemption</field>
+        <field name="arch" type="xml">
+            <list string="استبدال النقاط" decoration-muted="state == 'cancel'" decoration-success="state == 'done'">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="reward_id"/>
+                <field name="points_used"/>
+                <field name="state"/>
+                <field name="car_service_id" optional="show"/>
+                <field name="sale_order_id" optional="show"/>
+                <field name="create_date"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_loyalty_redemption_form" model="ir.ui.view">
+        <field name="name">loyalty.redemption.form</field>
+        <field name="model">loyalty.redemption</field>
+        <field name="arch" type="xml">
+            <form string="استبدال نقاط">
+                <header>
+                    <button name="action_confirm" string="تنفيذ الاستبدال" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_cancel" string="إلغاء" type="object" invisible="state != 'draft'"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="partner_id"/>
+                            <field name="reward_id"/>
+                            <field name="points_used"/>
+                            <field name="state"/>
+                        </group>
+                        <group>
+                            <field name="program_id" readonly="1"/>
+                            <field name="car_service_id"/>
+                            <field name="sale_order_id"/>
+                            <field name="transaction_id" readonly="1"/>
+                            <field name="note"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

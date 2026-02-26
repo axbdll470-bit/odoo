@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_egypos_alternative_product_wizard_form" model="ir.ui.view">
+        <field name="name">egypos.alternative.product.wizard.form</field>
+        <field name="model">egypos.alternative.product.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Select Alternative Product">
+                <sheet>
+                    <group>
+                        <field name="product_id" readonly="1"/>
+                        <field name="selected_alternative_id" widget="radio" nolabel="1"/>
+                    </group>
+                    <footer>
+                        <button name="action_replace" string="Replace Product" type="object" class="btn-primary" data-hotkey="q"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="z"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_egypos_alternative_product_wizard" model="ir.actions.act_window">
+        <field name="name">Select Alternative Product</field>
+        <field name="res_model">egypos.alternative.product.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Inherit Product Kanban View to Add On Hand Quantity -->
+    <record id="product_product_kanban_parts_view" model="ir.ui.view">
+        <field name="name">product.product.kanban.parts</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_kanban_view"/>
+        <field name="arch" type="xml">
+            <!-- Add on-hand badge after lst_price field -->
+            <xpath expr="//field[@name='lst_price']" position="after">
+                <field name="qty_available" invisible="1"/>
+                <div>
+                    <span class="badge text-bg-info">
+                        On Hand: <t t-esc="record.qty_available.value"/>
+                    </span>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
