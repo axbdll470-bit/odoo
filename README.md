@@ -32,3 +32,4 @@ docker compose -f docker-compose.prod.yml up -d
 | docker-compose.prod.yml | إنتاج (يحتاج .env) |
 | deploy-compose.yml | جاهز للصق في لوحة الاستضافة |
 | project.yaml | إدارة المشروع بـ YAML |
+# odoo
